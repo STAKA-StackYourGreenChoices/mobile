@@ -13,7 +13,7 @@ abstract interface class PointsRepository {
   /// [page] starts at 1; every page carries the balance too.
   Future<Result<PointsPage>> fetchPoints(int page);
 
-  /// The active ways to earn, for "How to earn".
+  /// The ways to earn, for "How to earn".
   Future<Result<List<EarnRule>>> fetchEarnRules();
 }
 
@@ -30,26 +30,18 @@ class ApiPointsRepository implements PointsRepository {
 
   @override
   Future<Result<PointsPage>> fetchPoints(int page) => guardApi(() async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      '/me/points',
-      queryParameters: {'page': page, 'limit': pageSize},
-    );
+    // One page: the API sends the latest 100 entries, no paging.
+    final response = await _dio.get<Map<String, dynamic>>('/me/points');
     return pointsPageFromJson(response.data!);
   });
 
+  /// The API keeps its rules for admins (`/admin/reward-rules`), so
+  /// shoppers see the ways to earn without numbers, like the website.
   @override
-  Future<Result<List<EarnRule>>> fetchEarnRules() => guardApi(() async {
-    final response = await _dio.get<List<dynamic>>('/rewards/rules');
-    return [
-      for (final rule in response.data ?? const <dynamic>[])
-        if (rule case {'key': final String key, 'points': final num points}
-            when PointsReason.fromApi(key) != PointsReason.other &&
-                rule['active'] != false)
-          EarnRule(
-            reason: PointsReason.fromApi(key),
-            points: points.toInt(),
-            dailyCap: (rule['dailyCap'] as num?)?.toInt(),
-          ),
-    ];
-  });
+  Future<Result<List<EarnRule>>> fetchEarnRules() async => const Ok([
+    EarnRule(reason: PointsReason.pieceVerified),
+    EarnRule(reason: PointsReason.firstShare),
+    EarnRule(reason: PointsReason.wardrobeShared),
+    EarnRule(reason: PointsReason.phoneVerified),
+  ]);
 }

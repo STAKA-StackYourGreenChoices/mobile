@@ -8,7 +8,8 @@ BrandRole brandRoleFromJson(Object? role) =>
 
 String brandRoleToJson(BrandRole role) => switch (role) {
   BrandRole.owner => 'OWNER',
-  BrandRole.staff => 'STAFF',
+  // The API calls the non-owner role MEMBER.
+  BrandRole.staff => 'MEMBER',
 };
 
 BrandStatus brandStatusFromJson(Object? status) => switch (status) {

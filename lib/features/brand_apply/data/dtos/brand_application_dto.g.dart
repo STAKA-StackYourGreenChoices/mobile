@@ -11,8 +11,8 @@ BrandApplicationDto _$BrandApplicationDtoFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       name: json['name'] as String,
       status: json['status'] as String,
-      legalName: json['legalName'] as String?,
-      statusReason: json['statusReason'] as String?,
+      legalName: _readContactName(json, 'legalName') as String?,
+      statusReason: _readReason(json, 'statusReason') as String?,
       description: json['description'] as String?,
       websiteUrl: json['websiteUrl'] as String?,
       gstin: json['gstin'] as String?,
@@ -20,7 +20,7 @@ BrandApplicationDto _$BrandApplicationDtoFromJson(Map<String, dynamic> json) =>
       contactPhone: json['contactPhone'] as String?,
       logoUrl: json['logoUrl'] as String?,
       existingBrandId: json['existingBrandId'] as String?,
-      appliedAt: json['appliedAt'] == null
+      appliedAt: _readAppliedAt(json, 'appliedAt') == null
           ? null
-          : DateTime.parse(json['appliedAt'] as String),
+          : DateTime.parse(_readAppliedAt(json, 'appliedAt') as String),
     );

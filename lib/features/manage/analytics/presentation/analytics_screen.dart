@@ -250,7 +250,11 @@ class _FunnelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final number = NumberFormat.decimalPattern();
-    const steps = FunnelStep.values;
+    // Only the steps the API counts.
+    final steps = [
+      for (final step in FunnelStep.values)
+        if (report.funnel.containsKey(step)) step,
+    ];
     final most = max(1, steps.map(report.count).reduce(max));
     return _SectionCard(
       title: l10n.analyticsFunnelTitle,
@@ -314,12 +318,14 @@ class _ChannelsCard extends StatelessWidget {
     return _SectionCard(
       title: l10n.analyticsChannelsTitle,
       children: [
-        ...group(
-          l10n.analyticsShares,
-          report.sharesByChannel,
-          colors.brandPrimary,
-        ),
-        const SizedBox(height: AppSpacing.xs),
+        if (report.sharesByChannel.isNotEmpty) ...[
+          ...group(
+            l10n.analyticsShares,
+            report.sharesByChannel,
+            colors.brandPrimary,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
         ...group(l10n.analyticsViews, report.viewsByChannel, colors.accent),
       ],
     );

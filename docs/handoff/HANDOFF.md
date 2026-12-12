@@ -3,6 +3,32 @@
 Single entry point for any new session. Read this file fully, then only the
 files it points to. Update it at the end of every session (see "Before you stop").
 
+
+## RESUME HERE (2026-12-12, V2 device testing against the real API)
+
+Branch `fix/v2-api-contract` (pushed): the app now matches the friends' real V2 API
+(see the "Real V2 API contract" row in DECISIONS.md). No API change was needed so far;
+web pulled to `main` 8439f10 and every web page loads against the local API.
+
+Local setup that is running/needed:
+- API: `api` on `main` 1bec751, `pnpm start:dev` on :7070; Postgres container `staka-v2-pg`
+  on 5433 (api/.env DATABASE_URL), Redis container `staka-dev-redis` on 6379.
+- Test accounts: demo@example.com / admin@example.com (seed), brand-owner@example.com
+  (OWNER of GreenCo, password in the old session's scratchpad; re-register a new one if lost
+  and insert a BrandMember row via `docker exec staka-v2-pg psql`).
+- Phone `1cca22b9`: `adb reverse tcp:7070 tcp:7070`. Gradle fails with "Unable to establish
+  loopback connection" unless TEMP/TMP and JAVA_TOOL_OPTIONS point at a path without spaces:
+  `$env:TEMP="D:\gradle-tmp"; $env:TMP="D:\gradle-tmp"; $env:JAVA_TOOL_OPTIONS="-Djdk.net.unixdomain.tmpdir=D:\gradle-tmp -Djava.io.tmpdir=D:\gradle-tmp"`
+  (run outside the sandbox).
+- OTP codes print in the API console (ConsoleSmsSender); type them on the phone.
+
+Next:
+1. Finish device journeys: shopper (impact card crash fixed, re-run), admin
+   (LIVE_ADMIN_*), brand (LIVE_BRAND_*), phone (LIVE_TEST_PHONE).
+2. Run the full `flutter test` once more (touched folders pass).
+3. Ask the user before creating the PR for `fix/v2-api-contract` (and any API branch).
+
+
 ## 1. The job in one paragraph
 
 Build a Flutter app (Android + iOS) in `mobile/` that does everything the STAKA

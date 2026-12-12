@@ -6,7 +6,7 @@ enum PointsReason {
   pieceVerified('PIECE_VERIFIED'),
   firstShare('FIRST_SHARE'),
   wardrobeShared('WARDROBE_SHARED'),
-  views('VIEWS_10'),
+  views('TEN_VIEWS'),
   phoneVerified('PHONE_VERIFIED'),
   redeemed('REDEEMED'),
   reversed('REVERSED'),
@@ -74,10 +74,12 @@ class PointsPage {
 /// One way to earn points ("How to earn"), from the active rules.
 @immutable
 class EarnRule {
-  const new({required this.reason, required this.points, this.dailyCap});
+  const new({required this.reason, this.points, this.dailyCap});
 
   final PointsReason reason;
-  final int points;
+
+  /// Null where the API doesn't tell shoppers (it has no public rules).
+  final int? points;
 
   /// At most this many a day, e.g. for views.
   final int? dailyCap;
@@ -85,45 +87,71 @@ class EarnRule {
 
 int _int(Object? value) => (value as num?)?.toInt() ?? 0;
 
-/// `{balance, expiringSoon: {points, on} or null, entries: {items, total}}`
-/// (`GET /me/points`, and the admin's view of one shopper).
+DateTime? _date(Object? value) =>
+    value is String ? DateTime.parse(value) : null;
+
+/// `GET /me/points`: `{balance, entries: [entry]}`, the latest 100 entries.
+/// What expires next is worked out here: the unspent credits with the
+/// earliest expiry day.
 PointsPage pointsPageFromJson(Map<String, dynamic> body) {
-  final expiring = body['expiringSoon'] as Map<String, dynamic>?;
-  final entries = switch (body['entries']) {
-    {'items': final List<dynamic> items} => items,
-    final List<dynamic> items => items,
-    _ => const <dynamic>[],
-  };
-  final on = expiring?['on'] as String?;
+  final raw = [
+    for (final entry in body['entries'] as List<dynamic>? ?? const [])
+      entry as Map<String, dynamic>,
+  ];
+  DateTime? soonest;
+  var expiring = 0;
+  for (final entry in raw) {
+    final expires = _date(entry['expiresAt']);
+    final left = _int(entry['remaining']);
+    if (expires == null || left <= 0 || entry['reversedAt'] != null) continue;
+    final day = DateTime(expires.year, expires.month, expires.day);
+    if (soonest == null || day.isBefore(soonest)) {
+      soonest = day;
+      expiring = left;
+    } else if (day == soonest) {
+      expiring += left;
+    }
+  }
+  final entries = [for (final entry in raw) pointsEntryFromJson(entry)];
   return PointsPage(
     balance: _int(body['balance']),
-    expiringPoints: _int(expiring?['points']),
-    expiringOn: on == null ? null : DateTime.parse(on),
-    entries: [
-      for (final entry in entries)
-        pointsEntryFromJson(entry as Map<String, dynamic>),
-    ],
-    total: switch (body['entries']) {
-      {'total': final num total} => total.toInt(),
-      _ => entries.length,
+    expiringPoints: expiring,
+    expiringOn: soonest,
+    entries: entries,
+    total: entries.length,
+  );
+}
+
+/// One ledger row: `{amount, remaining, ruleKey?, actionKey, reason?,
+/// expiresAt?, reversedAt?, createdAt}`. Earned points carry their rule's
+/// key; the rest are told apart by `actionKey` (`spend:…:redeem:…`,
+/// `reverse:…`, `expire:…`, `adjust:…`). `reason` is free text: the
+/// admin's note on an adjustment, or why points were taken back.
+PointsEntry pointsEntryFromJson(Map<String, dynamic> json) {
+  final reason = _reasonOf(json);
+  final text = json['reason'] as String?;
+  return PointsEntry(
+    delta: _int(json['amount']),
+    reason: reason,
+    at: DateTime.parse(json['createdAt'] as String),
+    expiresAt: _date(json['expiresAt']),
+    note: switch (reason) {
+      PointsReason.adjusted ||
+      PointsReason.reversed ||
+      PointsReason.other => text,
+      _ => null,
     },
   );
 }
 
-/// `{delta, reason, createdAt, expiresAt?, note?, card?: {product: {name}},
-/// reward?: {title}}`.
-PointsEntry pointsEntryFromJson(Map<String, dynamic> json) {
-  final card = json['card'] as Map<String, dynamic>?;
-  final product = card?['product'] as Map<String, dynamic>?;
-  final reward = json['reward'] as Map<String, dynamic>?;
-  final expiresAt = json['expiresAt'] as String?;
-  return PointsEntry(
-    delta: _int(json['delta']),
-    reason: PointsReason.fromApi(json['reason'] as String?),
-    at: DateTime.parse(json['createdAt'] as String),
-    expiresAt: expiresAt == null ? null : DateTime.parse(expiresAt),
-    productName: product?['name'] as String?,
-    rewardTitle: reward?['title'] as String?,
-    note: json['note'] as String?,
-  );
+PointsReason _reasonOf(Map<String, dynamic> json) {
+  if (json['ruleKey'] case final String rule) return PointsReason.fromApi(rule);
+  final action = json['actionKey'] as String? ?? '';
+  return switch (action) {
+    _ when action.startsWith('expire:') => PointsReason.expired,
+    _ when action.startsWith('reverse:') => PointsReason.reversed,
+    _ when action.startsWith('adjust:') => PointsReason.adjusted,
+    _ when action.contains(':redeem:') => PointsReason.redeemed,
+    _ => PointsReason.other,
+  };
 }

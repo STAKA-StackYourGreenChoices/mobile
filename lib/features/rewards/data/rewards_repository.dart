@@ -69,7 +69,7 @@ class ApiRewardsRepository implements RewardsRepository {
       rewardTitle: reward.title,
       valueText: reward.valueText,
       brandName: reward.brandName,
-      points: _int(redemption['points'] ?? reward.pointsCost),
+      points: _int(redemption['pointsSpent'] ?? reward.pointsCost),
       redeemedAt: _date(redemption['createdAt']) ?? DateTime.now(),
       expiresAt: _date(body['expiresAt']),
     );
@@ -112,7 +112,8 @@ class ApiRewardsRepository implements RewardsRepository {
     return Reward(
       id: json['id'] as String,
       title: json['title'] as String? ?? '',
-      valueText: json['valueText'] as String? ?? '',
+      // The API has no separate value line: the title is the offer.
+      valueText: json['valueText'] as String? ?? json['title'] as String? ?? '',
       pointsCost: _int(json['pointsCost']),
       brandName: brand?['name'] as String? ?? '',
       brandLogoUrl: brand?['logoUrl'] as String?,
@@ -133,9 +134,10 @@ class ApiRewardsRepository implements RewardsRepository {
       id: json['id'] as String? ?? '',
       code: json['code'] as String? ?? '',
       rewardTitle: reward['title'] as String? ?? '',
-      valueText: reward['valueText'] as String? ?? '',
+      valueText:
+          reward['valueText'] as String? ?? reward['title'] as String? ?? '',
       brandName: brand?['name'] as String? ?? '',
-      points: _int(json['points']),
+      points: _int(json['pointsSpent'] ?? json['points']),
       redeemedAt: _date(json['createdAt']) ?? DateTime.now(),
       expiresAt: _date(json['expiresAt']),
     );

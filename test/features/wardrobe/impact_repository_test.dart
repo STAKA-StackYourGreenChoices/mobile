@@ -28,15 +28,9 @@ ProviderContainer _container(FakeHttpAdapter adapter) {
 }
 
 void main() {
-  test('reads the impact summary; a missing figure is 0', () async {
+  test('reads the impact summary; carbon and points are not sent', () async {
     final adapter = FakeHttpAdapter([
-      json(200, {
-        'pieces': 4,
-        'verifiedPieces': 3,
-        'sharedPieces': 2,
-        'totalViews': 128,
-        'carbonGramsOwned': 8400,
-      }),
+      json(200, {'cards': 4, 'verified': 3, 'shares': 2, 'views': 128}),
     ]);
     final repository = _container(adapter).read(impactRepositoryProvider);
 
@@ -44,80 +38,103 @@ void main() {
 
     expect(adapter.requests.single.uri.path, '/me/impact');
     expect(impact.pieces, 4);
+    expect(impact.verifiedPieces, 3);
+    expect(impact.sharedPieces, 2);
     expect(impact.totalViews, 128);
-    expect(impact.carbonGramsOwned, 8400);
-    expect(impact.points, 0);
+    expect(impact.carbonGramsOwned, isNull);
+    expect(impact.points, isNull);
   });
 
-  test('reads an activity page with its card, points and channel', () async {
+  test('reads the raw events, naming pieces from the shopper tags', () async {
     final adapter = FakeHttpAdapter([
-      json(200, {
-        'items': [
-          {
-            'type': 'OWNERSHIP_VERIFIED',
-            'at': '2026-11-20T10:00:00.000Z',
-            'card': {
-              'id': 'c1',
-              'product': {'name': 'Organic Cotton Tee'},
-            },
-            'points': 50,
-          },
-          {
-            'type': 'TAG_VIEWED',
-            'at': '2026-11-21T10:00:00.000Z',
-            'card': {'id': 'c1'},
-            'channel': 'whatsapp',
-          },
-          {
-            'type': 'SOMETHING_NEW',
-            'at': '2026-11-22T10:00:00.000Z',
-            'channel': 'tiktok',
-          },
-        ],
-        'total': 41,
-      }),
+      json(200, [
+        {
+          'id': 'e1',
+          'type': 'SHARED',
+          'channel': 'whatsapp',
+          'cardId': 'c1',
+          'createdAt': '2026-11-20T10:00:00.000Z',
+        },
+        {
+          'id': 'e2',
+          'type': 'VIEW',
+          'channel': 'direct',
+          'cardId': 'c2',
+          'createdAt': '2026-11-21T10:00:00.000Z',
+        },
+        {
+          'id': 'e3',
+          'type': 'SOMETHING_NEW',
+          'channel': 'tiktok',
+          'cardId': null,
+          'createdAt': '2026-11-22T10:00:00.000Z',
+        },
+      ]),
+      json(200, [
+        {
+          'id': 'c1',
+          'product': {'name': 'Organic Cotton Tee'},
+        },
+      ]),
     ]);
     final repository = _container(adapter).read(impactRepositoryProvider);
 
-    final page = (await repository.fetchActivity(2) as Ok<ActivityPage>).value;
+    final page = (await repository.fetchActivity(1) as Ok<ActivityPage>).value;
 
-    final request = adapter.requests.single;
-    expect(request.uri.path, '/me/activity');
-    expect(request.uri.queryParameters, {'page': '2', 'limit': '20'});
-    expect(page.total, 41);
+    expect(adapter.requests.map((r) => r.uri.path), [
+      '/me/activity',
+      '/digital-cards/mine',
+    ]);
+    expect(page.total, 3);
     expect(page.items.map((i) => i.type), [
-      ActivityType.ownershipVerified,
+      ActivityType.shareClicked,
       ActivityType.tagViewed,
       ActivityType.other,
     ]);
     expect(page.items[0].productName, 'Organic Cotton Tee');
-    expect(page.items[0].points, 50);
-    expect(page.items[1].cardId, 'c1');
+    expect(page.items[0].channel, ShareChannel.whatsapp);
+    expect(page.items[1].cardId, 'c2');
     expect(page.items[1].productName, isNull);
-    expect(page.items[1].channel, ShareChannel.whatsapp);
+    expect(page.items[1].channel, isNull);
     expect(page.items[2].channel, ShareChannel.other);
     expect(page.items[2].at, DateTime.utc(2026, 11, 22, 10));
   });
 
-  test("reads a tag's stats; unknown channels count as other", () async {
+  test("reads a tag's view counts; unknown channels count as other", () async {
     final adapter = FakeHttpAdapter([
-      json(200, {
-        'views': 30,
-        'viewsByChannel': {'whatsapp': 12, 'qr': 3, 'tiktok': 4, 'other': 1},
-        'clicks': 5,
-      }),
+      json(200, [
+        {
+          'type': 'VIEW',
+          'channel': 'whatsapp',
+          '_count': {'_all': 12},
+        },
+        {
+          'type': 'VIEW',
+          'channel': 'tiktok',
+          '_count': {'_all': 4},
+        },
+        {
+          'type': 'VIEW',
+          'channel': 'direct',
+          '_count': {'_all': 1},
+        },
+        {
+          'type': 'SHARED',
+          'channel': 'facebook',
+          '_count': {'_all': 3},
+        },
+      ]),
     ]);
     final repository = _container(adapter).read(tagRepositoryProvider);
 
     final stats = (await repository.fetchStats('c1') as Ok<CardStats>).value;
 
     expect(adapter.requests.single.uri.path, '/me/cards/c1/stats');
-    expect(stats.views, 30);
-    expect(stats.clicks, 5);
+    expect(stats.views, 17);
+    expect(stats.clicks, 0);
     expect(stats.channelsByViews, [
       (ShareChannel.whatsapp, 12),
       (ShareChannel.other, 5),
-      (ShareChannel.qr, 3),
     ]);
   });
 }

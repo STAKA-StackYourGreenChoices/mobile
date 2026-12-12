@@ -147,7 +147,8 @@ class _BrandRewardFormState extends ConsumerState<BrandRewardForm> {
         .save(
           BrandRewardDraft(
             title: _title.text.trim(),
-            valueText: _value.text.trim(),
+            // The API has no value line: the title is the offer.
+            valueText: _title.text.trim(),
             pointsCost: int.parse(_points.text.trim()),
             description: _optional(_description),
             terms: _optional(_terms),
@@ -204,15 +205,6 @@ class _BrandRewardFormState extends ConsumerState<BrandRewardForm> {
             validator: (text) =>
                 (text ?? '').trim().isEmpty ? l10n.rewardTitleRequired : null,
             inputFormatters: [LengthLimitingTextInputFormatter(80)],
-            textInputAction: TextInputAction.next,
-          ),
-          AppTextField(
-            label: l10n.fieldRewardValue,
-            controller: _value,
-            helperText: l10n.rewardValueHint,
-            validator: (text) =>
-                (text ?? '').trim().isEmpty ? l10n.rewardValueRequired : null,
-            inputFormatters: [LengthLimitingTextInputFormatter(40)],
             textInputAction: TextInputAction.next,
           ),
           AppTextField(

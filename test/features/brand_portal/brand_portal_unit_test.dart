@@ -148,23 +148,27 @@ void main() {
       );
 
       final request = api.requests.single;
-      expect((request.method, request.path), ('POST', '/brand/b1/members'));
-      expect(request.data, {'emailOrPhone': '+919812345678', 'role': 'STAFF'});
+      expect((request.method, request.path), ('POST', '/brand/b1/invites'));
+      expect(request.data, {'phone': '+919812345678', 'role': 'MEMBER'});
     });
 
     test(
       'removing deletes the membership; the last owner is refused',
       () async {
         api = FakeHttpAdapter([
+          json(200, [
+            {'id': 'm1', 'userId': 'u1', 'role': 'OWNER'},
+          ]),
           json(400, {'message': 'A brand needs at least one owner'}),
         ]);
 
         final result = await repository().removeMember('b1', 'u1');
 
-        final request = api.requests.single;
+        // The API removes by membership id, found from the person.
+        final request = api.requests.last;
         expect(
           (request.method, request.path),
-          ('DELETE', '/brand/b1/members/u1'),
+          ('DELETE', '/brand/b1/members/m1'),
         );
         expect(
           messageOf((result as Err).failure),
@@ -173,7 +177,7 @@ void main() {
       },
     );
 
-    test('settings read the profile and patch it as multipart', () async {
+    test('settings read the profile and patch it as JSON', () async {
       api = FakeHttpAdapter([
         json(200, {
           'id': 'b1',
@@ -199,13 +203,12 @@ void main() {
       expect((saved as Ok<BrandProfile>).value.name, 'Terra');
       final patch = api.requests.last;
       expect((patch.method, patch.path), ('PATCH', '/brand/b1'));
-      final form = patch.data as FormData;
-      expect(Map.fromEntries(form.fields), {
+      // No logo: the API's edit takes no files yet.
+      expect(patch.data, {
         'name': 'Terra',
         'contactEmail': 'hello@terrathreads.example',
         'websiteUrl': 'https://terra.example',
       });
-      expect([for (final f in form.files) f.key], ['logo']);
     });
   });
 }

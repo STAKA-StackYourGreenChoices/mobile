@@ -39,16 +39,17 @@ class BrandApplicationRemoteDataSource {
 
   /// The API's field names. Empty optional fields and unpicked files are
   /// left out (the API rejects unknown or blank fields); the API checks a
-  /// file's real type from its bytes, not its name.
+  /// file's real type from its bytes, not its name. The draft's
+  /// [BrandApplicationDraft.legalName] is the person applying
+  /// (`contactName`); the API takes no GSTIN and no claim of a listed
+  /// brand yet.
   static FormData formFor(BrandApplicationDraft draft) => FormData.fromMap({
     'name': draft.name,
-    'legalName': draft.legalName,
+    'contactName': draft.legalName,
     'contactEmail': draft.contactEmail,
     'contactPhone': ?draft.contactPhone,
     'websiteUrl': ?draft.websiteUrl,
-    'gstin': ?draft.gstin,
     'description': ?draft.description,
-    'existingBrandId': ?draft.existingBrandId,
     if (draft.logo case final logo?)
       'logo': MultipartFile.fromBytes(logo.bytes, filename: logo.name),
     if (draft.document case final document?)

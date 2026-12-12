@@ -6,6 +6,7 @@ import 'package:staka/core/error/result.dart';
 import 'package:staka/core/network/dio_client.dart';
 import 'package:staka/core/network/guard_api.dart';
 import 'package:staka/core/rewards/points.dart';
+import 'package:staka/core/utils/idempotency_key.dart';
 
 part 'admin_users_repository.g.dart';
 
@@ -15,7 +16,7 @@ class AdminUser {
   const new({
     required this.id,
     required this.name,
-    required this.pointsBalance,
+    this.pointsBalance,
     this.email,
     this.phone,
   });
@@ -26,7 +27,9 @@ class AdminUser {
 
   /// E.164 (`+919876543210`).
   final String? phone;
-  final int pointsBalance;
+
+  /// Null: the API doesn't tell admins a shopper's balance (yet).
+  final int? pointsBalance;
 }
 
 @immutable
@@ -63,18 +66,19 @@ AdminUsersRepository adminUsersRepository(Ref ref) =>
     ApiAdminUsersRepository(ref.watch(dioProvider));
 
 class ApiAdminUsersRepository implements AdminUsersRepository {
-  const new(this._dio);
+  const new(this._dio, [this._requestIds = newIdempotencyKey]);
 
   final Dio _dio;
+  final String Function() _requestIds;
 
-  static String _path(String id) => '/admin/users/${Uri.encodeComponent(id)}';
+  static String _path(String id) => '/users/${Uri.encodeComponent(id)}';
 
   @override
   Future<Result<AdminUserPage>> search(String query) => guardApi(() async {
     final response = await _dio.get<Object>(
-      '/admin/users',
+      '/users',
       queryParameters: {
-        'q': query,
+        'search': ?(query.trim().isEmpty ? null : query.trim()),
         'page': 1,
         'limit': AdminUsersRepositoryLimits.pageSize,
       },
@@ -105,16 +109,9 @@ class ApiAdminUsersRepository implements AdminUsersRepository {
 
   @override
   Future<Result<PointsPage>> fetchPoints(String id, int page) =>
-      guardApi(() async {
-        final response = await _dio.get<Map<String, dynamic>>(
-          '${_path(id)}/points',
-          queryParameters: {
-            'page': page,
-            'limit': AdminUsersRepositoryLimits.pageSize,
-          },
-        );
-        return pointsPageFromJson(response.data!);
-      });
+      // The API has no way for an admin to read a shopper's points yet;
+      // the screen leaves the history out while the balance is unknown.
+      Future.value(const Ok(PointsPage(balance: 0, entries: [], total: 0)));
 
   @override
   Future<Result<void>> adjustPoints(
@@ -122,18 +119,19 @@ class ApiAdminUsersRepository implements AdminUsersRepository {
     required int delta,
     required String note,
   }) => guardApi(() async {
+    // `requestId` makes a retry safe: the API applies one id once.
     await _dio.post<void>(
-      '${_path(id)}/points',
-      data: {'delta': delta, 'note': note},
+      '/admin/users/${Uri.encodeComponent(id)}/points',
+      data: {'amount': delta, 'reason': note, 'requestId': _requestIds()},
     );
   });
 
-  /// `{id, name, email?, phone?, pointsBalance}`.
+  /// `{id, name, email?, phone?, pointsBalance?}`.
   static AdminUser _user(Map<String, dynamic> json) => AdminUser(
     id: json['id'] as String,
     name: json['name'] as String? ?? '',
     email: json['email'] as String?,
     phone: json['phone'] as String?,
-    pointsBalance: (json['pointsBalance'] as num?)?.toInt() ?? 0,
+    pointsBalance: (json['pointsBalance'] as num?)?.toInt(),
   );
 }

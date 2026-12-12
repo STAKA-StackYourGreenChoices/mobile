@@ -59,15 +59,16 @@ class BrandRewardDraft {
   final bool isActive;
 
   /// Empty texts and no end date go as null, so an edit can clear them.
+  /// The API's fields only (it refuses any other): the title is the
+  /// offer (there's no separate value line), on/off is `status`.
   Map<String, Object?> toJson() => {
     'title': title,
-    'valueText': valueText,
     'pointsCost': pointsCost,
-    'description': description,
-    'terms': terms,
+    'description': ?description,
+    'terms': ?terms,
     'startsAt': startsAt.toUtc().toIso8601String(),
-    'endsAt': endsAt?.toUtc().toIso8601String(),
-    'active': isActive,
+    'endsAt': ?endsAt?.toUtc().toIso8601String(),
+    'status': isActive ? 'ACTIVE' : 'PAUSED',
   };
 }
 

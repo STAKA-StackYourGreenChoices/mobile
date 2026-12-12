@@ -43,7 +43,7 @@ class AppNotification {
     final readAt = json['readAt'] as String?;
     return AppNotification(
       id: json['id'] as String,
-      type: json['type'] as String? ?? '',
+      type: json['kind'] as String? ?? json['type'] as String? ?? '',
       title: json['title'] as String? ?? '',
       body: json['body'] as String? ?? '',
       createdAt: DateTime.parse(json['createdAt'] as String),

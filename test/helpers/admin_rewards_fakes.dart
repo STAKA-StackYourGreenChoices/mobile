@@ -104,7 +104,7 @@ class FakeAdminUsersRepository implements AdminUsersRepository {
         name: old.name,
         email: old.email,
         phone: old.phone,
-        pointsBalance: old.pointsBalance + delta,
+        pointsBalance: (old.pointsBalance ?? 0) + delta,
       );
     }
     return const Ok(null);
@@ -136,7 +136,7 @@ const List<RewardRule> sampleRewardRules = [
   RewardRule(key: 'PIECE_VERIFIED', points: 50),
   RewardRule(key: 'FIRST_SHARE', points: 20),
   RewardRule(key: 'WARDROBE_SHARED', points: 30),
-  RewardRule(key: 'VIEWS_10', points: 5, dailyCap: 50),
+  RewardRule(key: 'TEN_VIEWS', points: 5, dailyCap: 50),
   RewardRule(key: 'PHONE_VERIFIED', points: 10, isActive: false),
 ];
 

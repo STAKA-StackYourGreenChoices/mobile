@@ -190,71 +190,74 @@ void main() {
   });
 
   group('PointsRepository', () {
-    test('reads the balance, what expires and a page of entries', () async {
+    test('reads the balance, the latest entries and what expires', () async {
       final adapter = FakeHttpAdapter([
         json(200, {
           'balance': 1240,
-          'expiringSoon': {'points': 120, 'on': '2027-01-12T00:00:00.000Z'},
-          'entries': {
-            'items': [
-              {
-                'delta': 50,
-                'reason': 'PIECE_VERIFIED',
-                'createdAt': '2026-11-20T10:00:00.000Z',
-                'expiresAt': '2027-11-20T10:00:00.000Z',
-                'card': {
-                  'id': 'c1',
-                  'product': {'name': 'Organic Cotton Tee'},
-                },
-              },
-              {
-                'delta': -500,
-                'reason': 'REDEEMED',
-                'createdAt': '2026-11-12T10:00:00.000Z',
-                'reward': {'title': '₹200 off'},
-              },
-              {
-                'delta': 3,
-                'reason': 'SOMETHING_NEW',
-                'createdAt': '2026-11-11T10:00:00.000Z',
-              },
-            ],
-            'total': 42,
-          },
+          'entries': [
+            {
+              'id': 'p1',
+              'amount': 50,
+              'remaining': 50,
+              'ruleKey': 'PIECE_VERIFIED',
+              'actionKey': 'earn:u1:PIECE_VERIFIED:c1',
+              'reason': null,
+              'createdAt': '2026-11-20T10:00:00.000Z',
+              'expiresAt': '2027-01-12T10:00:00.000Z',
+              'reversedAt': null,
+            },
+            {
+              'id': 'p2',
+              'amount': 70,
+              'remaining': 70,
+              'ruleKey': 'FIRST_SHARE',
+              'actionKey': 'earn:u1:FIRST_SHARE',
+              'createdAt': '2026-11-19T10:00:00.000Z',
+              'expiresAt': '2027-01-12T18:00:00.000Z',
+            },
+            {
+              'id': 'p3',
+              'amount': -500,
+              'remaining': 0,
+              'ruleKey': null,
+              'actionKey': 'spend:u1:redeem:r1',
+              'createdAt': '2026-11-12T10:00:00.000Z',
+            },
+            {
+              'id': 'p4',
+              'amount': 3,
+              'remaining': 3,
+              'actionKey': 'mystery:1',
+              'reason': 'Something new',
+              'createdAt': '2026-11-11T10:00:00.000Z',
+              'expiresAt': '2027-06-01T10:00:00.000Z',
+            },
+          ],
         }),
       ]);
 
-      final page = (await _api(adapter).fetchPoints(2) as Ok<PointsPage>).value;
+      final page = (await _api(adapter).fetchPoints(1) as Ok<PointsPage>).value;
 
       expect(adapter.requests.single.uri.path, '/me/points');
-      expect(adapter.requests.single.uri.queryParameters, {
-        'page': '2',
-        'limit': '20',
-      });
+      expect(adapter.requests.single.uri.queryParameters, isEmpty);
       expect(page.balance, 1240);
+      // Both credits that run out on the soonest day.
       expect(page.expiringPoints, 120);
-      expect(page.expiringOn, DateTime.utc(2027, 1, 12));
-      expect(page.total, 42);
-      final [verified, redeemed, other] = page.entries;
+      expect(page.expiringOn, DateTime(2027, 1, 12));
+      expect(page.total, 4);
+      final [verified, shared, redeemed, other] = page.entries;
       expect(verified.reason, PointsReason.pieceVerified);
-      expect(verified.productName, 'Organic Cotton Tee');
-      expect(redeemed.rewardTitle, '₹200 off');
+      expect(verified.delta, 50);
+      expect(shared.reason, PointsReason.firstShare);
+      expect(redeemed.reason, PointsReason.redeemed);
+      expect(redeemed.delta, -500);
       expect(other.reason, PointsReason.other);
+      expect(other.note, 'Something new');
     });
 
-    test('nothing expiring soon; the earn rules skip unknown ones', () async {
+    test('nothing expiring; fixed earn rules, no numbers', () async {
       final adapter = FakeHttpAdapter([
-        json(200, {
-          'balance': 0,
-          'expiringSoon': null,
-          'entries': {'items': <Object>[], 'total': 0},
-        }),
-        json(200, [
-          {'key': 'PIECE_VERIFIED', 'points': 50, 'dailyCap': null},
-          {'key': 'VIEWS_10', 'points': 5, 'dailyCap': 50},
-          {'key': 'PHONE_VERIFIED', 'points': 10, 'active': false},
-          {'key': 'NEW_RULE', 'points': 1},
-        ]),
+        json(200, {'balance': 0, 'entries': <Object>[]}),
       ]);
       final api = _api(adapter);
 
@@ -262,12 +265,14 @@ void main() {
       final rules = (await api.fetchEarnRules() as Ok<List<EarnRule>>).value;
 
       expect(page.expiringOn, isNull);
-      expect(adapter.requests.last.uri.path, '/rewards/rules');
+      expect(adapter.requests, hasLength(1));
       expect(rules.map((r) => r.reason), [
         PointsReason.pieceVerified,
-        PointsReason.views,
+        PointsReason.firstShare,
+        PointsReason.wardrobeShared,
+        PointsReason.phoneVerified,
       ]);
-      expect(rules.last.dailyCap, 50);
+      expect(rules.every((r) => r.points == null), isTrue);
     });
   });
 }

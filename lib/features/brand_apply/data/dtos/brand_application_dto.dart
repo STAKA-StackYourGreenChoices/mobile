@@ -34,7 +34,13 @@ class BrandApplicationDto {
 
   /// `PENDING | ACTIVE | REJECTED | SUSPENDED`.
   final String status;
+
+  /// The API's `contactName` (the person applying); `legalName` too.
+  @JsonKey(readValue: _readContactName)
   final String? legalName;
+
+  /// The API's `reviewReason`; `statusReason` too.
+  @JsonKey(readValue: _readReason)
   final String? statusReason;
   final String? description;
   final String? websiteUrl;
@@ -43,6 +49,9 @@ class BrandApplicationDto {
   final String? contactPhone;
   final String? logoUrl;
   final String? existingBrandId;
+
+  /// The API's `createdAt`; `appliedAt` too.
+  @JsonKey(readValue: _readAppliedAt)
   final DateTime? appliedAt;
 
   BrandApplication toDomain() => BrandApplication(
@@ -67,3 +76,12 @@ class BrandApplicationDto {
     appliedAt: appliedAt,
   );
 }
+
+Object? _readContactName(Map<dynamic, dynamic> json, String key) =>
+    json['contactName'] ?? json[key];
+
+Object? _readReason(Map<dynamic, dynamic> json, String key) =>
+    json['reviewReason'] ?? json[key];
+
+Object? _readAppliedAt(Map<dynamic, dynamic> json, String key) =>
+    json[key] ?? json['createdAt'];

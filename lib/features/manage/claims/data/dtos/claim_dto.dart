@@ -135,24 +135,23 @@ ClaimDetail claimDetailFromJson(Map<String, dynamic> json) => ClaimDetail(
   },
 );
 
-/// `{status, merchant?, purchaseDate?, total?, brandMatched?,
-/// productMatched?, dateOk?, duplicateOfClaimId?, score?}`. `total` may
-/// come as a number or as a decimal string.
+/// `{status: PENDING/DONE/UNREADABLE/FAILED, shopName?, purchaseDate?,
+/// totalMinor? (paise), brandMatch?, productMatch?, dateOk?,
+/// duplicateOfClaimId? (admins only), score?}`.
 ReceiptAnalysis receiptAnalysisFromJson(Map<String, dynamic> json) =>
     ReceiptAnalysis(
       status: AnalysisStatus.fromApi(json['status']),
-      merchant: json['merchant'] as String?,
+      merchant: json['shopName'] as String?,
       purchaseDate: switch (json['purchaseDate']) {
         final String date => DateTime.tryParse(date),
         _ => null,
       },
-      total: switch (json['total']) {
-        final num total => total,
-        final String total => num.tryParse(total),
+      total: switch (json['totalMinor']) {
+        final num minor => minor / 100,
         _ => null,
       },
-      brandMatched: json['brandMatched'] as bool?,
-      productMatched: json['productMatched'] as bool?,
+      brandMatched: json['brandMatch'] as bool?,
+      productMatched: json['productMatch'] as bool?,
       dateOk: json['dateOk'] as bool?,
       duplicateOfClaimId: json['duplicateOfClaimId'] as String?,
       score: (json['score'] as num?)?.toInt(),

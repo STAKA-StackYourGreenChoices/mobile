@@ -20,23 +20,21 @@ class BrandPortalRemoteDataSource {
     return brandProfileFromJson(response.data!);
   }
 
-  /// Multipart like the application, so the logo can go with it; empty
-  /// optional fields and an unchanged logo are left out.
+  /// JSON: the API's edit takes no files, so a new logo isn't sent yet.
+  /// Empty optional fields are left out.
   Future<BrandProfile> updateProfile(
     String brandId,
     BrandProfileDraft draft,
   ) async {
     final response = await _dio.patch<Map<String, dynamic>>(
       _brand(brandId),
-      data: FormData.fromMap({
+      data: {
         'name': draft.name,
         'contactEmail': draft.contactEmail,
         'description': ?draft.description,
         'websiteUrl': ?draft.websiteUrl,
         'contactPhone': ?draft.contactPhone,
-        if (draft.logo case final logo?)
-          'logo': MultipartFile.fromBytes(logo.bytes, filename: logo.name),
-      }),
+      },
     );
     return brandProfileFromJson(response.data!);
   }
@@ -56,11 +54,32 @@ class BrandPortalRemoteDataSource {
     required String emailOrPhone,
     required BrandRole role,
   }) => _dio.post<void>(
-    '${_brand(brandId)}/members',
-    data: {'emailOrPhone': emailOrPhone, 'role': brandRoleToJson(role)},
+    // `POST …/invites` with `{email}` or `{phone}` (E.164) and the role;
+    // the API sends the invite link.
+    '${_brand(brandId)}/invites',
+    data: {
+      if (emailOrPhone.contains('@'))
+        'email': emailOrPhone.trim()
+      else
+        'phone': emailOrPhone,
+      'role': brandRoleToJson(role),
+    },
   );
 
-  Future<void> removeMember(String brandId, String userId) => _dio.delete<void>(
-    '${_brand(brandId)}/members/${Uri.encodeComponent(userId)}',
-  );
+  /// The API removes by membership id, so it's looked up from the person.
+  Future<void> removeMember(String brandId, String userId) async {
+    final response = await _dio.get<List<dynamic>>(
+      '${_brand(brandId)}/members',
+    );
+    final membershipId = [
+      for (final item in response.data ?? const <dynamic>[])
+        if (item case {'id': final String id, 'userId': final String who}
+            when who == userId)
+          id,
+    ].firstOrNull;
+    if (membershipId == null) return;
+    await _dio.delete<void>(
+      '${_brand(brandId)}/members/${Uri.encodeComponent(membershipId)}',
+    );
+  }
 }

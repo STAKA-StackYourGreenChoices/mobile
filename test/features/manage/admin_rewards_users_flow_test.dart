@@ -112,7 +112,7 @@ void main() {
       await _tap(tester, find.text('Save changes'));
 
       final saved = rewards.savedRules.single;
-      expect(saved.key, 'VIEWS_10');
+      expect(saved.key, 'TEN_VIEWS');
       expect(saved.points, 8);
       expect(saved.dailyCap, isNull);
       expect(find.text('Changes saved'), findsOneWidget);
@@ -210,18 +210,23 @@ void main() {
           {
             'id': 'r1',
             'title': 'T',
-            'valueText': 'V',
             'pointsCost': 5,
             'startsAt': '2026-11-01T00:00:00.000Z',
-            'active': true,
+            'status': 'ACTIVE',
+            'disabledAt': null,
             'brand': {'id': 'b1', 'name': 'Terra Threads'},
           },
         ]),
-        json(201, null),
+        json(200, null),
         json(200, [
-          {'key': 'VIEWS_10', 'points': 5, 'dailyCap': 50, 'active': true},
+          {'key': 'TEN_VIEWS', 'points': 5, 'dailyCap': 50, 'enabled': true},
         ]),
-        json(200, {'key': 'VIEWS_10', 'points': 8, 'dailyCap': null}),
+        json(200, {
+          'key': 'TEN_VIEWS',
+          'points': 8,
+          'dailyCap': 100000,
+          'enabled': true,
+        }),
       ]);
       final api = _api(adapter, (c) => c.read(adminRewardsRepositoryProvider));
 
@@ -229,73 +234,73 @@ void main() {
       await api.switchOff('r1');
       final rules = (await api.fetchRules() as Ok<List<RewardRule>>).value;
       final saved = (await api.updateRule(
-        const RewardRule(key: 'VIEWS_10', points: 8),
+        const RewardRule(key: 'TEN_VIEWS', points: 8),
       ) as Ok<RewardRule>).value;
 
       final [list, off, getRules, patch] = adapter.requests;
       expect(list.uri.path, '/admin/rewards');
       expect(rewards.single.brandName, 'Terra Threads');
+      expect(rewards.single.reward.isActive, isTrue);
       expect(
         (off.method, off.uri.path),
         ('POST', '/admin/rewards/r1/deactivate'),
       );
+      expect(off.data, {'reason': 'Switched off by STAKA.'});
       expect(getRules.uri.path, '/admin/reward-rules');
       expect(rules.single.dailyCap, 50);
-      expect((patch.method, patch.uri.path), ('PATCH', '/admin/reward-rules'));
-      expect(patch.data, {
-        'key': 'VIEWS_10',
-        'points': 8,
-        'dailyCap': null,
-        'active': true,
-      });
+      expect(
+        (patch.method, patch.uri.path),
+        ('PATCH', '/admin/reward-rules/TEN_VIEWS'),
+      );
+      // No cap is the API's highest.
+      expect(patch.data, {'points': 8, 'dailyCap': 100000, 'enabled': true});
       expect(saved.points, 8);
+      expect(saved.dailyCap, isNull);
     });
 
-    test('users: search, one user, points and adjust', () async {
+    test('users: search, one user and adjust; no points for admins', () async {
       final user = {
         'id': 'u1',
         'name': 'Ada',
         'email': 'ada@example.com',
         'phone': null,
-        'pointsBalance': 1240,
+        'role': 'USER',
       };
       final adapter = FakeHttpAdapter([
-        json(200, {
-          'items': [user],
-          'total': 31,
-        }),
+        json(200, [user]),
         json(200, user),
-        json(200, {
-          'balance': 1240,
-          'expiringSoon': null,
-          'entries': {'items': <Object>[], 'total': 0},
-        }),
-        json(201, null),
+        json(201, {'id': 'p1', 'amount': -25}),
       ]);
-      final api = _api(adapter, (c) => c.read(adminUsersRepositoryProvider));
+      final api = _api(
+        adapter,
+        (c) => ApiAdminUsersRepository(c.read(dioProvider), () => 'req-1'),
+      );
 
       final page = (await api.search('ada') as Ok<AdminUserPage>).value;
       await api.fetchUser('u1');
       final points = (await api.fetchPoints('u1', 1) as Ok<PointsPage>).value;
       await api.adjustPoints('u1', delta: -25, note: 'Oops');
 
-      final [search, one, history, adjust] = adapter.requests;
-      expect(search.uri.path, '/admin/users');
+      final [search, one, adjust] = adapter.requests;
+      expect(search.uri.path, '/users');
       expect(search.uri.queryParameters, {
-        'q': 'ada',
+        'search': 'ada',
         'page': '1',
         'limit': '20',
       });
-      expect(page.total, 31);
-      expect(page.items.single.pointsBalance, 1240);
-      expect(one.uri.path, '/admin/users/u1');
-      expect(history.uri.path, '/admin/users/u1/points');
-      expect(points.balance, 1240);
+      expect(page.total, 1);
+      expect(page.items.single.pointsBalance, isNull);
+      expect(one.uri.path, '/users/u1');
+      expect(points.entries, isEmpty);
       expect(
         (adjust.method, adjust.uri.path),
         ('POST', '/admin/users/u1/points'),
       );
-      expect(adjust.data, {'delta': -25, 'note': 'Oops'});
+      expect(adjust.data, {
+        'amount': -25,
+        'reason': 'Oops',
+        'requestId': 'req-1',
+      });
     });
   });
 }

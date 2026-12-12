@@ -161,7 +161,7 @@ void main() {
   });
 
   group('form', () {
-    testWidgets('a new reward needs its title, value and cost', (tester) async {
+    testWidgets('a new reward needs its title and cost', (tester) async {
       final rewards = FakeBrandRewardsRepository();
       await _openBrandRewards(tester, rewards);
       await _tap(tester, find.widgetWithText(FilledButton, 'New reward'));
@@ -169,7 +169,8 @@ void main() {
       await _tap(tester, find.widgetWithText(FilledButton, 'New reward'));
 
       expect(find.text('Enter a title.'), findsOneWidget);
-      expect(find.text("Enter what it's worth."), findsOneWidget);
+      // The title is the offer: no separate value line.
+      expect(find.text("Enter what it's worth."), findsNothing);
       expect(
         find.text('Enter a whole number from 1 to 100,000.'),
         findsOneWidget,
@@ -183,7 +184,6 @@ void main() {
       await _tap(tester, find.widgetWithText(FilledButton, 'New reward'));
 
       await tester.enterText(_field('Title'), ' Free tote with any order ');
-      await tester.enterText(_field('Value'), 'Free tote');
       await tester.enterText(_field('Points it costs'), '250');
       await _tap(tester, find.widgetWithText(FilledButton, 'New reward'));
 
@@ -227,11 +227,10 @@ void main() {
       final reward = {
         'id': 'r1',
         'title': '₹200 off your next order',
-        'valueText': '₹200 off',
         'pointsCost': 500,
         'startsAt': '2026-11-01T00:00:00.000Z',
         'endsAt': null,
-        'active': false,
+        'status': 'PAUSED',
       };
       final adapter = FakeHttpAdapter([
         json(200, {
@@ -248,6 +247,7 @@ void main() {
       expect(adapter.requests.first.uri.path, '/brand/b1/rewards');
       expect(adapter.requests.last.uri.path, '/brand/b1/rewards/r1');
       expect(list.single.isActive, isFalse);
+      expect(list.single.valueText, '₹200 off your next order');
       expect(one.startsAt, DateTime.utc(2026, 11));
       expect(one.endsAt, isNull);
     });
@@ -256,15 +256,17 @@ void main() {
       final saved = {
         'id': 'r9',
         'title': 'T',
-        'valueText': 'V',
         'pointsCost': 100,
         'startsAt': '2026-11-25T00:00:00.000Z',
-        'active': true,
+        'status': 'ACTIVE',
       };
       final adapter = FakeHttpAdapter([
         json(201, saved),
         json(200, saved),
-        json(200, {'codesTotal': 10, 'codesLeft': 4, 'redeemed': 6}),
+        json(200, {
+          'stock': {'total': 10, 'available': 4, 'redeemed': 6, 'expired': 0},
+          'redemptions': 6,
+        }),
         json(201, {'added': 9, 'duplicates': 1}),
       ]);
       final api = _api(adapter);
@@ -287,7 +289,9 @@ void main() {
       final [create, update, statsCall, upload] = adapter.requests;
       expect((create.method, create.uri.path), ('POST', '/brand/b1/rewards'));
       expect(create.data, containsPair('pointsCost', 100));
-      expect(create.data, containsPair('endsAt', null));
+      expect(create.data, containsPair('status', 'ACTIVE'));
+      expect(create.data, isNot(contains('endsAt')));
+      expect(create.data, isNot(contains('valueText')));
       expect(
         (update.method, update.uri.path),
         ('PATCH', '/brand/b1/rewards/r9'),

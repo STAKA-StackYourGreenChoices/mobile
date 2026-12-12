@@ -19,20 +19,20 @@ class BrandReviewRemoteDataSource {
     BrandApplicationStatus.suspended => 'SUSPENDED',
   };
 
+  /// The API sends every brand (up to 100) and has no status filter, so
+  /// the tab's status is picked here.
   Future<List<ReviewBrand>> list(BrandApplicationStatus status) async {
-    final response = await _dio.get<Object>(
-      '/admin/brand-applications',
-      queryParameters: {'status': apiStatus(status)},
-    );
-    // A plain list, or a page with `items`: the contract doesn't say.
+    final response = await _dio.get<Object>('/admin/brand-applications');
     final items = switch (response.data) {
       final List<dynamic> list => list,
       {'items': final List<dynamic> list} => list,
       _ => const <dynamic>[],
     };
+    final wanted = apiStatus(status);
     return [
       for (final item in items)
-        reviewBrandFromJson(item as Map<String, dynamic>),
+        if (item case {'status': final String s} when s == wanted)
+          reviewBrandFromJson(item as Map<String, dynamic>),
     ];
   }
 
@@ -43,9 +43,14 @@ class BrandReviewRemoteDataSource {
     return reviewBrandFromJson(response.data!);
   }
 
+  /// The API answers with a short-lived link (`{url, expiresAt}`); the
+  /// file itself comes from there.
   Future<BrandDocument> document(String id) async {
-    final response = await _dio.get<List<int>>(
+    final link = await _dio.get<Map<String, dynamic>>(
       '/admin/brand-applications/${Uri.encodeComponent(id)}/document',
+    );
+    final response = await _dio.get<List<int>>(
+      link.data!['url'] as String,
       options: Options(responseType: ResponseType.bytes),
     );
     return BrandDocument(
@@ -56,11 +61,21 @@ class BrandReviewRemoteDataSource {
     );
   }
 
-  /// `approve`, `reject`, `suspend` or `reinstate`; the answer isn't read.
+  /// `POST /admin/brands/:id/review` with `{action, reason}`: `approve`,
+  /// `reject`, `suspend` or `reinstate`. The API wants a reason (3-500
+  /// characters) for every action; approve and reinstate send a fixed one.
   Future<void> decide(String id, String action, {String? reason}) =>
       _dio.post<void>(
-        '/admin/brands/${Uri.encodeComponent(id)}/$action',
-        data: {'reason': ?reason},
+        '/admin/brands/${Uri.encodeComponent(id)}/review',
+        data: {
+          'action': action,
+          'reason':
+              reason ??
+              switch (action) {
+                'approve' => 'Approved by STAKA.',
+                _ => 'Made active again by STAKA.',
+              },
+        },
       );
 }
 

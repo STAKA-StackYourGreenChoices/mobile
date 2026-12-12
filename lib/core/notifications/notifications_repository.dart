@@ -38,25 +38,28 @@ class ApiNotificationsRepository implements NotificationsRepository {
 
   @override
   Future<Result<NotificationPage>> fetchPage(int page) => guardApi(() async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      '/me/notifications',
-      queryParameters: {'page': page, 'limit': pageSize},
-    );
-    final body = response.data!;
+    // The API sends the latest 100 as one list (no paging, no counts), so
+    // the unread count is the unread ones in it, as on the website.
+    final response = await _dio.get<Object>('/me/notifications');
+    final list = switch (response.data) {
+      final List<dynamic> list => list,
+      {'items': final List<dynamic> list} => list,
+      _ => const <dynamic>[],
+    };
     final items = [
-      for (final item in body['items'] as List<dynamic>)
+      for (final item in list)
         AppNotification.fromJson(item as Map<String, dynamic>),
     ];
     return NotificationPage(
       items: items,
-      total: (body['total'] as num?)?.toInt() ?? items.length,
-      unreadCount: (body['unreadCount'] as num?)?.toInt() ?? 0,
+      total: items.length,
+      unreadCount: items.where((n) => !n.isRead).length,
     );
   });
 
   @override
   Future<Result<void>> markRead(String id) => guardApi(
-    () => _dio.post<void>('/me/notifications/${Uri.encodeComponent(id)}/read'),
+    () => _dio.patch<void>('/me/notifications/${Uri.encodeComponent(id)}/read'),
   );
 
   @override

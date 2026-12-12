@@ -9,10 +9,14 @@ import 'package:staka/core/sharing/share_target.dart';
 class FakeEventTracker implements EventTracker {
   final List<({ShareChannel channel, String? cardId})> shareClicks = [];
   final List<({String gtin, bool known})> scans = [];
+  final List<String> cardsFromScans = [];
 
   @override
   void scanned(String gtin, {required bool known}) =>
       scans.add((gtin: gtin, known: known));
+
+  @override
+  void addedFromScan(String cardId) => cardsFromScans.add(cardId);
 
   @override
   void shareClicked(ShareChannel channel, {String? cardId}) =>

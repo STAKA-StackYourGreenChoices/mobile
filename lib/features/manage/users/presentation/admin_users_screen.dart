@@ -140,10 +140,11 @@ class UserSearchResults extends StatelessWidget {
                           ],
                         ),
                       ),
-                      RowTrailing(
-                        l10n.pointsCount(user.pointsBalance),
-                        style: context.text.label,
-                      ),
+                      if (user.pointsBalance case final balance?)
+                        RowTrailing(
+                          l10n.pointsCount(balance),
+                          style: context.text.label,
+                        ),
                     ],
                   ),
                 ),

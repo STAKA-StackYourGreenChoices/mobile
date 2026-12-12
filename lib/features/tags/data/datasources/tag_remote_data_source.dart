@@ -32,10 +32,10 @@ class TagRemoteDataSource {
 
   /// `GET /me/cards/:id/stats` (V2-5).
   Future<CardStats> fetchStats(String cardId) async {
-    final response = await _dio.get<Map<String, dynamic>>(
+    final response = await _dio.get<List<dynamic>>(
       '/me/cards/${Uri.encodeComponent(cardId)}/stats',
     );
-    return CardStats.fromJson(response.data!);
+    return CardStats.fromRows(response.data ?? const []);
   }
 
   Future<OwnershipDto> matchOrder(String cardId) async {

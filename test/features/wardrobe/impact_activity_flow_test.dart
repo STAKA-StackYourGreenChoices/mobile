@@ -66,6 +66,29 @@ void main() {
     expect(find.text('150'), findsOneWidget);
   });
 
+  testWidgets("the API's four figures, without footprint or points", (
+    tester,
+  ) async {
+    await _openWardrobe(
+      tester,
+      impact: FakeImpactRepository(
+        impact: const Ok(
+          Impact(
+            pieces: 4,
+            verifiedPieces: 3,
+            sharedPieces: 2,
+            totalViews: 128,
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Your impact'), findsOneWidget);
+    expect(find.text('128'), findsOneWidget);
+    expect(find.text('Footprint owned'), findsNothing);
+  });
+
   testWidgets('no impact card when the API has none', (tester) async {
     await _openWardrobe(tester, impact: FakeImpactRepository());
 

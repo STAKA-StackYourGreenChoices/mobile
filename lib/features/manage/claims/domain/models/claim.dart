@@ -121,10 +121,14 @@ enum AnalysisStatus {
 
   final String apiName;
 
-  static AnalysisStatus fromApi(Object? value) => values.firstWhere(
-    (status) => status.apiName == value,
-    orElse: () => AnalysisStatus.pending,
-  );
+  static AnalysisStatus fromApi(Object? value) => switch (value) {
+    // Read, but nothing usable came out: the same advice as a failure.
+    'UNREADABLE' => failed,
+    _ => values.firstWhere(
+      (status) => status.apiName == value,
+      orElse: () => AnalysisStatus.pending,
+    ),
+  };
 }
 
 /// What the automatic check read on the receipt and how it compares with

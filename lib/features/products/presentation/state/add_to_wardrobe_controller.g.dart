@@ -67,7 +67,7 @@ final class AddToWardrobeControllerProvider
 }
 
 String _$addToWardrobeControllerHash() =>
-    r'1e849ac550984cf01af05e2640da85bcb7fae71b';
+    r'75ce4d74195c4bb10f65a6c41673b2eaac914a79';
 
 /// "Add to my wardrobe" for one product. On success the screen opens the
 /// new tag, and the wardrobe is told to reload.

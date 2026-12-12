@@ -100,36 +100,38 @@ void main() {
   });
 
   group('ApiEventTracker', () {
-    test('posts a share click with its card and channel', () async {
-      final adapter = FakeHttpAdapter([json(202, null), json(202, null)]);
+    test('posts a tag share; channels the API lacks are other', () async {
+      final adapter = FakeHttpAdapter([json(201, null), json(201, null)]);
       ApiEventTracker(
           Dio(BaseOptions(baseUrl: 'http://api.test'))
             ..httpClientAdapter = adapter,
         )
         ..shareClicked(ShareChannel.whatsapp, cardId: 'c1')
-        ..shareClicked(ShareChannel.qr);
+        ..shareClicked(ShareChannel.qr, cardId: 'c2')
+        // A wardrobe share has no card: the API can't take it.
+        ..shareClicked(ShareChannel.copy);
       await pumpEventQueue();
 
       expect(adapter.requests.map((r) => r.uri.path), ['/events', '/events']);
       expect(adapter.requests.map((r) => r.data), [
-        {'type': 'SHARE_CLICKED', 'cardId': 'c1', 'channel': 'whatsapp'},
-        {'type': 'SHARE_CLICKED', 'channel': 'qr'},
+        {'type': 'SHARED', 'cardId': 'c1', 'channel': 'whatsapp'},
+        {'type': 'SHARED', 'cardId': 'c2', 'channel': 'other'},
       ]);
     });
 
-    test('posts scans, known and unknown, with the code', () async {
-      final adapter = FakeHttpAdapter([json(202, null), json(202, null)]);
+    test('a scan is sent once the piece is a tag, not on lookup', () async {
+      final adapter = FakeHttpAdapter([json(201, null)]);
       ApiEventTracker(
           Dio(BaseOptions(baseUrl: 'http://api.test'))
             ..httpClientAdapter = adapter,
         )
         ..scanned('08901234500019', known: true)
-        ..scanned('4006381333931', known: false);
+        ..scanned('4006381333931', known: false)
+        ..addedFromScan('c9');
       await pumpEventQueue();
 
       expect(adapter.requests.map((r) => r.data), [
-        {'type': 'SCAN', 'gtin': '08901234500019'},
-        {'type': 'SCAN_UNKNOWN', 'gtin': '4006381333931'},
+        {'type': 'SCAN', 'cardId': 'c9', 'channel': 'direct'},
       ]);
     });
 
@@ -138,7 +140,7 @@ void main() {
       ApiEventTracker(
         Dio(BaseOptions(baseUrl: 'http://api.test'))
           ..httpClientAdapter = adapter,
-      ).shareClicked(ShareChannel.copy);
+      ).shareClicked(ShareChannel.copy, cardId: 'c1');
 
       await pumpEventQueue();
 

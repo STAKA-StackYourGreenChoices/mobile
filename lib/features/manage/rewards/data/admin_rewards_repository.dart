@@ -37,6 +37,9 @@ class RewardRule {
   final bool isActive;
 
   PointsReason get reason => PointsReason.fromApi(key);
+
+  /// The API's highest daily cap, used for "no cap".
+  static const noCap = 100000;
 }
 
 /// Admin moderation of rewards (V2-7) and the earn rules (V2-6).
@@ -84,8 +87,10 @@ class ApiAdminRewardsRepository implements AdminRewardsRepository {
 
   @override
   Future<Result<void>> switchOff(String rewardId) => guardApi(() async {
+    // The API wants a reason (3-500 characters); the app has no field.
     await _dio.post<void>(
       '/admin/rewards/${Uri.encodeComponent(rewardId)}/deactivate',
+      data: {'reason': 'Switched off by STAKA.'},
     );
   });
 
@@ -100,13 +105,14 @@ class ApiAdminRewardsRepository implements AdminRewardsRepository {
 
   @override
   Future<Result<RewardRule>> updateRule(RewardRule rule) => guardApi(() async {
+    // `PATCH /admin/reward-rules/:key`; every field is required, and a
+    // daily cap left empty is the API's highest (no real limit).
     final response = await _dio.patch<Map<String, dynamic>>(
-      '/admin/reward-rules',
+      '/admin/reward-rules/${Uri.encodeComponent(rule.key)}',
       data: {
-        'key': rule.key,
         'points': rule.points,
-        'dailyCap': rule.dailyCap,
-        'active': rule.isActive,
+        'dailyCap': rule.dailyCap ?? RewardRule.noCap,
+        'enabled': rule.isActive,
       },
     );
     return switch (response.data) {
@@ -118,7 +124,10 @@ class ApiAdminRewardsRepository implements AdminRewardsRepository {
   static RewardRule _rule(Map<String, dynamic> json) => RewardRule(
     key: json['key'] as String? ?? '',
     points: (json['points'] as num?)?.toInt() ?? 0,
-    dailyCap: (json['dailyCap'] as num?)?.toInt(),
-    isActive: json['active'] as bool? ?? true,
+    dailyCap: switch ((json['dailyCap'] as num?)?.toInt()) {
+      final cap? when cap < RewardRule.noCap => cap,
+      _ => null,
+    },
+    isActive: json['enabled'] as bool? ?? true,
   );
 }

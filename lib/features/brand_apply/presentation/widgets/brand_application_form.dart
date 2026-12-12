@@ -19,7 +19,6 @@ import 'package:staka/features/brand_apply/presentation/forms/brand_application_
 import 'package:staka/features/brand_apply/presentation/state/brand_application_submit_controller.dart';
 import 'package:staka/features/brand_apply/presentation/state/brand_file_picker.dart';
 import 'package:staka/features/brand_apply/presentation/widgets/brand_file_field.dart';
-import 'package:staka/features/brand_apply/presentation/widgets/listed_brand_field.dart';
 import 'package:staka/features/tags/presentation/widgets/receipt_source_sheet.dart';
 import 'package:staka/shared/widgets/buttons/app_button.dart';
 import 'package:staka/shared/widgets/feedback/app_form_alert.dart';
@@ -50,15 +49,12 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
 
   late final BrandApplication? _sent = widget.application;
   late final _name = TextEditingController(text: _sent?.name);
-  late final _legalName = TextEditingController(text: _sent?.legalName);
+  late final TextEditingController _legalName;
   late final _description = TextEditingController(text: _sent?.description);
   late final _website = TextEditingController(text: _sent?.websiteUrl);
-  late final _gstin = TextEditingController(text: _sent?.gstin);
   late final TextEditingController _contactEmail;
   late final TextEditingController _contactPhone;
 
-  late var _isClaiming = _sent?.existingBrandId != null;
-  late String? _listedBrandId = _sent?.existingBrandId;
   BrandFile? _logo;
   BrandFile? _document;
   String? _logoError;
@@ -70,6 +66,9 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
     // A new application starts with the person's own contact details.
     final session = ref.read(sessionControllerProvider);
     final user = session is SignedIn ? session.user : null;
+    _legalName = TextEditingController(
+      text: _sent?.legalName ?? (_sent == null ? user?.name : null),
+    );
     _contactEmail = TextEditingController(
       text: _sent?.contactEmail ?? (_sent == null ? user?.email : null),
     );
@@ -86,7 +85,6 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
       _legalName,
       _description,
       _website,
-      _gstin,
       _contactEmail,
       _contactPhone,
     ]) {
@@ -99,7 +97,6 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
       field.text.trim().isEmpty ? null : field.text.trim();
 
   BrandApplicationDraft _draft() {
-    final gstin = BrandApplicationRules.normalisedGstin(_gstin.text);
     return BrandApplicationDraft(
       name: _name.text.trim(),
       legalName: _legalName.text.trim(),
@@ -109,9 +106,7 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
         null => null,
       },
       websiteUrl: _optional(_website),
-      gstin: gstin.isEmpty ? null : gstin,
       description: _optional(_description),
-      existingBrandId: _isClaiming ? _listedBrandId : null,
       logo: _logo,
       document: _document,
     );
@@ -241,30 +236,13 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.lg - AppSpacing.xxs,
       children: [
-        ListedBrandField(
-          isClaiming: _isClaiming,
-          brandId: _listedBrandId,
-          validator: rules.listedBrand,
-          onClaimingChanged: (value) => setState(() => _isClaiming = value),
-          onBrandChanged: (brand) => setState(() {
-            _listedBrandId = brand.id;
-            _name.text = brand.name;
-          }),
-        ),
+        // Claiming a listed brand waits for the API (no field for it).
         AppTextField(
           label: l10n.fieldBrandName,
           controller: _name,
           validator: rules.name,
           errorText: nameError,
           inputFormatters: [LengthLimitingTextInputFormatter(100)],
-          textInputAction: TextInputAction.next,
-        ),
-        AppTextField(
-          label: l10n.fieldLegalName,
-          controller: _legalName,
-          helperText: l10n.legalNameHint,
-          validator: rules.legalName,
-          inputFormatters: [LengthLimitingTextInputFormatter(200)],
           textInputAction: TextInputAction.next,
         ),
         AppTextField(
@@ -283,14 +261,6 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
           helperText: l10n.optionalHint,
           validator: rules.website,
           keyboardType: TextInputType.url,
-          textInputAction: TextInputAction.next,
-        ),
-        AppTextField(
-          label: l10n.fieldGstin,
-          controller: _gstin,
-          helperText: l10n.gstinHint,
-          validator: rules.gstin,
-          inputFormatters: [LengthLimitingTextInputFormatter(20)],
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _continue(),
         ),
@@ -310,6 +280,15 @@ class _BrandApplicationFormState extends ConsumerState<BrandApplicationForm> {
           style: context.text.bodyMedium.copyWith(
             color: context.colors.inkMuted,
           ),
+        ),
+        // The person applying: the API's `contactName`.
+        AppTextField(
+          label: l10n.fieldYourName,
+          controller: _legalName,
+          validator: rules.legalName,
+          autofillHints: const [AutofillHints.name],
+          inputFormatters: [LengthLimitingTextInputFormatter(100)],
+          textInputAction: TextInputAction.next,
         ),
         AppTextField(
           label: l10n.fieldContactEmail,

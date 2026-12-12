@@ -104,26 +104,29 @@ class AdminUserView extends StatelessWidget {
           style: context.text.bodyMedium.copyWith(color: colors.inkMuted),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Card(
-          child: Padding(
-            padding: AppSpacing.card,
-            child: MergeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.shopperBalanceLabel,
-                    style: context.text.label.copyWith(color: colors.inkMuted),
-                  ),
-                  Text(
-                    NumberFormat.decimalPattern().format(user.pointsBalance),
-                    style: context.text.numericLarge,
-                  ),
-                ],
+        if (user.pointsBalance case final balance?)
+          Card(
+            child: Padding(
+              padding: AppSpacing.card,
+              child: MergeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.shopperBalanceLabel,
+                      style: context.text.label.copyWith(
+                        color: colors.inkMuted,
+                      ),
+                    ),
+                    Text(
+                      NumberFormat.decimalPattern().format(balance),
+                      style: context.text.numericLarge,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         AppButton(
           label: l10n.adjustPoints,
           icon: Icons.tune_rounded,
@@ -131,30 +134,33 @@ class AdminUserView extends StatelessWidget {
           isExpanded: true,
           onPressed: onAdjustPressed,
         ),
-        const SizedBox(height: AppSpacing.md),
-        Semantics(
-          header: true,
-          child: Text(l10n.latestPoints, style: context.text.headingSmall),
-        ),
-        switch (points) {
-          null => const AppLoader(),
-          Err(:final failure) => Text(
-            messageForFailure(failure, l10n),
-            style: context.text.bodyMedium,
+        // Without a balance there is no history to show either.
+        if (user.pointsBalance != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          Semantics(
+            header: true,
+            child: Text(l10n.latestPoints, style: context.text.headingSmall),
           ),
-          Ok(value: PointsPage(entries: [])) => Text(
-            l10n.pointsHistoryEmptyTitle,
-            style: context.text.bodyMedium.copyWith(color: colors.inkMuted),
-          ),
-          Ok(:final value) => Column(
-            children: [
-              for (final (index, entry) in value.entries.indexed) ...[
-                if (index > 0) const Divider(height: 1),
-                PointsEntryRow(entry: entry),
+          switch (points) {
+            null => const AppLoader(),
+            Err(:final failure) => Text(
+              messageForFailure(failure, l10n),
+              style: context.text.bodyMedium,
+            ),
+            Ok(value: PointsPage(entries: [])) => Text(
+              l10n.pointsHistoryEmptyTitle,
+              style: context.text.bodyMedium.copyWith(color: colors.inkMuted),
+            ),
+            Ok(:final value) => Column(
+              children: [
+                for (final (index, entry) in value.entries.indexed) ...[
+                  if (index > 0) const Divider(height: 1),
+                  PointsEntryRow(entry: entry),
+                ],
               ],
-            ],
-          ),
-        },
+            ),
+          },
+        ],
       ],
     );
   }

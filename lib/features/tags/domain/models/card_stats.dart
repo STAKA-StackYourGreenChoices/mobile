@@ -30,6 +30,29 @@ class CardStats {
     );
   }
 
+  /// The API's counts: `[{type, channel, _count: {_all}}]`. Views are
+  /// the `VIEW` rows; a view without a channel (`direct`) or with one the
+  /// app doesn't know counts as [ShareChannel.other]. The API counts no
+  /// visits to the brand yet, so [clicks] is 0.
+  factory fromRows(List<dynamic> rows) {
+    final byChannel = <ShareChannel, int>{};
+    var views = 0;
+    for (final row in rows) {
+      if (row case {
+        'type': 'VIEW',
+        'channel': final String? key,
+        '_count': {'_all': final num count},
+      }) {
+        final channel =
+            ShareChannel.values.where((c) => c.apiName == key).firstOrNull ??
+            ShareChannel.other;
+        byChannel[channel] = (byChannel[channel] ?? 0) + count.toInt();
+        views += count.toInt();
+      }
+    }
+    return CardStats(views: views, viewsByChannel: byChannel, clicks: 0);
+  }
+
   final int views;
   final Map<ShareChannel, int> viewsByChannel;
 

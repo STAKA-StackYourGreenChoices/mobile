@@ -54,28 +54,31 @@ class ApiAnalyticsRepository implements AnalyticsRepository {
       'to': _day.format(to),
       'brandId': ?brandId,
     };
+    // The API counts all time for now (it ignores the dates) and answers
+    // with Prisma groupBy rows: `[{type | channel, _count: {_all}}]`.
     final (funnel, channels, top) = await (
-      _dio.get<Map<String, dynamic>>(_path('funnel'), queryParameters: query),
-      _dio.get<Map<String, dynamic>>(_path('channels'), queryParameters: query),
-      _dio.get<Object>(
-        _path('top-products'),
-        queryParameters: {...query, 'limit': topProductCount},
-      ),
+      _dio.get<List<dynamic>>(_path('funnel'), queryParameters: query),
+      _dio.get<List<dynamic>>(_path('channels'), queryParameters: query),
+      _dio.get<Object>(_path('top-products'), queryParameters: query),
     ).wait;
-    final channelBody = channels.data ?? const {};
+    final byType = _counts(funnel.data, 'type');
     return AnalyticsReport(
+      // Only the steps the API records; a scan is counted when the piece
+      // is added (the app sends it then).
       funnel: {
-        for (final step in FunnelStep.values)
-          step: _int(funnel.data?[step.apiName]),
+        FunnelStep.scans: byType['SCAN'] ?? 0,
+        FunnelStep.shared: byType['SHARED'] ?? 0,
+        FunnelStep.viewed: byType['VIEW'] ?? 0,
       },
-      sharesByChannel: _byChannel(channelBody['shares']),
-      viewsByChannel: _byChannel(channelBody['views']),
+      // Channels aren't split into shares and views by the API.
+      sharesByChannel: const {},
+      viewsByChannel: _byChannel(_counts(channels.data, 'channel')),
       topProducts: [
         for (final item in switch (top.data) {
           final List<dynamic> list => list,
           {'items': final List<dynamic> list} => list,
           _ => const <dynamic>[],
-        })
+        }.take(topProductCount))
           ?_topProduct(item),
       ],
     );
@@ -83,10 +86,17 @@ class ApiAnalyticsRepository implements AnalyticsRepository {
 
   static int _int(Object? value) => (value as num?)?.toInt() ?? 0;
 
-  /// `{whatsapp: 12, ...}`; names the app doesn't know count as "other".
-  static Map<ShareChannel, int> _byChannel(Object? json) {
+  /// `[{<key>: name, _count: {_all: n}}]` as `{name: n}`.
+  static Map<String, int> _counts(List<dynamic>? rows, String key) => {
+    for (final row in rows ?? const <dynamic>[])
+      if (row case {'_count': {'_all': final num count}})
+        '${(row as Map<String, dynamic>)[key]}': count.toInt(),
+  };
+
+  /// `{whatsapp: 12, ...}`; names the app doesn't know (and `direct`, no
+  /// channel) count as "other".
+  static Map<ShareChannel, int> _byChannel(Map<String, int> json) {
     final counts = <ShareChannel, int>{};
-    if (json is! Map<String, dynamic>) return counts;
     for (final MapEntry(:key, :value) in json.entries) {
       final channel =
           ShareChannel.values.where((c) => c.apiName == key).firstOrNull ??
@@ -96,19 +106,19 @@ class ApiAnalyticsRepository implements AnalyticsRepository {
     return counts;
   }
 
-  /// `{product: {id, name, brand: {name}}, scans, verified, shared}`; a flat
-  /// `{id, name, brandName, ...}` is read too.
+  /// The API's `{productId, name, events}` (all events on its tags);
+  /// `{product: {id, name, brand: {name}}, scans, verified, shared}` too.
   static TopProduct? _topProduct(Object? json) {
     if (json is! Map<String, dynamic>) return null;
     final product = json['product'] as Map<String, dynamic>? ?? json;
-    final id = product['id'] as String?;
+    final id = product['id'] as String? ?? json['productId'] as String?;
     if (id == null) return null;
     final brand = product['brand'] as Map<String, dynamic>?;
     return TopProduct(
       id: id,
       name: product['name'] as String? ?? '',
       brandName: brand?['name'] as String? ?? json['brandName'] as String?,
-      scans: _int(json['scans']),
+      scans: _int(json['scans'] ?? json['events']),
       verified: _int(json['verified']),
       shared: _int(json['shared']),
     );

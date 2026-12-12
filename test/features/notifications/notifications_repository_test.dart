@@ -22,13 +22,13 @@ NotificationsRepository _repository(FakeHttpAdapter adapter) {
 }
 
 void main() {
-  test('reads a page with its target, unread count and total', () async {
+  test('reads the list (no paging); unread counted from it', () async {
     final adapter = FakeHttpAdapter([
       json(200, {
         'items': [
           {
             'id': 'n1',
-            'type': 'CLAIM_APPROVED',
+            'kind': 'CLAIM_APPROVED',
             'title': 'Your receipt was approved',
             'body': 'Organic Cotton Tee is now verified as yours.',
             'data': {'target': 'tag', 'id': 'c1'},
@@ -50,8 +50,6 @@ void main() {
             'createdAt': '2026-11-20T10:00:00.000Z',
           },
         ],
-        'total': 41,
-        'unreadCount': 5,
       }),
     ]);
 
@@ -60,9 +58,9 @@ void main() {
 
     final request = adapter.requests.single;
     expect(request.uri.path, '/me/notifications');
-    expect(request.uri.queryParameters, {'page': '2', 'limit': '20'});
-    expect(page.total, 41);
-    expect(page.unreadCount, 5);
+    expect(request.uri.queryParameters, isEmpty);
+    expect(page.total, 3);
+    expect(page.unreadCount, 2);
     final [first, second, third] = page.items;
     expect(first.target, NotificationTarget.tag);
     expect(first.targetId, 'c1');
@@ -82,7 +80,7 @@ void main() {
     expect(await repository.markAllRead(), isA<Ok<void>>());
 
     expect(adapter.requests.map((r) => '${r.method} ${r.uri.path}'), [
-      'POST /me/notifications/n%201/read',
+      'PATCH /me/notifications/n%201/read',
       'POST /me/notifications/read-all',
     ]);
   });

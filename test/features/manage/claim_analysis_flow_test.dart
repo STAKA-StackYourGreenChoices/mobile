@@ -229,7 +229,7 @@ void main() {
       expect(page.items.single.isDuplicate, isFalse);
     });
 
-    test('the detail reads the analysis, total as a string', () async {
+    test('the detail reads the analysis, total in paise', () async {
       final adapter = FakeHttpAdapter([
         json(
           200,
@@ -238,11 +238,11 @@ void main() {
               'history': <Object>[],
               'analysis': {
                 'status': 'DONE',
-                'merchant': 'Terra Threads',
+                'shopName': 'Terra Threads',
                 'purchaseDate': '2026-11-02',
-                'total': '1299.50',
-                'brandMatched': true,
-                'productMatched': null,
+                'totalMinor': 129950,
+                'brandMatch': true,
+                'productMatch': null,
                 'dateOk': false,
                 'duplicateOfClaimId': null,
                 'score': 71,
@@ -257,6 +257,8 @@ void main() {
 
       expect(analysis.status, AnalysisStatus.done);
       expect(analysis.total, 1299.5);
+      expect(analysis.merchant, 'Terra Threads');
+      expect(analysis.brandMatched, isTrue);
       expect(analysis.purchaseDate, DateTime(2026, 11, 2));
       expect(analysis.productMatched, isNull);
       expect(analysis.dateOk, isFalse);

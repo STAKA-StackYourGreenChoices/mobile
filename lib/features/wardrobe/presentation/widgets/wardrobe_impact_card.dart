@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +9,7 @@ import 'package:staka/core/l10n/l10n.dart';
 import 'package:staka/features/wardrobe/domain/models/impact.dart';
 import 'package:staka/shared/formatters/carbon_format.dart';
 
-/// "Your impact" at the top of the wardrobe (V2-5): six figures, and the
+/// "Your impact" at the top of the wardrobe (V2-5): four to six figures, the
 /// way to the activity timeline.
 class WardrobeImpactCard extends StatelessWidget {
   const new({required this.impact, required this.onActivityPressed, super.key});
@@ -19,15 +21,20 @@ class WardrobeImpactCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final number = NumberFormat.decimalPattern();
-    final carbon = carbonParts(impact.carbonGramsOwned, l10n);
     final figures = [
       (number.format(impact.pieces), null, l10n.impactPieces),
       (number.format(impact.verifiedPieces), null, l10n.impactVerified),
       (number.format(impact.sharedPieces), null, l10n.impactShared),
       (number.format(impact.totalViews), null, l10n.impactViews),
-      (carbon.value, carbon.unit, l10n.impactFootprint),
-      (number.format(impact.points), null, l10n.impactPoints),
+      if (impact.carbonGramsOwned case final grams?)
+        switch (carbonParts(grams, l10n)) {
+          final carbon => (carbon.value, carbon.unit, l10n.impactFootprint),
+        },
+      if (impact.points case final points?)
+        (number.format(points), null, l10n.impactPoints),
     ];
+    // Three a row for six; two a row for the API's four.
+    final perRow = figures.length % 3 == 0 ? 3 : 2;
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
@@ -47,13 +54,13 @@ class WardrobeImpactCard extends StatelessWidget {
                     style: context.text.headingSmall,
                   ),
                 ),
-                for (var row = 0; row < figures.length; row += 3)
+                for (var row = 0; row < figures.length; row += perRow)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       for (final (value, unit, label) in figures.sublist(
                         row,
-                        row + 3,
+                        min(row + perRow, figures.length),
                       ))
                         Expanded(
                           child: _Figure(
@@ -62,6 +69,9 @@ class WardrobeImpactCard extends StatelessWidget {
                             label: label,
                           ),
                         ),
+                      // Keeps a short last row in the same columns.
+                      for (var gap = figures.length; gap < row + perRow; gap++)
+                        const Spacer(),
                     ],
                   ),
               ],

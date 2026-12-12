@@ -27,28 +27,40 @@ final _from = DateTime(2026, 10, 27);
 final _to = DateTime(2026, 11, 25);
 
 void main() {
-  test('admin: reads funnel, channels and top products for a brand', () async {
+  test('admin: reads groupBy counts, channels and top products', () async {
     final adapter = FakeHttpAdapter([
-      json(200, {'scans': 100, 'added': 50, 'verified': 20, 'shared': 10}),
-      json(200, {
-        'shares': {'whatsapp': 6, 'qr': 4, 'telegram': 1},
-        'views': {'whatsapp': 9, 'pinterest': 2, 'tiktok': 3},
-      }),
-      json(200, {
-        'items': [
-          {
-            'product': {
-              'id': 'p1',
-              'name': 'Organic Cotton Tee',
-              'brand': {'name': 'Terra Threads'},
-            },
-            'scans': 40,
-            'verified': 12,
-            'shared': 5,
-          },
-          {'name': 'no id, skipped'},
-        ],
-      }),
+      json(200, [
+        {
+          'type': 'SCAN',
+          '_count': {'_all': 100},
+        },
+        {
+          'type': 'SHARED',
+          '_count': {'_all': 10},
+        },
+        {
+          'type': 'VIEW',
+          '_count': {'_all': 40},
+        },
+      ]),
+      json(200, [
+        {
+          'channel': 'whatsapp',
+          '_count': {'_all': 9},
+        },
+        {
+          'channel': 'direct',
+          '_count': {'_all': 3},
+        },
+        {
+          'channel': 'tiktok',
+          '_count': {'_all': 2},
+        },
+      ]),
+      json(200, [
+        {'productId': 'p1', 'name': 'Organic Cotton Tee', 'events': 40},
+        {'name': 'no id, skipped'},
+      ]),
     ]);
 
     final report = (await _repository(adapter, const AdminScope()).fetchReport(
@@ -67,28 +79,29 @@ void main() {
       'to': '2026-11-25',
       'brandId': 'b1',
     });
-    expect(adapter.requests.last.uri.queryParameters['limit'], '5');
+    // Only the steps the API records.
+    expect(report.funnel.keys, [
+      FunnelStep.scans,
+      FunnelStep.shared,
+      FunnelStep.viewed,
+    ]);
     expect(report.count(FunnelStep.scans), 100);
-    expect(report.count(FunnelStep.viewed), 0);
-    expect(report.sharesByChannel, {
-      ShareChannel.whatsapp: 6,
-      ShareChannel.qr: 4,
-      ShareChannel.other: 1,
+    expect(report.count(FunnelStep.viewed), 40);
+    expect(report.sharesByChannel, isEmpty);
+    expect(report.viewsByChannel, {
+      ShareChannel.whatsapp: 9,
+      ShareChannel.other: 5,
     });
-    expect(report.viewsByChannel[ShareChannel.other], 5);
     final top = report.topProducts.single;
     expect(top.name, 'Organic Cotton Tee');
-    expect(top.brandName, 'Terra Threads');
     expect(top.scans, 40);
   });
 
-  test('brand: its own paths; top products may be a plain list', () async {
+  test('brand: its own paths; nothing yet is an empty report', () async {
     final adapter = FakeHttpAdapter([
-      json(200, <String, Object?>{}),
-      json(200, <String, Object?>{}),
-      json(200, [
-        {'id': 'p2', 'name': 'Hemp Overshirt', 'scans': 3},
-      ]),
+      json(200, <Object>[]),
+      json(200, <Object>[]),
+      json(200, <Object>[]),
     ]);
 
     final report = (await _repository(
@@ -101,7 +114,6 @@ void main() {
       adapter.requests.first.uri.queryParameters.containsKey('brandId'),
       isFalse,
     );
-    expect(report.topProducts.single.name, 'Hemp Overshirt');
-    expect(report.sharesByChannel, isEmpty);
+    expect(report.isEmpty, isTrue);
   });
 }

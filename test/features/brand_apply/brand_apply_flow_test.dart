@@ -7,7 +7,6 @@ import 'package:staka/features/brand_apply/domain/models/brand_application.dart'
 import 'package:staka/features/brand_apply/domain/models/brand_file.dart';
 import 'package:staka/features/tags/presentation/state/receipt_picker.dart';
 
-import '../../helpers/admin_product_fakes.dart';
 import '../../helpers/auth_fakes.dart';
 import '../../helpers/brand_apply_fakes.dart';
 import '../../helpers/fake_http_adapter.dart';
@@ -38,6 +37,8 @@ Future<void> _type(WidgetTester tester, String label, String text) async {
   await tester.enterText(_field(label), text);
 }
 
+const _adaName = 'Ada Lovelace';
+
 /// Signed in as Ada (email, no phone), on "Bring your brand to STAKA".
 Future<void> _openBrandApplications(
   WidgetTester tester, {
@@ -56,10 +57,9 @@ Future<void> _openBrandApplications(
   await _tap(tester, find.text('Bring your brand to STAKA'));
 }
 
-/// Step 1 with the two required fields, then on to step 2.
+/// Step 1 with its required field, then on to step 2.
 Future<void> _fillBrandStep(WidgetTester tester) async {
   await _type(tester, 'Brand name', 'Terra Threads');
-  await _type(tester, 'Legal name', 'Terra Threads Private Limited');
   await _tap(tester, find.text('Continue'));
 }
 
@@ -87,13 +87,15 @@ void main() {
     expect(find.text('Step 1 of 3'), findsOneWidget);
     await _tap(tester, find.text('Continue'));
     expect(find.text('Enter the brand name'), findsOneWidget);
-    expect(find.text("Enter your brand's legal name"), findsOneWidget);
+    // The API takes no GSTIN and no claim of a listed brand yet.
+    expect(find.text('GSTIN'), findsNothing);
+    expect(find.text('My brand is already on STAKA'), findsNothing);
 
-    await _type(tester, 'GSTIN', '33aaact 1234f1z5');
     await _fillBrandStep(tester);
 
-    // Step 2 starts with Ada's own email.
+    // Step 2 starts with Ada's own name and email.
     expect(find.text('How we reach you'), findsOneWidget);
+    expect(_textIn('Your name'), _adaName);
     expect(_textIn('Contact email'), 'ada@example.com');
     await _tap(tester, find.text('Continue'));
 
@@ -110,8 +112,8 @@ void main() {
     final (id, draft) = repository.sent.single;
     expect(id, isNull);
     expect(draft.name, 'Terra Threads');
-    expect(draft.legalName, 'Terra Threads Private Limited');
-    expect(draft.gstin, '33AAACT1234F1Z5');
+    expect(draft.legalName, _adaName);
+    expect(draft.gstin, isNull);
     expect(draft.contactEmail, 'ada@example.com');
     expect(draft.contactPhone, isNull);
     expect(draft.websiteUrl, isNull);
@@ -132,35 +134,6 @@ void main() {
       findsOneWidget,
     );
     expect(repository.loads, 1);
-  });
-
-  testWidgets('claiming a listed brand sends its id and fills its name', (
-    tester,
-  ) async {
-    final repository = FakeBrandApplicationRepository(
-      listed: Ok([brandSummary('b7', 'Terra Threads')]),
-      sends: [Ok(brandApplication(existingBrandId: 'b7'))],
-    );
-    await _openBrandApplications(tester, repository: repository);
-    await _tap(tester, find.text('Start your application'));
-
-    await _tap(tester, find.text('My brand is already on STAKA'));
-    await _tap(tester, find.text('Continue'));
-    // The hint and the error.
-    expect(find.text('Choose your brand'), findsNWidgets(2));
-
-    await _tap(tester, find.byType(DropdownButtonFormField<String>));
-    await _tap(tester, find.text('Terra Threads').last);
-    expect(_textIn('Brand name'), 'Terra Threads');
-
-    await _type(tester, 'Legal name', 'Terra Threads Private Limited');
-    await _tap(tester, find.text('Continue'));
-    await _tap(tester, find.text('Continue'));
-    await _tap(tester, find.text('Send application'));
-
-    final (_, draft) = repository.sent.single;
-    expect(draft.existingBrandId, 'b7');
-    expect(draft.name, 'Terra Threads');
   });
 
   testWidgets('a taken name goes back to step 1 and says so', (tester) async {
@@ -235,7 +208,7 @@ void main() {
     await _tap(tester, find.byType(BackButton));
 
     expect(find.text('Step 1 of 3'), findsOneWidget);
-    expect(_textIn('Legal name'), 'Terra Threads Private Limited');
+    expect(_textIn('Brand name'), 'Terra Threads');
 
     await _tap(tester, find.byType(BackButton));
     expect(find.text('Start your application'), findsOneWidget);
@@ -265,8 +238,8 @@ void main() {
 
     expect(find.text('Edit your application'), findsOneWidget);
     expect(_textIn('Brand name'), 'Terra Threads');
-    expect(_textIn('GSTIN'), '33AAACT1234F1Z5');
     await _tap(tester, find.text('Continue'));
+    expect(_textIn('Your name'), rejected.legalName);
     expect(_textIn('Contact email'), 'hello@terrathreads.example');
     expect(_textIn('Contact phone'), isNotEmpty);
     await _tap(tester, find.text('Continue'));

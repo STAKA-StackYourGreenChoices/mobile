@@ -60,7 +60,7 @@ Map<String, Object?> _claim({String status = 'REJECTED', Object? dispute}) => {
 
 void main() {
   group('brand review', () {
-    test('lists by API status, newest first; reads both list shapes', () async {
+    test('picks the tab status from all brands, newest first', () async {
       final adapter = FakeHttpAdapter([
         json(200, [
           _brand(id: 'old', appliedAt: '2026-11-01T10:00:00.000Z'),
@@ -71,9 +71,11 @@ void main() {
               'verificationDocPath': 'docs/b1.pdf',
             },
           ),
+          _brand(id: 'live', status: 'ACTIVE'),
         ]),
         json(200, {
           'items': [
+            _brand(id: 'waiting'),
             _brand(
               status: 'ACTIVE',
               extra: {'memberCount': 3, 'hasDocument': false},
@@ -93,8 +95,8 @@ void main() {
       );
 
       expect(adapter.requests[0].path, '/admin/brand-applications');
-      expect(adapter.requests[0].queryParameters, {'status': 'PENDING'});
-      expect(adapter.requests[1].queryParameters, {'status': 'ACTIVE'});
+      // The API has no status filter: every brand comes back.
+      expect(adapter.requests[0].queryParameters, isEmpty);
       final brands = (pending as Ok<List<ReviewBrand>>).value;
       expect([for (final b in brands) b.id], ['new', 'old']);
       expect(brands.first.memberCount, 2);
@@ -105,7 +107,7 @@ void main() {
       expect((activeBrand.memberCount, activeBrand.hasDocument), (3, false));
     });
 
-    test('decisions post to /admin/brands/:id/<action>', () async {
+    test('decisions post to /admin/brands/:id/review with a reason', () async {
       final adapter = FakeHttpAdapter([
         for (var i = 0; i < 4; i++) json(201, {}),
       ]);
@@ -121,22 +123,16 @@ void main() {
       expect([
         for (final r in adapter.requests) r.method,
       ], everyElement('POST'));
-      expect(
-        [for (final r in adapter.requests) r.path],
-        [
-          '/admin/brands/b1/approve',
-          '/admin/brands/b1/reject',
-          '/admin/brands/b1/suspend',
-          '/admin/brands/b1/reinstate',
-        ],
-      );
+      expect([
+        for (final r in adapter.requests) r.path,
+      ], everyElement('/admin/brands/b1/review'));
       expect(
         [for (final r in adapter.requests) r.data],
         [
-          isEmpty,
-          {'reason': 'Document unreadable'},
-          {'reason': 'Approving its own fakes'},
-          isEmpty,
+          {'action': 'approve', 'reason': 'Approved by STAKA.'},
+          {'action': 'reject', 'reason': 'Document unreadable'},
+          {'action': 'suspend', 'reason': 'Approving its own fakes'},
+          {'action': 'reinstate', 'reason': 'Made active again by STAKA.'},
         ],
       );
     });

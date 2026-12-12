@@ -91,7 +91,7 @@ void main() {
       final form = request.data as FormData;
       expect(Map.fromEntries(form.fields), {
         'name': 'Terra Threads',
-        'legalName': 'Terra Threads Private Limited',
+        'contactName': 'Terra Threads Private Limited',
         'contactEmail': 'hello@terrathreads.example',
       });
       expect(form.files, isEmpty);
@@ -102,7 +102,7 @@ void main() {
     },
   );
 
-  test('every field and both files go under the API names', () async {
+  test('the API names; no GSTIN or listed brand (not taken)', () async {
     api = FakeHttpAdapter([json(201, _brandJson())]);
 
     await repository().apply(
@@ -123,13 +123,11 @@ void main() {
     final form = api.requests.single.data as FormData;
     expect(Map.fromEntries(form.fields), {
       'name': 'Terra Threads',
-      'legalName': 'Terra Threads Private Limited',
+      'contactName': 'Terra Threads Private Limited',
       'contactEmail': 'hello@terrathreads.example',
       'contactPhone': '+919876543210',
       'websiteUrl': 'https://terrathreads.example',
-      'gstin': '33AAACT1234F1Z5',
       'description': 'Organic cotton basics.',
-      'existingBrandId': 'b7',
     });
     expect(
       [for (final file in form.files) (file.key, file.value.filename)],

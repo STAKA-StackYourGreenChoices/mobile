@@ -10,8 +10,8 @@ class Impact {
     required this.verifiedPieces,
     required this.sharedPieces,
     required this.totalViews,
-    required this.carbonGramsOwned,
-    required this.points,
+    this.carbonGramsOwned,
+    this.points,
   });
 
   final int pieces;
@@ -21,9 +21,12 @@ class Impact {
   /// Views of the shopper's public tags and wardrobe.
   final int totalViews;
 
-  /// The footprint of the pieces they own.
-  final int carbonGramsOwned;
-  final int points;
+  /// The footprint of the pieces they own. Null when the API doesn't
+  /// send it (it doesn't yet), and the tile is left out.
+  final int? carbonGramsOwned;
+
+  /// Null when the API doesn't send it; the tile is left out.
+  final int? points;
 }
 
 /// What an activity entry is about. The API's names are fixed: keep
@@ -49,8 +52,12 @@ enum ActivityType {
 
   final String apiName;
 
-  static ActivityType fromApi(String? name) =>
-      values.firstWhere((t) => t.apiName == name, orElse: () => other);
+  static ActivityType fromApi(String? name) => switch (name) {
+    // The API's own event names.
+    'VIEW' => tagViewed,
+    'SHARED' => shareClicked,
+    _ => values.firstWhere((t) => t.apiName == name, orElse: () => other),
+  };
 }
 
 /// One entry of `GET /me/activity`.

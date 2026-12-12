@@ -157,10 +157,13 @@ class EarnRulesCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    RowTrailing(
-                      '+${l10n.pointsCount(rule.points)}',
-                      style: context.text.label.copyWith(color: colors.success),
-                    ),
+                    if (rule.points case final points?)
+                      RowTrailing(
+                        '+${l10n.pointsCount(points)}',
+                        style: context.text.label.copyWith(
+                          color: colors.success,
+                        ),
+                      ),
                   ],
                 ),
               ),

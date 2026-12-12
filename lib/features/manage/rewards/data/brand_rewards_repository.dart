@@ -102,11 +102,13 @@ class ApiBrandRewardsRepository implements BrandRewardsRepository {
         final response = await _dio.get<Map<String, dynamic>>(
           '${_path(brandId, id)}/stats',
         );
-        final json = response.data!;
+        // `{stock: {total, available, redeemed, expired}, redemptions, …}`
+        final stock =
+            response.data!['stock'] as Map<String, dynamic>? ?? const {};
         return RewardStats(
-          codesTotal: _int(json['codesTotal']),
-          codesLeft: _int(json['codesLeft']),
-          redeemed: _int(json['redeemed']),
+          codesTotal: _int(stock['total']),
+          codesLeft: _int(stock['available']),
+          redeemed: _int(stock['redeemed']),
         );
       });
 
@@ -136,12 +138,13 @@ class ApiBrandRewardsRepository implements BrandRewardsRepository {
 
   static int _int(Object? value) => (value as num?)?.toInt() ?? 0;
 
-  /// `{id, title, valueText, pointsCost, description?, terms?, startsAt,
-  /// endsAt?, active}`.
+  /// `{id, title, pointsCost, description?, terms?, startsAt?, endsAt?,
+  /// status: DRAFT/ACTIVE/PAUSED/ARCHIVED, disabledAt?}`. On means ACTIVE
+  /// and not switched off by STAKA. The title is the offer.
   static BrandReward rewardFromJson(Map<String, dynamic> json) => BrandReward(
     id: json['id'] as String,
     title: json['title'] as String? ?? '',
-    valueText: json['valueText'] as String? ?? '',
+    valueText: json['valueText'] as String? ?? json['title'] as String? ?? '',
     pointsCost: _int(json['pointsCost']),
     description: json['description'] as String?,
     terms: json['terms'] as String?,
@@ -153,6 +156,6 @@ class ApiBrandRewardsRepository implements BrandRewardsRepository {
       final String at => DateTime.parse(at),
       _ => null,
     },
-    isActive: json['active'] as bool? ?? true,
+    isActive: json['status'] == 'ACTIVE' && json['disabledAt'] == null,
   );
 }
