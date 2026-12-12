@@ -36,7 +36,8 @@ void main() {
     await waitFor(tester, find.text('Products'));
     await tapText(tester, 'Products');
     await waitFor(tester, find.textContaining('Showing 1–'));
-    await tester.enterText(find.byType(TextField), 'Organic Cotton');
+    // The catalog has many organic cotton pieces: search the seeded code.
+    await tester.enterText(find.byType(TextField), seededGtin);
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await waitFor(tester, find.text('Terra Threads, $seededGtin'));
     // Admins don't edit products; a tap offers to hide it. Cancel.
