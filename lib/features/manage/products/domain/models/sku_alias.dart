@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 /// lines and receipts match it.
 @immutable
 class SkuAlias {
-  const new({required this.source, required this.code});
+  const new({required this.source, required this.code, this.id});
+
+  /// The API's id once saved; removing one needs it.
+  final String? id;
 
   /// The shop's name, e.g. "Myntra".
   final String source;

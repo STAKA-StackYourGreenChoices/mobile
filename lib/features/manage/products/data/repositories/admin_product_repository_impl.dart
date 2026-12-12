@@ -106,7 +106,7 @@ extension on ProductDto {
       for (final variant in variants ?? const <ProductVariantDto>[])
         variant.id: [
           for (final alias in variant.aliases ?? const <SkuAliasDto>[])
-            SkuAlias(source: alias.source, code: alias.code),
+            SkuAlias(source: alias.source, code: alias.code, id: alias.id),
         ],
     },
   );

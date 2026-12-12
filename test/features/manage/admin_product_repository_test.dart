@@ -222,23 +222,33 @@ void main() {
       ]);
     });
 
-    test('other shop codes: POST and DELETE on the variant', () async {
-      final (repository, adapter) = _repository([json(201, {}), json(200, {})]);
-      const alias = SkuAlias(source: 'Myntra', code: 'MY-123');
+    test('other shop codes: POST on the variant, DELETE by id', () async {
+      final (repository, adapter) = _repository([
+        json(201, {}),
+        json(201, {}),
+        json(200, {}),
+      ]);
+      const alias = SkuAlias(source: 'Myntra', code: 'MY-123', id: 'a1');
 
       await repository.addAlias('p1', 'v1', alias);
+      await repository.addAlias(
+        'p1',
+        'v1',
+        const SkuAlias(source: '', code: 'X-1'),
+      );
       await repository.removeAlias('p1', 'v1', alias);
 
       expect(
         [for (final r in adapter.requests) (r.method, r.path)],
         [
           ('POST', '/products/p1/variants/v1/aliases'),
-          ('DELETE', '/products/p1/variants/v1/aliases'),
+          ('POST', '/products/p1/variants/v1/aliases'),
+          ('DELETE', '/products/p1/variants/v1/aliases/a1'),
         ],
       );
-      for (final request in adapter.requests) {
-        expect(request.data, {'source': 'Myntra', 'code': 'MY-123'});
-      }
+      expect(adapter.requests[0].data, {'code': 'MY-123', 'source': 'Myntra'});
+      // No shop name: none sent (the API's is optional).
+      expect(adapter.requests[1].data, {'code': 'X-1'});
     });
 
     test('a read brings each variant and its other shop codes', () async {
@@ -251,7 +261,9 @@ void main() {
               'gtin': '08901234500019',
               'sku': 'TT-TEE-01',
               'aliases': [
-                {'source': 'Myntra', 'code': 'MY-1'},
+                {'id': 'a1', 'source': 'Myntra', 'code': 'MY-1'},
+                // The API's source is optional.
+                {'id': 'a2', 'code': 'NYKA-519618'},
               ],
             },
             {'id': 'v2', 'gtin': '08901234500057', 'sku': 'TT-TEE-02'},
@@ -263,8 +275,12 @@ void main() {
 
       final editable = (result as Ok<EditableProduct>).value;
       expect(editable.product.variants, hasLength(2));
+      expect(editable.aliases['v1']!.first.id, 'a1');
       expect(editable.aliases, {
-        'v1': [const SkuAlias(source: 'Myntra', code: 'MY-1')],
+        'v1': [
+          const SkuAlias(source: 'Myntra', code: 'MY-1'),
+          const SkuAlias(source: '', code: 'NYKA-519618'),
+        ],
         'v2': <SkuAlias>[],
       });
     });

@@ -38,7 +38,11 @@ class ProductEditorRemoteDataSource {
   Future<void> addAlias(String productId, String variantId, SkuAlias alias) =>
       _dio.post<void>(
         _aliasesPath(productId, variantId),
-        data: {'source': alias.source, 'code': alias.code},
+        // The shop's name is optional; an empty one isn't sent.
+        data: {
+          'code': alias.code,
+          if (alias.source.isNotEmpty) 'source': alias.source,
+        },
       );
 
   Future<void> removeAlias(
@@ -46,8 +50,9 @@ class ProductEditorRemoteDataSource {
     String variantId,
     SkuAlias alias,
   ) => _dio.delete<void>(
-    _aliasesPath(productId, variantId),
-    data: {'source': alias.source, 'code': alias.code},
+    // `DELETE …/aliases/:aliasId`: only a saved alias (with its id) can go.
+    '${_aliasesPath(productId, variantId)}/'
+    '${Uri.encodeComponent(alias.id ?? alias.code)}',
   );
 
   String _aliasesPath(String productId, String variantId) => _scope.path(
