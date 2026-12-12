@@ -234,12 +234,21 @@ void main() {
             },
           ],
         }),
+        json(200, [
+          {
+            'id': 'c1',
+            'product': {'name': 'Organic Cotton Tee'},
+          },
+        ]),
       ]);
 
       final page = (await _api(adapter).fetchPoints(1) as Ok<PointsPage>).value;
 
-      expect(adapter.requests.single.uri.path, '/me/points');
-      expect(adapter.requests.single.uri.queryParameters, isEmpty);
+      expect(adapter.requests.map((r) => r.uri.path), [
+        '/me/points',
+        '/digital-cards/mine',
+      ]);
+      expect(adapter.requests.first.uri.queryParameters, isEmpty);
       expect(page.balance, 1240);
       // Both credits that run out on the soonest day.
       expect(page.expiringPoints, 120);
@@ -248,6 +257,7 @@ void main() {
       final [verified, shared, redeemed, other] = page.entries;
       expect(verified.reason, PointsReason.pieceVerified);
       expect(verified.delta, 50);
+      expect(verified.productName, 'Organic Cotton Tee');
       expect(shared.reason, PointsReason.firstShare);
       expect(redeemed.reason, PointsReason.redeemed);
       expect(redeemed.delta, -500);
@@ -258,6 +268,7 @@ void main() {
     test('nothing expiring; fixed earn rules, no numbers', () async {
       final adapter = FakeHttpAdapter([
         json(200, {'balance': 0, 'entries': <Object>[]}),
+        json(500, null),
       ]);
       final api = _api(adapter);
 
@@ -265,7 +276,8 @@ void main() {
       final rules = (await api.fetchEarnRules() as Ok<List<EarnRule>>).value;
 
       expect(page.expiringOn, isNull);
-      expect(adapter.requests, hasLength(1));
+      // The tags failing doesn't fail the history.
+      expect(adapter.requests, hasLength(2));
       expect(rules.map((r) => r.reason), [
         PointsReason.pieceVerified,
         PointsReason.firstShare,

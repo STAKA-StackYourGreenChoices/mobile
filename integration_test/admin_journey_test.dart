@@ -92,7 +92,7 @@ void main() {
     await waitFor(tester, find.textContaining('How many points each'));
     await tester.pageBack();
 
-    // Users: find this run's shopper and open their points.
+    // Users: find this run's shopper and open their page.
     const usersTile = 'Find a shopper to see and adjust their points.';
     await waitFor(tester, find.text(usersTile));
     await tapText(tester, usersTile);
@@ -101,8 +101,9 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await waitFor(tester, find.text(shopperName));
     await tapText(tester, shopperName);
-    await waitFor(tester, find.text('Points balance'));
-    await waitFor(tester, find.text('Latest points'));
+    // The API tells admins no balance yet: the page offers Adjust points.
+    await waitFor(tester, find.text('Adjust points'));
+    expect(find.text('Points balance'), findsNothing);
     await tester.pageBack();
     await tester.pageBack();
 

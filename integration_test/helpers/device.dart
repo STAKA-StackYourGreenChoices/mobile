@@ -48,6 +48,13 @@ Future<void> signInWithEmail(
 Future<void> signOut(WidgetTester tester) async {
   await tapOn(tester, navTab('Account'));
   await waitFor(tester, find.text('Sign out'));
+  // A message bar (e.g. "Password changed") can sit over the button.
+  final scaffold = find.byType(Scaffold);
+  if (scaffold.evaluate().isNotEmpty) {
+    ScaffoldMessenger.maybeOf(tester.element(scaffold.first))
+        ?.removeCurrentSnackBar();
+    await tester.pumpAndSettle();
+  }
   await tapText(tester, 'Sign out');
   await waitFor(tester, find.text('Continue with phone number'));
 }

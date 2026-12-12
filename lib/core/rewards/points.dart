@@ -93,7 +93,11 @@ DateTime? _date(Object? value) =>
 /// `GET /me/points`: `{balance, entries: [entry]}`, the latest 100 entries.
 /// What expires next is worked out here: the unspent credits with the
 /// earliest expiry day.
-PointsPage pointsPageFromJson(Map<String, dynamic> body) {
+/// [names] maps a tag's id to its product's name, for the sentences.
+PointsPage pointsPageFromJson(
+  Map<String, dynamic> body, {
+  Map<String, String> names = const {},
+}) {
   final raw = [
     for (final entry in body['entries'] as List<dynamic>? ?? const [])
       entry as Map<String, dynamic>,
@@ -112,7 +116,9 @@ PointsPage pointsPageFromJson(Map<String, dynamic> body) {
       expiring += left;
     }
   }
-  final entries = [for (final entry in raw) pointsEntryFromJson(entry)];
+  final entries = [
+    for (final entry in raw) pointsEntryFromJson(entry, names: names),
+  ];
   return PointsPage(
     balance: _int(body['balance']),
     expiringPoints: expiring,
@@ -127,14 +133,21 @@ PointsPage pointsPageFromJson(Map<String, dynamic> body) {
 /// key; the rest are told apart by `actionKey` (`spend:…:redeem:…`,
 /// `reverse:…`, `expire:…`, `adjust:…`). `reason` is free text: the
 /// admin's note on an adjustment, or why points were taken back.
-PointsEntry pointsEntryFromJson(Map<String, dynamic> json) {
+/// An earn's `actionKey` ends with the tag it was for
+/// (`earn:<user>:PIECE_VERIFIED:<cardId>`), named from [names].
+PointsEntry pointsEntryFromJson(
+  Map<String, dynamic> json, {
+  Map<String, String> names = const {},
+}) {
   final reason = _reasonOf(json);
+  final action = json['actionKey'] as String? ?? '';
   final text = json['reason'] as String?;
   return PointsEntry(
     delta: _int(json['amount']),
     reason: reason,
     at: DateTime.parse(json['createdAt'] as String),
     expiresAt: _date(json['expiresAt']),
+    productName: names[action.split(':').last],
     note: switch (reason) {
       PointsReason.adjusted ||
       PointsReason.reversed ||

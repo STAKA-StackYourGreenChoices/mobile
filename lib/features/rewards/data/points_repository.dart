@@ -30,9 +30,23 @@ class ApiPointsRepository implements PointsRepository {
 
   @override
   Future<Result<PointsPage>> fetchPoints(int page) => guardApi(() async {
-    // One page: the API sends the latest 100 entries, no paging.
-    final response = await _dio.get<Map<String, dynamic>>('/me/points');
-    return pointsPageFromJson(response.data!);
+    // One page: the API sends the latest 100 entries, no paging. Entries
+    // name no product, so names come from the shopper's tags (best effort).
+    final (points, cards) = await (
+      _dio.get<Map<String, dynamic>>('/me/points'),
+      _dio
+          .get<List<dynamic>>('/digital-cards/mine')
+          .then<List<dynamic>?>((r) => r.data, onError: (Object _) => null),
+    ).wait;
+    final names = <String, String>{
+      for (final card in cards ?? const <dynamic>[])
+        if (card case {
+          'id': final String id,
+          'product': {'name': final String name},
+        })
+          id: name,
+    };
+    return pointsPageFromJson(points.data!, names: names);
   });
 
   /// The API keeps its rules for admins (`/admin/reward-rules`), so
