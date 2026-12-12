@@ -22,8 +22,17 @@ Local setup that is running/needed:
   (run outside the sandbox).
 - OTP codes print in the API console (ConsoleSmsSender); type them on the phone.
 
+Phone results so far (shopper journey): sign-up, email link screen, scan, add, order
+match, wardrobe and Rewards all pass on the real API. **Open bug:** after Account >
+Change password (the app signs in again with the new password), tapping **Sign out**
+leaves the app on Account (journey line 97 times out waiting for "Continue with phone
+number"). The API side is fine (change-password, login, logout all 201 when replayed by
+hand), so look in the app: `AccountController.signOut` -> `PushController.beforeSignOut`
+-> `SessionController.signOut` -> `SessionRepository.signOut`. Run the journey with
+`flutter logs -d 1cca22b9` open to see where it stops.
+
 Next:
-1. Finish device journeys: shopper (impact card crash fixed, re-run), admin
+1. Fix the sign-out bug above, then finish device journeys: shopper (impact card crash fixed, re-run), admin
    (LIVE_ADMIN_*), brand (LIVE_BRAND_*), phone (LIVE_TEST_PHONE).
 2. Run the full `flutter test` once more (touched folders pass).
 3. Ask the user before creating the PR for `fix/v2-api-contract` (and any API branch).
