@@ -67,6 +67,8 @@ void main() {
     // The wardrobe lists it as waiting for proof.
     await tapOn(tester, navTab('Wardrobe'));
     await waitFor(tester, find.text('Waiting for proof (1)'));
+    // Below the impact card: scroll the row into view first.
+    await scrollTo(tester, find.text('Organic Cotton Tee'));
     expect(find.text('Organic Cotton Tee'), findsWidgets);
 
     // Rewards: a new account's balance, how to earn, the history page.
