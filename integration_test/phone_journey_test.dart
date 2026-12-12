@@ -48,6 +48,8 @@ void main() {
     // Delete with a texted code (typed by the person), then the button.
     await tapText(tester, 'Delete my account');
     await waitFor(tester, find.textContaining("We'll text a code to"));
+    // The API sends one code per number every 30 seconds.
+    await Future<void>.delayed(const Duration(seconds: 31));
     await tapButton(tester, 'Send code');
     await _waitForTypedCode(tester, forPerson);
     await tapButton(tester, 'Delete my account');

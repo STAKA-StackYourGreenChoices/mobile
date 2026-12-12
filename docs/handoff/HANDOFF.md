@@ -4,38 +4,42 @@ Single entry point for any new session. Read this file fully, then only the
 files it points to. Update it at the end of every session (see "Before you stop").
 
 
-## RESUME HERE (2026-12-12, V2 device testing against the real API)
+## RESUME HERE (2026-12-12, V2 device testing against the real API: done)
 
 Branch `fix/v2-api-contract` (pushed): the app now matches the friends' real V2 API
-(see the "Real V2 API contract" row in DECISIONS.md). No API change was needed so far;
-web pulled to `main` 8439f10 and every web page loads against the local API.
+(see the "Real V2 API contract" row in DECISIONS.md). **No API change was needed**; web
+pulled to `main` 8439f10 and every web page loads against the local API (web vitest passes).
+The PR waits for the user's yes; they merge it themselves.
 
-Local setup that is running/needed:
+Results on the phone `1cca22b9` against the local V2 API:
+- shopper, admin, brand journeys: pass. Phone-number journey (sign up by text code, then delete with a second code): pass.
+- Full `flutter test`: 668 pass (15 live-only skipped); `flutter analyze --fatal-infos` clean.
+- Bugs the phone runs found and fixed: impact card crash with 4 figures; product lists
+  failed on aliases without a shop name (alias `source` is optional; remove by
+  `DELETE …/aliases/:aliasId`); brand members had no Brand tab after sign-in (the login
+  answer has no `brands`, so `SessionController.signIn` re-reads `/auth/me`); points
+  history named no pieces. The "sign-out bug" was the test tapping a SnackBar.
+- API rules the journeys now respect: one texted code per number per 30 s; brands see a
+  claim's shopper name, never the email.
+
+Local setup used:
 - API: `api` on `main` 1bec751, `pnpm start:dev` on :7070; Postgres container `staka-v2-pg`
   on 5433 (api/.env DATABASE_URL), Redis container `staka-dev-redis` on 6379.
+- Web: `web` on `main`, `.env.local` (gitignored) with `API_URL=http://localhost:7070`.
 - Test accounts: demo@example.com / admin@example.com (seed), brand-owner@example.com
-  (OWNER of GreenCo, password in the old session's scratchpad; re-register a new one if lost
-  and insert a BrandMember row via `docker exec staka-v2-pg psql`).
-- Phone `1cca22b9`: `adb reverse tcp:7070 tcp:7070`. Gradle fails with "Unable to establish
+  (OWNER of Terra Threads `…0202`, the seeded tee's brand; re-register one if lost and
+  insert a BrandMember row via `docker exec staka-v2-pg psql`).
+- Phone: `adb reverse tcp:7070 tcp:7070`. Gradle fails with "Unable to establish
   loopback connection" unless TEMP/TMP and JAVA_TOOL_OPTIONS point at a path without spaces:
   `$env:TEMP="D:\gradle-tmp"; $env:TMP="D:\gradle-tmp"; $env:JAVA_TOOL_OPTIONS="-Djdk.net.unixdomain.tmpdir=D:\gradle-tmp -Djava.io.tmpdir=D:\gradle-tmp"`
   (run outside the sandbox).
-- OTP codes print in the API console (ConsoleSmsSender); type them on the phone.
-
-Phone results so far (shopper journey): sign-up, email link screen, scan, add, order
-match, wardrobe and Rewards all pass on the real API. **Open bug:** after Account >
-Change password (the app signs in again with the new password), tapping **Sign out**
-leaves the app on Account (journey line 97 times out waiting for "Continue with phone
-number"). The API side is fine (change-password, login, logout all 201 when replayed by
-hand), so look in the app: `AccountController.signOut` -> `PushController.beforeSignOut`
--> `SessionController.signOut` -> `SessionRepository.signOut`. Run the journey with
-`flutter logs -d 1cca22b9` open to see where it stops.
+- OTP codes print in the API console (ConsoleSmsSender); for the phone journey a script
+  read them from the log and typed them with `adb shell input text`.
 
 Next:
-1. Fix the sign-out bug above, then finish device journeys: shopper (impact card crash fixed, re-run), admin
-   (LIVE_ADMIN_*), brand (LIVE_BRAND_*), phone (LIVE_TEST_PHONE).
-2. Run the full `flutter test` once more (touched folders pass).
-3. Ask the user before creating the PR for `fix/v2-api-contract` (and any API branch).
+1. After the user's yes: PR for `fix/v2-api-contract` (user merges).
+2. Open API gaps for the friends are in DECISIONS ("Real V2 API contract").
+3. V3 only after the user's go-ahead.
 
 
 ## 1. The job in one paragraph
