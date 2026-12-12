@@ -41,6 +41,9 @@ class SessionController extends _$SessionController {
   }) async {
     await _repository.saveTokens(tokens);
     state = SignedIn(user, isNewAccount: isNewAccount);
+    // The sign-in answer leaves out the brands someone runs (only
+    // `/auth/me` has them), so read the full user once; offline, keep it.
+    if (user.brands.isEmpty) await refreshUser();
   }
 
   /// Re-reads the user, e.g. on app resume after confirming the email on
