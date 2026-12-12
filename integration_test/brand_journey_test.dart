@@ -37,7 +37,8 @@ void main() {
         tester,
         find.textContaining('Shoppers who bought your products'),
       );
-      final row = find.text('$shopperName (${shopper.email})');
+      // Brands see the shopper's name only, never their email.
+      final row = find.text(shopperName);
       await scrollTo(tester, row);
       await tapOn(tester, row);
       await waitFor(tester, find.text('$shopperName: Organic Cotton Tee'));
