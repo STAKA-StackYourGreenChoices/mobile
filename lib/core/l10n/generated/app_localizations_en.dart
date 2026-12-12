@@ -740,12 +740,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCopied => 'Link copied';
 
   @override
-  String get shareEllipsis => 'Share…';
-
-  @override
-  String get storyImage => 'Image for Instagram stories';
-
-  @override
   String get preparingImage => 'Preparing image…';
 
   @override
@@ -1742,4 +1736,2214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInWithPhone => 'Use your phone number';
+
+  @override
+  String get accountSectionSignIn => 'How you sign in';
+
+  @override
+  String get accountPhoneRow => 'Phone number';
+
+  @override
+  String get accountEmailRow => 'Email';
+
+  @override
+  String get accountNotAdded => 'Not added';
+
+  @override
+  String accountEmailUnconfirmed(String email) {
+    return '$email · not confirmed yet';
+  }
+
+  @override
+  String accountPhoneLede(String phone) {
+    return 'You sign in with $phone and a 6-digit code we text you.';
+  }
+
+  @override
+  String get accountPhoneAddLede =>
+      'Add a number to sign in with a 6-digit code we text you.';
+
+  @override
+  String get accountPhoneChange => 'Change number';
+
+  @override
+  String get accountPhoneRemove => 'Remove number';
+
+  @override
+  String get accountPhoneOnlyWay =>
+      'This number is how you sign in. To remove it, first add an email and set a password.';
+
+  @override
+  String accountPhoneRemoveTitle(String phone) {
+    return 'Remove $phone?';
+  }
+
+  @override
+  String get accountPhoneRemoveBody =>
+      'You won\'t be able to sign in with this number any more. You can add it again later.';
+
+  @override
+  String get keepNumber => 'Keep number';
+
+  @override
+  String get removing => 'Removing…';
+
+  @override
+  String get accountPhoneSaved => 'Phone number saved.';
+
+  @override
+  String get accountPhoneRemoved => 'Phone number removed.';
+
+  @override
+  String get phoneTaken => 'That number is on another STAKA account.';
+
+  @override
+  String get addEmailTitle => 'Add an email';
+
+  @override
+  String get addEmailLede =>
+      'We\'ll send a link to confirm it. Then you can also sign in with your email and a password.';
+
+  @override
+  String get addEmail => 'Add email';
+
+  @override
+  String get addingEmail => 'Adding email…';
+
+  @override
+  String get emailTaken => 'An account already uses this email.';
+
+  @override
+  String emailAdded(String email) {
+    return 'Check your inbox: we sent a confirmation link to $email.';
+  }
+
+  @override
+  String get setPasswordTitle => 'Set a password';
+
+  @override
+  String get setPasswordLede =>
+      'Sign in with your email and this password, as well as with your phone.';
+
+  @override
+  String get setPasswordLedeNoEmail =>
+      'You\'ll need an email too, to sign in with a password. You can add one in Account.';
+
+  @override
+  String get setPassword => 'Set password';
+
+  @override
+  String get settingPassword => 'Setting password…';
+
+  @override
+  String get passwordSet => 'Password set.';
+
+  @override
+  String get accountSectionData => 'Your data';
+
+  @override
+  String get downloadData => 'Download my data';
+
+  @override
+  String get downloadDataDetail => 'Your profile, tags and claims as a file';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account';
+
+  @override
+  String get deleteAccountLede =>
+      'This can\'t be undone. Download your data first if you want a copy.';
+
+  @override
+  String get deleteAccountRemovesProfile =>
+      'Your name, email and phone number are removed from STAKA.';
+
+  @override
+  String get deleteAccountStopsShares =>
+      'Your tags and share links stop working.';
+
+  @override
+  String get deleteAccountDeletesReceipts =>
+      'Your receipts are deleted once we no longer have to keep them.';
+
+  @override
+  String get deleteAccountSignsOut => 'You\'re signed out on every device.';
+
+  @override
+  String get deleteAccountConfirmPassword => 'Enter your password to confirm.';
+
+  @override
+  String deleteAccountConfirmCode(String phone) {
+    return 'We\'ll text a code to $phone to confirm.';
+  }
+
+  @override
+  String get deletingAccount => 'Deleting account…';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'That isn\'t your password. Check it and try again.';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get accountSectionBrands => 'For brands';
+
+  @override
+  String get bringYourBrand => 'Bring your brand to STAKA';
+
+  @override
+  String get bringYourBrandDetail =>
+      'Apply, or see how your application is going';
+
+  @override
+  String get brandApplyIntroBody =>
+      'Once STAKA has checked your details, your team runs your brand here: no waiting on us.';
+
+  @override
+  String get brandApplyBenefitCatalog =>
+      'Add your products and their sustainability figures.';
+
+  @override
+  String get brandApplyBenefitClaims =>
+      'Check your shoppers\' proofs of purchase yourself.';
+
+  @override
+  String get brandApplyBenefitRewards =>
+      'Reward the people who buy and keep your clothes.';
+
+  @override
+  String get brandApplyNeedsTitle => 'What we need';
+
+  @override
+  String get brandApplyNeedsBody =>
+      'Your brand\'s legal name and a contact email. A business document, such as your GST certificate, helps us check faster.';
+
+  @override
+  String get brandApplyStart => 'Start your application';
+
+  @override
+  String get brandApplyAnother => 'Apply for another brand';
+
+  @override
+  String get brandStatusPending => 'Being checked';
+
+  @override
+  String get brandStatusApproved => 'Approved';
+
+  @override
+  String get brandStatusRejected => 'Not approved';
+
+  @override
+  String get brandStatusSuspended => 'Paused';
+
+  @override
+  String get brandStatusPendingBody =>
+      'We\'re checking your details and will let you know.';
+
+  @override
+  String brandStatusApprovedBody(String brand) {
+    return '$brand is on STAKA. Your team can now run it.';
+  }
+
+  @override
+  String get brandStatusRejectedBody =>
+      'STAKA couldn\'t approve this application. Fix what\'s needed and send it again.';
+
+  @override
+  String brandStatusSuspendedBody(String brand) {
+    return 'STAKA has paused $brand. Its products stay visible to shoppers.';
+  }
+
+  @override
+  String brandStatusReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String brandAppliedOn(String date) {
+    return 'Applied $date';
+  }
+
+  @override
+  String get brandEditAndResubmit => 'Edit and resubmit';
+
+  @override
+  String get brandApplyTitle => 'Apply for your brand';
+
+  @override
+  String get brandEditTitle => 'Edit your application';
+
+  @override
+  String brandApplyStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get brandStepBrand => 'Your brand';
+
+  @override
+  String get brandStepContact => 'How we reach you';
+
+  @override
+  String get brandStepContactBody => 'STAKA uses these only about your brand.';
+
+  @override
+  String get brandStepFiles => 'Logo and documents';
+
+  @override
+  String get brandAlreadyListed => 'My brand is already on STAKA';
+
+  @override
+  String get brandAlreadyListedHint =>
+      'Pick it to take it over with its products.';
+
+  @override
+  String get chooseYourBrand => 'Choose your brand';
+
+  @override
+  String get listedBrandsFailed => 'Couldn\'t load the brands on STAKA.';
+
+  @override
+  String get fieldLegalName => 'Legal name';
+
+  @override
+  String get legalNameHint => 'As on your business registration.';
+
+  @override
+  String get validationLegalName => 'Enter your brand\'s legal name';
+
+  @override
+  String get fieldWebsite => 'Website';
+
+  @override
+  String get websitePlaceholder => 'https://yourbrand.com';
+
+  @override
+  String get fieldGstin => 'GSTIN';
+
+  @override
+  String get gstinHint => 'Optional. 15 characters, e.g. 22AAAAA0000A1Z5.';
+
+  @override
+  String get validationGstin => 'Enter a valid 15-character GSTIN';
+
+  @override
+  String get fieldContactEmail => 'Contact email';
+
+  @override
+  String get fieldContactPhone => 'Contact phone';
+
+  @override
+  String get brandLogo => 'Logo';
+
+  @override
+  String get brandLogoHint => 'A square image, up to 2 MB. Optional.';
+
+  @override
+  String get chooseLogo => 'Choose logo';
+
+  @override
+  String get logoTooLarge =>
+      'That image is larger than 2 MB. Choose a smaller one.';
+
+  @override
+  String get logoKept => 'Leave this to keep the logo you sent.';
+
+  @override
+  String get businessDocument => 'Business document';
+
+  @override
+  String get businessDocumentHint =>
+      'GST certificate or company registration, as a PDF or photo, up to 5 MB. Optional, but it helps us check faster.';
+
+  @override
+  String get addDocument => 'Add document';
+
+  @override
+  String get documentTooLarge =>
+      'That file is larger than 5 MB. Choose a smaller one.';
+
+  @override
+  String get documentKept =>
+      'Leave this to keep the document you sent, if any.';
+
+  @override
+  String get replaceFile => 'Replace';
+
+  @override
+  String get removeFile => 'Remove';
+
+  @override
+  String get continueStep => 'Continue';
+
+  @override
+  String get sendApplication => 'Send application';
+
+  @override
+  String get sendingApplication => 'Sending application…';
+
+  @override
+  String get applicationSent =>
+      'Application sent. We\'ll let you know when STAKA has checked it.';
+
+  @override
+  String get brandNameOnStaka =>
+      'A brand with this name already runs itself on STAKA.';
+
+  @override
+  String get applicationNotFound => 'We couldn\'t find that application.';
+
+  @override
+  String get applicationNotFoundBody =>
+      'It may have been withdrawn. Go back to see your applications.';
+
+  @override
+  String get aboutYourBrandHint =>
+      'Optional. One sentence on what you make and how.';
+
+  @override
+  String get navBrand => 'Brand';
+
+  @override
+  String get brandRoleOwner => 'Owner';
+
+  @override
+  String get brandRoleStaff => 'Staff';
+
+  @override
+  String get switchBrand => 'Switch brand';
+
+  @override
+  String get yourBrands => 'Your brands';
+
+  @override
+  String brandSuspendedBanner(String brand) {
+    return 'STAKA has paused $brand. Its products stay visible to shoppers, but your team can\'t make changes until STAKA reinstates it.';
+  }
+
+  @override
+  String get seeWhy => 'See why';
+
+  @override
+  String get brandProductsDescription =>
+      'Your products and their sustainability figures. A product\'s tag shows exactly what\'s recorded here.';
+
+  @override
+  String get brandImportDescription =>
+      'Add or update many of your products at once from a spreadsheet saved as CSV.';
+
+  @override
+  String get brandTeam => 'Team';
+
+  @override
+  String brandTeamDescription(String brand) {
+    return 'Who runs $brand with you.';
+  }
+
+  @override
+  String get brandSettings => 'Settings';
+
+  @override
+  String get brandSettingsDescription =>
+      'Name, logo, description, website and contacts.';
+
+  @override
+  String get inviteSomeone => 'Invite someone';
+
+  @override
+  String inviteTitle(String brand) {
+    return 'Invite to $brand';
+  }
+
+  @override
+  String get inviteBody =>
+      'We\'ll send them a link to join. They sign in to STAKA, or make an account, to accept it.';
+
+  @override
+  String get fieldEmailOrPhone => 'Email or phone number';
+
+  @override
+  String get validationEmailOrPhone =>
+      'Enter an email address or a mobile number';
+
+  @override
+  String get inviteRole => 'Role';
+
+  @override
+  String get roleOwnerHint => 'Also runs the team and settings.';
+
+  @override
+  String get roleStaffHint => 'Works on products, import and claims.';
+
+  @override
+  String get sendInvite => 'Send invite';
+
+  @override
+  String get sendingInvite => 'Sending invite…';
+
+  @override
+  String inviteSent(String who) {
+    return 'Invite sent to $who.';
+  }
+
+  @override
+  String memberYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String removeFromTeam(String name) {
+    return 'Remove $name from the team';
+  }
+
+  @override
+  String removeMemberTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String removeMemberBody(String brand) {
+    return 'They can no longer work on $brand. You can invite them again later.';
+  }
+
+  @override
+  String get removeMember => 'Remove';
+
+  @override
+  String get removingMember => 'Removing…';
+
+  @override
+  String memberRemoved(String name) {
+    return '$name is no longer on the team.';
+  }
+
+  @override
+  String get teamStaffNote => 'Only owners can invite or remove people.';
+
+  @override
+  String get openBrandTab => 'Open the Brand tab';
+
+  @override
+  String get brandNotReadyYet =>
+      'Your brand isn\'t ready yet. Try again in a moment.';
+
+  @override
+  String get brandClaimsDescription =>
+      'Shoppers who bought your products send a receipt. Approve it when it shows they bought this product: they become its verified owner. Order matches are approved automatically.';
+
+  @override
+  String get brandClaimsHubDescription =>
+      'Check the proofs of purchase for your products.';
+
+  @override
+  String brandClaimsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count proofs of purchase are waiting for you.',
+      one: '1 proof of purchase is waiting for you.',
+      zero:
+          'Nothing waiting. Proofs of purchase for your products show up here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String verifiedByDeciderOn(String decider, String date) {
+    return '$decider approved your receipt on $date. It counts toward your wardrobe.';
+  }
+
+  @override
+  String verifiedByDecider(String decider) {
+    return '$decider approved your receipt. It counts toward your wardrobe.';
+  }
+
+  @override
+  String get verifiedAfterLookAgain =>
+      'STAKA looked again and approved your receipt. It counts toward your wardrobe.';
+
+  @override
+  String pendingForBrand(String date, String brand, String uploadsLeft) {
+    return 'Sent $date. Waiting for $brand to check it; the result shows up here. $uploadsLeft';
+  }
+
+  @override
+  String pendingForBrandUndated(String brand, String uploadsLeft) {
+    return 'Waiting for $brand to check it; the result shows up here. $uploadsLeft';
+  }
+
+  @override
+  String receiptRejectedBy(String decider, String reason, String uploadsLeft) {
+    return '$decider couldn\'t accept this receipt: $reason. $uploadsLeft';
+  }
+
+  @override
+  String blockedBodyBy(String decider, String reason) {
+    return 'All 5 receipt uploads for it were used. $decider couldn\'t accept the last one: $reason. You can still keep its tag.';
+  }
+
+  @override
+  String get theBrand => 'the brand';
+
+  @override
+  String lookAgainLede(String brand) {
+    return 'Think $brand got it wrong? STAKA can check the receipt again.';
+  }
+
+  @override
+  String get askStakaToLookAgain => 'Ask STAKA to look again';
+
+  @override
+  String get lookAgainOpenTitle => 'STAKA is looking at this';
+
+  @override
+  String lookAgainOpenBody(String brand) {
+    return 'We\'ll check your receipt and the reason $brand gave. The result shows up here.';
+  }
+
+  @override
+  String get lookAgainUpheldTitle => 'STAKA looked again';
+
+  @override
+  String lookAgainUpheld(String brand, String note) {
+    return 'STAKA agrees with $brand: $note';
+  }
+
+  @override
+  String lookAgainUpheldNoNote(String brand) {
+    return 'STAKA agrees with $brand.';
+  }
+
+  @override
+  String lookAgainSheetBody(String product, String brand) {
+    return 'Tell us why this receipt shows you bought $product. STAKA reads your message with the receipt and the reason $brand gave, then decides. You can ask once.';
+  }
+
+  @override
+  String get fieldLookAgainMessage => 'Your message';
+
+  @override
+  String get lookAgainHelper => '10 to 1,000 characters.';
+
+  @override
+  String get validationLookAgainShort => 'Write at least 10 characters.';
+
+  @override
+  String get validationLookAgainLong => 'Keep it to 1,000 characters.';
+
+  @override
+  String get sendToStaka => 'Send to STAKA';
+
+  @override
+  String get sendingToStaka => 'Sending…';
+
+  @override
+  String get lookAgainSent => 'Sent. STAKA is looking at this.';
+
+  @override
+  String receiptBodyForBrand(String brand, String uploadsLeft) {
+    return 'A clear photo or PDF showing the shop, the date and this piece. $brand checks it. $uploadsLeft';
+  }
+
+  @override
+  String get adminProductsReadOnlyDescription =>
+      'Every brand\'s products. Brands add and edit their own; tap one to hide it from shoppers or show it again.';
+
+  @override
+  String get noProductsAdminBody =>
+      'Brands add their products from their Brand tab. They show up here.';
+
+  @override
+  String get hiddenFromShoppers => 'Hidden';
+
+  @override
+  String hideProductTitle(String name) {
+    return 'Hide $name?';
+  }
+
+  @override
+  String hideProductBody(String brand) {
+    return 'Shoppers won\'t see it on STAKA until you show it again. $brand still sees it in its Brand tab.';
+  }
+
+  @override
+  String get hideProduct => 'Hide product';
+
+  @override
+  String showProductTitle(String name) {
+    return 'Show $name again?';
+  }
+
+  @override
+  String get showProductBody => 'Shoppers can find it on STAKA again.';
+
+  @override
+  String get showProduct => 'Show product';
+
+  @override
+  String productHidden(String name) {
+    return '$name is hidden from shoppers.';
+  }
+
+  @override
+  String productShown(String name) {
+    return 'Shoppers can see $name again.';
+  }
+
+  @override
+  String get noteTooShort => 'Write at least 3 characters.';
+
+  @override
+  String get noteTooLong => 'Keep it to 500 characters.';
+
+  @override
+  String get adminBrandsReviewDescription =>
+      'Brands apply to run themselves on STAKA. Check each application and its business document, then approve it or turn it down. Pause a brand that breaks the rules.';
+
+  @override
+  String get brandReviewPending => 'To review';
+
+  @override
+  String get brandReviewActive => 'Active';
+
+  @override
+  String get brandReviewSuspended => 'Paused';
+
+  @override
+  String get brandReviewRejected => 'Turned down';
+
+  @override
+  String get brandStatusLabel => 'Brand status';
+
+  @override
+  String noBrandsInStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'No applications are waiting.',
+      'approved': 'No active brands yet.',
+      'suspended': 'No paused brands.',
+      'other': 'No turned-down applications.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String appliedOn(String date) {
+    return 'Applied $date';
+  }
+
+  @override
+  String brandMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No team yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aboutTheBrand => 'About';
+
+  @override
+  String get appliedHeading => 'Applied';
+
+  @override
+  String get teamHeading => 'Team';
+
+  @override
+  String get listedBrandHeading => 'Already on STAKA';
+
+  @override
+  String get claimsListedBrand =>
+      'Says it owns a brand STAKA already lists. Approving gives its team that brand and its products.';
+
+  @override
+  String get viewBusinessDocument => 'View business document';
+
+  @override
+  String get noBusinessDocument => 'No business document was sent.';
+
+  @override
+  String get businessDocumentTitle => 'Business document';
+
+  @override
+  String get documentUnavailable => 'The document couldn\'t be loaded.';
+
+  @override
+  String get approveBrand => 'Approve brand';
+
+  @override
+  String get rejectBrand => 'Turn down';
+
+  @override
+  String rejectBrandTitle(String brand) {
+    return 'Turn down $brand?';
+  }
+
+  @override
+  String get rejectBrandBody =>
+      'Its owners see your reason and can fix the application and send it again.';
+
+  @override
+  String get suspendBrand => 'Pause brand';
+
+  @override
+  String suspendBrandTitle(String brand) {
+    return 'Pause $brand?';
+  }
+
+  @override
+  String get suspendBrandBody =>
+      'Its team can\'t use the Brand tab until you make it active again, and sees your reason. Its products stay visible to shoppers.';
+
+  @override
+  String get reinstateBrand => 'Make active again';
+
+  @override
+  String get reasonForBrand => 'Reason the brand will see';
+
+  @override
+  String get rejectedBrandWaits =>
+      'Waiting for the brand to fix its application and send it again.';
+
+  @override
+  String brandApproved(String brand) {
+    return '$brand is approved. Its team can now run it.';
+  }
+
+  @override
+  String brandRejected(String brand) {
+    return '$brand was turned down. Its owners see your reason.';
+  }
+
+  @override
+  String brandSuspended(String brand) {
+    return '$brand is paused.';
+  }
+
+  @override
+  String brandReinstated(String brand) {
+    return '$brand is active again.';
+  }
+
+  @override
+  String get adminDisputes => 'Disputes';
+
+  @override
+  String get adminDisputesDescription =>
+      'Shoppers who think a brand wrongly turned their receipt down. Read their message and the receipt, then keep the decision or approve it.';
+
+  @override
+  String get disputeOpen => 'To decide';
+
+  @override
+  String get disputeUpheld => 'Kept';
+
+  @override
+  String get disputeOverturned => 'Approved';
+
+  @override
+  String get disputeStatusLabel => 'Dispute status';
+
+  @override
+  String noDisputesInStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'open': 'No disputes are waiting.',
+      'upheld': 'No kept decisions yet.',
+      'other': 'No approved disputes yet.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String disputeRowTitle(String product, String brand) {
+    return '$product · $brand';
+  }
+
+  @override
+  String get disputeRowUntitled => 'Receipt turned down by a brand';
+
+  @override
+  String get aShopper => 'A shopper';
+
+  @override
+  String disputeAsked(String name, String date) {
+    return '$name asked $date';
+  }
+
+  @override
+  String get shopperWrote => 'What the shopper wrote';
+
+  @override
+  String brandReasonHeading(String brand) {
+    return 'Why $brand turned it down';
+  }
+
+  @override
+  String get overturn => 'Approve the receipt';
+
+  @override
+  String get uphold => 'Keep the decision';
+
+  @override
+  String get overturnTitle => 'Approve this receipt?';
+
+  @override
+  String overturnBody(String brand) {
+    return 'The shopper becomes the verified owner and gets the points. $brand and the shopper see your note.';
+  }
+
+  @override
+  String upholdTitle(String brand) {
+    return 'Keep $brand\'s decision?';
+  }
+
+  @override
+  String get upholdBody =>
+      'The receipt stays turned down and the shopper can\'t ask again. They see your note.';
+
+  @override
+  String get noteForShopper => 'Note the shopper will see';
+
+  @override
+  String get disputeOverturnedDone =>
+      'Approved. The shopper is now the verified owner.';
+
+  @override
+  String get disputeUpheldDone => 'Decision kept. The shopper sees your note.';
+
+  @override
+  String overturnedOn(String date) {
+    return 'You approved the receipt on $date.';
+  }
+
+  @override
+  String get overturnedUndated => 'The receipt was approved.';
+
+  @override
+  String upheldOn(String date) {
+    return 'The brand\'s decision was kept on $date.';
+  }
+
+  @override
+  String get upheldUndated => 'The brand\'s decision was kept.';
+
+  @override
+  String noteSaid(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get disputedByShopper => 'Disputed by the shopper';
+
+  @override
+  String overruleHeading(String brand) {
+    return 'Overrule $brand';
+  }
+
+  @override
+  String overrulePendingHint(String brand) {
+    return '$brand checks this claim. Decide here only when it is stuck, for example a paused brand or one with no team.';
+  }
+
+  @override
+  String overruleDecidedHint(String brand) {
+    return 'Change what $brand decided only when it was clearly wrong. Your reason is recorded.';
+  }
+
+  @override
+  String get overruleApprove => 'Approve instead';
+
+  @override
+  String get overruleReject => 'Reject instead';
+
+  @override
+  String get overruleApproveTitle => 'Approve this claim?';
+
+  @override
+  String get overruleRejectTitle => 'Reject this claim?';
+
+  @override
+  String overruleBody(String brand) {
+    return '$brand and the shopper see your reason. It is recorded with your name.';
+  }
+
+  @override
+  String get overruleReason => 'Reason';
+
+  @override
+  String get adminClaimsReadOnlyDescription =>
+      'Every brand\'s claims. Brands approve or reject their own; overrule one only when it is stuck or clearly wrong.';
+
+  @override
+  String adminBrandsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count applications are waiting.',
+      one: '1 application is waiting.',
+      zero: 'No applications waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adminDisputesWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count disputes are waiting.',
+      one: '1 dispute is waiting.',
+      zero: 'No disputes waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryTops => 'Tops';
+
+  @override
+  String get categoryBottoms => 'Bottoms';
+
+  @override
+  String get categoryDresses => 'Dresses';
+
+  @override
+  String get categoryOuterwear => 'Outerwear';
+
+  @override
+  String get categoryFootwear => 'Footwear';
+
+  @override
+  String get categoryAccessories => 'Accessories';
+
+  @override
+  String get categoryOther => 'Other';
+
+  @override
+  String variantSize(String size) {
+    return 'Size $size';
+  }
+
+  @override
+  String variantDetails(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String categoryLabel(String category) {
+    return 'Type: $category';
+  }
+
+  @override
+  String get wardrobeFilterAll => 'All';
+
+  @override
+  String get wardrobeFilterLabel => 'Show pieces by type';
+
+  @override
+  String wardrobeFilterEmpty(String category) {
+    return 'No $category in your wardrobe yet.';
+  }
+
+  @override
+  String get fieldCategory => 'Type of piece';
+
+  @override
+  String get categoryHint => 'Shoppers can sort their wardrobe by it.';
+
+  @override
+  String get fieldStyleCode => 'Style code';
+
+  @override
+  String get styleCodeHint =>
+      'Optional. Your code for the style; each size and colour has its own SKU.';
+
+  @override
+  String get variantsSection => 'Sizes and colours';
+
+  @override
+  String get variantsHint =>
+      'Each size or colour has its own barcode and SKU. Add at least one.';
+
+  @override
+  String variantHeading(int number) {
+    return 'Size or colour $number';
+  }
+
+  @override
+  String get fieldSize => 'Size';
+
+  @override
+  String get sizeHint => 'Optional, e.g. M or 32/34.';
+
+  @override
+  String get fieldColour => 'Colour';
+
+  @override
+  String get colourHint => 'Optional, e.g. Navy.';
+
+  @override
+  String get addVariant => 'Add a size or colour';
+
+  @override
+  String get removeVariant => 'Remove';
+
+  @override
+  String removeVariantLabel(int number) {
+    return 'Remove size or colour $number';
+  }
+
+  @override
+  String get validationDuplicateBarcode =>
+      'Another size or colour already uses this barcode.';
+
+  @override
+  String get validationDuplicateSku =>
+      'Another size or colour already uses this SKU.';
+
+  @override
+  String otherShopCodes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Other shop codes ($count)',
+      zero: 'Other shop codes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherShopCodesSaveFirst =>
+      'Save the product first to add codes other shops use.';
+
+  @override
+  String get otherShopCodesTitle => 'Other shop codes';
+
+  @override
+  String otherShopCodesBody(String variant) {
+    return 'Codes other shops use for $variant, so their orders and receipts match it.';
+  }
+
+  @override
+  String get thisVariant => 'this size or colour';
+
+  @override
+  String get aliasSource => 'Shop';
+
+  @override
+  String get aliasSourceHint => 'e.g. Myntra';
+
+  @override
+  String get aliasCode => 'Their code';
+
+  @override
+  String get addAlias => 'Add code';
+
+  @override
+  String get addingAlias => 'Adding…';
+
+  @override
+  String removeAliasLabel(String source, String code) {
+    return 'Remove the $source code $code';
+  }
+
+  @override
+  String get noAliases => 'No other shop codes yet.';
+
+  @override
+  String get validationAliasSource => 'Enter the shop name';
+
+  @override
+  String get validationAliasCode => 'Enter the code';
+
+  @override
+  String get fileNeedsVariants =>
+      'Optional columns: style_code, size, colour, category. Rows with the same style_code become sizes or colours of one product.';
+
+  @override
+  String get fileNeedsCategories =>
+      'category is one of TOPS, BOTTOMS, DRESSES, OUTERWEAR, FOOTWEAR, ACCESSORIES or OTHER (the default).';
+
+  @override
+  String get wardrobeShareCardTitle => 'Share your wardrobe';
+
+  @override
+  String get wardrobeShareCardBody =>
+      'One link to every verified piece you own.';
+
+  @override
+  String get wardrobeShareTitle => 'Share your wardrobe';
+
+  @override
+  String get wardrobeShareBody =>
+      'Anyone with the link sees your verified pieces and your first name. Never your email. Pieces still waiting for proof stay private.';
+
+  @override
+  String get wardrobeShareHideHint =>
+      'To leave a piece out, open its tag and turn off Show in my public wardrobe.';
+
+  @override
+  String get createWardrobeLink => 'Create wardrobe link';
+
+  @override
+  String sharedSince(String date) {
+    return 'Shared since $date';
+  }
+
+  @override
+  String get wardrobeShareText => 'My verified wardrobe on STAKA.';
+
+  @override
+  String get wardrobeShareSubject => 'My wardrobe on STAKA';
+
+  @override
+  String get stopSharingWardrobeTitle => 'Stop sharing your wardrobe?';
+
+  @override
+  String get stopSharingWardrobeBody =>
+      'The link stops working for everyone, including posts that already use it. Your tag links keep working. You can share again later with a new link.';
+
+  @override
+  String get wardrobeLinkReady => 'Wardrobe link ready';
+
+  @override
+  String get showInWardrobe => 'Show in my public wardrobe';
+
+  @override
+  String get showInWardrobeBody =>
+      'When you share your wardrobe, this piece is on it.';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get channelInstagram => 'Instagram';
+
+  @override
+  String get channelQr => 'QR code';
+
+  @override
+  String get channelMore => 'More';
+
+  @override
+  String get shareImagesTitle => 'Images to post';
+
+  @override
+  String get storyImageFormat => 'Story (9:16)';
+
+  @override
+  String get postImageFormat => 'Post (1:1)';
+
+  @override
+  String get qrCodeLabel => 'QR code for this link';
+
+  @override
+  String get qrCodeHint =>
+      'Let someone scan this with their phone camera to open the link.';
+
+  @override
+  String get saveQrImage => 'Save or send image';
+
+  @override
+  String get channelInstagramStory => 'Instagram story';
+
+  @override
+  String get impactTitle => 'Your impact';
+
+  @override
+  String get impactPieces => 'Pieces';
+
+  @override
+  String get impactVerified => 'Verified';
+
+  @override
+  String get impactShared => 'Shared';
+
+  @override
+  String get impactViews => 'Views';
+
+  @override
+  String get impactFootprint => 'Footprint owned';
+
+  @override
+  String get impactPoints => 'Points';
+
+  @override
+  String get seeYourActivity => 'See your activity';
+
+  @override
+  String get activityTitle => 'Activity';
+
+  @override
+  String get activityBody => 'What happened with your pieces, newest first.';
+
+  @override
+  String get activityEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get activityEmptyBody =>
+      'Scan, add and share pieces, and it all shows up here.';
+
+  @override
+  String get aPiece => 'a piece';
+
+  @override
+  String activityScan(String product) {
+    return 'Scanned $product';
+  }
+
+  @override
+  String get activityScanUnknown => 'Scanned a product STAKA doesn\'t know yet';
+
+  @override
+  String activityCardAdded(String product) {
+    return 'Added $product to your wardrobe';
+  }
+
+  @override
+  String activityVerified(String product) {
+    return '$product was verified as yours';
+  }
+
+  @override
+  String activityRejected(String product) {
+    return 'Proof for $product wasn\'t accepted';
+  }
+
+  @override
+  String activityShared(String product) {
+    return 'Shared $product';
+  }
+
+  @override
+  String get activityWardrobeShared => 'Shared your wardrobe';
+
+  @override
+  String activityShareStopped(String product) {
+    return 'Stopped sharing $product';
+  }
+
+  @override
+  String get activityWardrobeShareStopped => 'Stopped sharing your wardrobe';
+
+  @override
+  String activityLinkSent(String product) {
+    return 'Sent the link to $product';
+  }
+
+  @override
+  String get activityWardrobeLinkSent => 'Sent your wardrobe link';
+
+  @override
+  String activityTagViewed(String product) {
+    return 'Someone viewed $product';
+  }
+
+  @override
+  String get activityWardrobeViewed => 'Someone viewed your wardrobe';
+
+  @override
+  String activityEmbedViewed(String product) {
+    return '$product was viewed on another website';
+  }
+
+  @override
+  String activityBrandLinkClicked(String product) {
+    return 'Someone visited the brand from $product';
+  }
+
+  @override
+  String get activityPointsEarned => 'Earned points';
+
+  @override
+  String get activityVoucherRedeemed => 'Redeemed a voucher';
+
+  @override
+  String get activityOther => 'Account activity';
+
+  @override
+  String activityVia(String channel) {
+    return 'via $channel';
+  }
+
+  @override
+  String pointsCount(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channelFacebook => 'Facebook';
+
+  @override
+  String get channelX => 'X';
+
+  @override
+  String get channelLinkedIn => 'LinkedIn';
+
+  @override
+  String get channelCopiedLink => 'Copied link';
+
+  @override
+  String get channelEmbed => 'Website embed';
+
+  @override
+  String get channelOther => 'Other';
+
+  @override
+  String get tagStatsTitle => 'How your link is doing';
+
+  @override
+  String get tagStatsViews => 'Views';
+
+  @override
+  String get tagStatsClicks => 'Visits to the brand';
+
+  @override
+  String get tagStatsByChannel => 'Views by where you shared it';
+
+  @override
+  String get tagStatsNoViews =>
+      'No views yet. They show here once people open your link.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread notifications',
+      one: '1 unread notification',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsBody =>
+      'Decisions about your pieces, shares and rewards.';
+
+  @override
+  String get notificationsEmptyTitle => 'Nothing yet';
+
+  @override
+  String get notificationsEmptyBody =>
+      'We\'ll let you know here when a receipt is checked or something happens with your tags.';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get notificationUnreadLabel => 'Unread';
+
+  @override
+  String get notificationSettingsTitle => 'Notifications';
+
+  @override
+  String get notificationSettingsDetail => 'Push and email';
+
+  @override
+  String get notificationSettingsBody =>
+      'Choose how STAKA tells you about decisions, shares and rewards.';
+
+  @override
+  String get pushNotifications => 'Push notifications';
+
+  @override
+  String get pushNotificationsBody =>
+      'On this phone, when something needs you.';
+
+  @override
+  String get emailNotifications => 'Emails';
+
+  @override
+  String get emailNotificationsBody =>
+      'Decisions and reward news to your inbox.';
+
+  @override
+  String get accountSectionNotifications => 'Notifications';
+
+  @override
+  String get notificationSettingsTooltip => 'Notification settings';
+
+  @override
+  String get accountNotificationsDetail => 'Choose what STAKA sends you';
+
+  @override
+  String get analyticsTitle => 'Analytics';
+
+  @override
+  String get adminAnalyticsDescription =>
+      'From scan to share, across every brand.';
+
+  @override
+  String get brandAnalyticsDescription =>
+      'How shoppers scan, verify and share your products.';
+
+  @override
+  String get analyticsAdminBody =>
+      'How shoppers move from a scan to a shared tag, across every brand.';
+
+  @override
+  String get analyticsBrandBody =>
+      'How shoppers move from a scan to a shared tag, for your products.';
+
+  @override
+  String get analyticsPeriodLabel => 'Period';
+
+  @override
+  String analyticsDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analyticsEmptyTitle => 'Nothing in this period';
+
+  @override
+  String get analyticsEmptyBody =>
+      'No scans or shares yet. Try a longer period.';
+
+  @override
+  String get analyticsFunnelTitle => 'From scan to share';
+
+  @override
+  String get analyticsFunnelBody =>
+      'Each step, and how many of the step before made it.';
+
+  @override
+  String get funnelScanned => 'Scanned';
+
+  @override
+  String get funnelAdded => 'Added to a wardrobe';
+
+  @override
+  String get funnelVerified => 'Verified';
+
+  @override
+  String get funnelShared => 'Shared';
+
+  @override
+  String get funnelViewed => 'Viewed by others';
+
+  @override
+  String analyticsFromStepBefore(int percent) {
+    return '$percent% of the step before';
+  }
+
+  @override
+  String get analyticsChannelsTitle => 'By channel';
+
+  @override
+  String get analyticsShares => 'Shares';
+
+  @override
+  String get analyticsViews => 'Views';
+
+  @override
+  String get analyticsNoneInPeriod => 'None in this period.';
+
+  @override
+  String get analyticsTopProductsTitle => 'Top products';
+
+  @override
+  String analyticsProductFigures(String scans, String verified, String shared) {
+    return '$scans scans · $verified verified · $shared shared';
+  }
+
+  @override
+  String get openNotification => 'Open';
+
+  @override
+  String get pushAskTitle => 'Get a notification?';
+
+  @override
+  String get pushAskBody =>
+      'We\'ll tell you when your receipt has been checked, and when your tags get views or points.';
+
+  @override
+  String get pushAskYes => 'Yes, notify me';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get phonePushOffTitle => 'Notifications are off on this phone';
+
+  @override
+  String get phonePushOffAskBody =>
+      'Allow them to hear when a receipt is checked or your tags get views.';
+
+  @override
+  String get phonePushOffDeniedBody =>
+      'To get them, turn on notifications for STAKA in your phone\'s settings.';
+
+  @override
+  String get allowNotifications => 'Allow notifications';
+
+  @override
+  String get navRewards => 'Rewards';
+
+  @override
+  String get rewardsTitle => 'Rewards';
+
+  @override
+  String get rewardsBody =>
+      'Points for proving and sharing what you own, to swap for vouchers from brands on STAKA.';
+
+  @override
+  String get pointsBalanceLabel => 'Your points';
+
+  @override
+  String pointsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'points',
+      one: 'point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pointsExpireOn(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points expire on $date',
+      one: '1 point expires on $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pointsSeeHistory => 'See your points history';
+
+  @override
+  String get howToEarn => 'How to earn';
+
+  @override
+  String earnDailyCap(int cap) {
+    return 'Up to $cap points a day';
+  }
+
+  @override
+  String get pointsSmallPrint =>
+      'Points expire 12 months after you earn them. They can\'t be cashed out, bought or passed on.';
+
+  @override
+  String get earnPieceVerified => 'Prove a piece is yours';
+
+  @override
+  String get earnFirstShare => 'Share a verified piece for the first time';
+
+  @override
+  String get earnWardrobeShared => 'Share your wardrobe';
+
+  @override
+  String get earnViews => 'Every 10 views of a shared tag';
+
+  @override
+  String get earnPhoneVerified => 'Add and verify your phone number';
+
+  @override
+  String get pointsOther => 'Points';
+
+  @override
+  String pointsForVerified(String product) {
+    return '$product was verified';
+  }
+
+  @override
+  String pointsForShare(String product) {
+    return 'You shared $product';
+  }
+
+  @override
+  String get pointsForWardrobeShare => 'You shared your wardrobe';
+
+  @override
+  String pointsForViews(String product) {
+    return '10 more views of $product';
+  }
+
+  @override
+  String get pointsForPhone => 'You verified your phone number';
+
+  @override
+  String pointsUsedFor(String reward) {
+    return 'Used for $reward';
+  }
+
+  @override
+  String get pointsUsedForReward => 'Used for a reward';
+
+  @override
+  String pointsTakenBack(String product) {
+    return 'Taken back: $product is no longer verified';
+  }
+
+  @override
+  String get pointsExpired => 'Points expired';
+
+  @override
+  String get pointsAdjusted => 'Adjusted by STAKA';
+
+  @override
+  String pointsExpiresOn(String date) {
+    return 'expires $date';
+  }
+
+  @override
+  String get pointsHistoryTitle => 'Points history';
+
+  @override
+  String get pointsHistoryEmptyTitle => 'No points yet';
+
+  @override
+  String get pointsHistoryEmptyBody =>
+      'Prove a piece is yours or share it to earn your first points.';
+
+  @override
+  String get adminBrandPortal => 'Your brand';
+
+  @override
+  String get adminBrandPortalDescription =>
+      'Claims, products, rewards and team of the brands you belong to.';
+
+  @override
+  String get rewardsCatalogTitle => 'Swap your points';
+
+  @override
+  String get rewardsCatalogEmptyTitle => 'No vouchers right now';
+
+  @override
+  String get rewardsCatalogEmptyBody =>
+      'Brands add new ones often. Your points keep until they expire.';
+
+  @override
+  String get rewardOutOfStock => 'Out of stock';
+
+  @override
+  String rewardNeedMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString more points',
+      one: '1 more point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rewardEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String rewardAt(String brand) {
+    return 'At $brand';
+  }
+
+  @override
+  String get rewardTerms => 'Terms';
+
+  @override
+  String get rewardRedeem => 'Redeem';
+
+  @override
+  String get rewardRedeeming => 'Redeeming…';
+
+  @override
+  String get rewardConfirmTitle => 'Use your points?';
+
+  @override
+  String rewardConfirmBody(String points, String value, String brand) {
+    return 'Use $points for $value at $brand? You can\'t undo this.';
+  }
+
+  @override
+  String get rewardConfirmYes => 'Use points';
+
+  @override
+  String get rewardDoneTitle => 'Your voucher is ready';
+
+  @override
+  String rewardDoneBody(String brand) {
+    return 'Use this code at checkout with $brand. It\'s also kept in My vouchers.';
+  }
+
+  @override
+  String get voucherCopy => 'Copy code';
+
+  @override
+  String get voucherCopied => 'Code copied';
+
+  @override
+  String voucherUseBy(String date) {
+    return 'Use by $date';
+  }
+
+  @override
+  String voucherGotOn(String date) {
+    return 'Got on $date';
+  }
+
+  @override
+  String voucherCodeLabel(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get redeemNotEnough =>
+      'You don\'t have enough points for this one yet.';
+
+  @override
+  String get redeemOutOfStock => 'This one just ran out. Pick another voucher.';
+
+  @override
+  String get redeemEnded => 'This voucher has ended.';
+
+  @override
+  String get rewardEndedTitle => 'Voucher ended';
+
+  @override
+  String get rewardEndedBody =>
+      'The brand has ended this voucher. Have a look at the others on the Rewards tab.';
+
+  @override
+  String get historyTabPoints => 'Points';
+
+  @override
+  String get historyTabVouchers => 'My vouchers';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get vouchersEmptyTitle => 'No vouchers yet';
+
+  @override
+  String get vouchersEmptyBody =>
+      'Vouchers you swap points for show up here with their codes.';
+
+  @override
+  String get brandRewardsTitle => 'Rewards';
+
+  @override
+  String get brandRewardsDescription =>
+      'Vouchers shoppers swap their STAKA points for, and the codes behind them.';
+
+  @override
+  String get brandRewardsTabs => 'Reward status';
+
+  @override
+  String get brandRewardsActive => 'Active';
+
+  @override
+  String get brandRewardsEnded => 'Ended or off';
+
+  @override
+  String get newReward => 'New reward';
+
+  @override
+  String get editReward => 'Edit reward';
+
+  @override
+  String get noActiveRewardsTitle => 'No active rewards';
+
+  @override
+  String get noActiveRewardsBody =>
+      'Add a voucher for shoppers to swap their points for, then upload its codes.';
+
+  @override
+  String get noEndedRewardsTitle => 'Nothing ended yet';
+
+  @override
+  String get noEndedRewardsBody =>
+      'Rewards that end or are switched off show here.';
+
+  @override
+  String get rewardStatusOff => 'Off';
+
+  @override
+  String get rewardStatusEnded => 'Ended';
+
+  @override
+  String rewardStatusScheduled(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get rewardStatusLive => 'Live';
+
+  @override
+  String rewardRunsFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String rewardRunsFromTo(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String get fieldRewardTitle => 'Title';
+
+  @override
+  String get rewardTitleHint =>
+      'What shoppers see in the list, e.g. ₹200 off your next order.';
+
+  @override
+  String get fieldRewardValue => 'Value';
+
+  @override
+  String get rewardValueHint => 'Short, e.g. ₹200 off or Free shipping.';
+
+  @override
+  String get fieldPointsCost => 'Points it costs';
+
+  @override
+  String get fieldRewardDescription => 'Description';
+
+  @override
+  String get fieldRewardTerms => 'Terms';
+
+  @override
+  String get rewardTermsHint =>
+      'Minimum order, where it works, what it can\'t be used with.';
+
+  @override
+  String get fieldStartsOn => 'Starts on';
+
+  @override
+  String get fieldEndsOn => 'Ends on';
+
+  @override
+  String get noEndDate => 'No end date';
+
+  @override
+  String get clearEndDate => 'Remove end date';
+
+  @override
+  String get rewardActiveLabel => 'Show to shoppers';
+
+  @override
+  String get rewardActiveDescription =>
+      'Off hides it from the Rewards tab. Codes already handed out still work.';
+
+  @override
+  String get rewardTitleRequired => 'Enter a title.';
+
+  @override
+  String get rewardValueRequired => 'Enter what it\'s worth.';
+
+  @override
+  String get pointsCostInvalid => 'Enter a whole number from 1 to 100,000.';
+
+  @override
+  String get endBeforeStart => 'The end date must be after the start date.';
+
+  @override
+  String get rewardCreated => 'Reward added. Upload its codes next.';
+
+  @override
+  String get rewardStatsTitle => 'Voucher codes';
+
+  @override
+  String get rewardCodesLeft => 'Left';
+
+  @override
+  String get rewardCodesTotal => 'Uploaded';
+
+  @override
+  String get rewardRedeemedCount => 'Redeemed';
+
+  @override
+  String get noCodesLeft =>
+      'No codes left: shoppers see this reward as out of stock until you upload more.';
+
+  @override
+  String get uploadCodesTitle => 'Upload codes';
+
+  @override
+  String get uploadCodesBody =>
+      'A CSV with one code per row: code, then an optional expires_at date (YYYY-MM-DD). Codes already uploaded are skipped.';
+
+  @override
+  String uploadingCodes(String name) {
+    return 'Uploading $name…';
+  }
+
+  @override
+  String codesAdded(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString codes added.',
+      one: '1 code added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String codesDuplicates(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString duplicates skipped.',
+      one: '1 duplicate skipped.',
+      zero: 'No duplicates.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvEmptyFile(String name) {
+    return '$name is empty.';
+  }
+
+  @override
+  String get automaticCheckTitle => 'Automatic check';
+
+  @override
+  String get automaticCheckBody =>
+      'STAKA read the receipt and compared it with this claim. It only helps: you decide.';
+
+  @override
+  String get automaticCheckPending =>
+      'Still checking this receipt. Refresh in a minute, or decide without it.';
+
+  @override
+  String get automaticCheckFailed =>
+      'Couldn\'t read this receipt. Check the shop, date and piece yourself.';
+
+  @override
+  String get analysisShop => 'Shop';
+
+  @override
+  String get analysisBoughtOn => 'Bought on';
+
+  @override
+  String get analysisTotal => 'Total';
+
+  @override
+  String get analysisNotFound => 'Not found';
+
+  @override
+  String get analysisBrand => 'Brand on the receipt';
+
+  @override
+  String get analysisProduct => 'This piece on the receipt';
+
+  @override
+  String get analysisDateFits => 'Bought before the claim';
+
+  @override
+  String get analysisYes => 'Yes';
+
+  @override
+  String get analysisNo => 'No';
+
+  @override
+  String get analysisUnsure => 'Not sure';
+
+  @override
+  String analysisScore(int score) {
+    return 'Match score $score of 100';
+  }
+
+  @override
+  String claimScoreShort(int score) {
+    return 'Score $score';
+  }
+
+  @override
+  String get reusedReceipt => 'Reused receipt';
+
+  @override
+  String get receiptUsedBefore =>
+      'This receipt was used before, for another claim.';
+
+  @override
+  String get openEarlierClaim => 'Open the earlier claim';
+
+  @override
+  String get claimSortLabel => 'Order';
+
+  @override
+  String get claimSortNewest => 'Newest';
+
+  @override
+  String get claimSortScore => 'Best match';
+
+  @override
+  String get adminRewardsDescription =>
+      'Every brand\'s rewards. Brands run their own; switch one off only when it shouldn\'t be offered.';
+
+  @override
+  String get adminRewardsHubDescription =>
+      'See every brand\'s rewards and switch one off.';
+
+  @override
+  String get noRewardsYetTitle => 'No rewards yet';
+
+  @override
+  String get noRewardsYetBody => 'Brands add rewards from their Brand tab.';
+
+  @override
+  String get switchOff => 'Switch off';
+
+  @override
+  String get switchOffRewardTitle => 'Switch this reward off?';
+
+  @override
+  String switchOffRewardBody(String title, String brand) {
+    return '$title from $brand leaves the Rewards tab. Codes already handed out still work, and the brand can see it\'s off.';
+  }
+
+  @override
+  String get rewardSwitchedOff => 'Reward switched off';
+
+  @override
+  String get rewardRulesTitle => 'Reward rules';
+
+  @override
+  String get rewardRulesDescription =>
+      'How many points each action earns. Changes apply to points earned from now on.';
+
+  @override
+  String get rewardRulesHubDescription =>
+      'Points for each action and daily limits.';
+
+  @override
+  String get rulePointsLabel => 'Points';
+
+  @override
+  String get rulePointsInvalid => 'Enter a whole number from 0 to 1,000.';
+
+  @override
+  String get ruleDailyCapLabel => 'Daily limit';
+
+  @override
+  String get ruleDailyCapHint =>
+      'Most points a shopper can earn this way in a day. Empty for no limit.';
+
+  @override
+  String get ruleCapInvalid =>
+      'Enter a whole number of 1 or more, or leave it empty.';
+
+  @override
+  String get ruleActiveLabel => 'Earn points for this';
+
+  @override
+  String get adminUsersTitle => 'Users';
+
+  @override
+  String get adminUsersHubDescription =>
+      'Find a shopper to see and adjust their points.';
+
+  @override
+  String get adminUsersSearchHint => 'Name, email or phone';
+
+  @override
+  String get adminUsersSearch => 'Search';
+
+  @override
+  String get adminUsersIdleTitle => 'Find a shopper';
+
+  @override
+  String get adminUsersIdleBody => 'Search by name, email or phone number.';
+
+  @override
+  String get adminUsersNoneTitle => 'No one found';
+
+  @override
+  String adminUsersNoneBody(String query) {
+    return 'Nobody matches \"$query\". Check the spelling or try their email.';
+  }
+
+  @override
+  String adminUsersMore(int shown, String total) {
+    return 'Showing $shown of $total. Search more exactly to find someone else.';
+  }
+
+  @override
+  String get adjustPoints => 'Adjust points';
+
+  @override
+  String get pointsAdjustedDone => 'Points adjusted';
+
+  @override
+  String get latestPoints => 'Latest points';
+
+  @override
+  String get adjustPointsConfirmTitle => 'Adjust points?';
+
+  @override
+  String adjustPointsConfirmAdd(String points, String name) {
+    return 'Give $points to $name? They see your note in their history.';
+  }
+
+  @override
+  String adjustPointsConfirmRemove(String points, String name) {
+    return 'Take $points from $name? They see your note in their history.';
+  }
+
+  @override
+  String get adjustAdd => 'Give';
+
+  @override
+  String get adjustRemove => 'Take away';
+
+  @override
+  String get adjustAmountLabel => 'How many points';
+
+  @override
+  String get adjustNoteLabel => 'Note';
+
+  @override
+  String get adjustNoteHint =>
+      'Why, in words the shopper understands. 3 to 200 characters.';
+
+  @override
+  String get adjustNoteInvalid => 'Write a note of 3 to 200 characters.';
+
+  @override
+  String get shopperBalanceLabel => 'Points balance';
 }

@@ -62,8 +62,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Ada Lovelace'), findsOneWidget);
-    expect(find.text('ada@example.com'), findsOneWidget);
+    // In the header and on the Email row.
+    expect(find.text('ada@example.com'), findsNWidgets(2));
 
+    await tester.ensureVisible(find.text('Sign out'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Continue with phone number'), findsOneWidget);
@@ -134,7 +137,8 @@ void main() {
       find.text('Password changed. Other devices will need to sign in again.'),
       findsOneWidget,
     );
-    expect(find.text('ada@example.com'), findsOneWidget);
+    // In the header and on the Email row.
+    expect(find.text('ada@example.com'), findsNWidgets(2));
   });
 
   testWidgets('if signing back in fails, sign-in asks for the new password', (

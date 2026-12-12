@@ -64,7 +64,64 @@ Status: `[ ]` todo · `[~]` in progress · `[x]` done and verified against the r
 - [x] Release APK builds (72.8 MB, debug-signed) and works on the phone against the local API over http
 - [ ] Next: talk with the user about hosting so the app works on a friend's phone
 
+## V2 — M1 Identity (plan: `D:\Additional Project\plans\mobile\PLAN.md`)
+`[~]` below = built and tested with fakes; not yet run against a real API (the friends' API needs the V2 endpoints).
+- [~] `chore/v2-foundation`: version 2.0.0+2, V2 decisions (Account sections landed with the next two slices)
+- [~] `feat/phone-otp-sign-in` (V2-1): welcome → phone → code → name; phone-only accounts; `AppOtpField`
+- [~] `feat/account-sign-in-methods` (V2-1): Account "How you sign in": add/change/remove phone, add email, set first password
+- [~] `feat/account-data` (V2-10): Account "Your data": download (share sheet), delete with password or texted code → welcome
+- [ ] M1 check: USB phone run against the local API once it has the V2-1/V2-10 endpoints; V2-11 performance check (200-piece wardrobe, 1,000 products) needs the API's 1,000-product seed
+- [x] Arham's go-ahead for M2 (2026-11-23)
+
+## V2 — M2 Brands run themselves
+- [x] `refactor/manage-scope` (V2-12): `features/admin` → `features/manage`, `ManageScope` threaded through data sources, providers and screens; no behaviour change, goldens unchanged (only moved)
+- [~] `feat/brand-apply` (V2-12): Account → For brands → intro, 3-step application (claim a listed brand, files), status cards, edit and resubmit
+- [~] `feat/brand-portal` (V2-12): Brand tab + hub + switcher, paused banner, Team (invite, remove), Settings, brand Products/Import, Open the Brand tab from an approved application
+- [~] `feat/brand-claims` (V2-12): Claims row with the waiting count on the brand hub; brand claim list, review, receipt, approve, reject
+- [~] `feat/claim-dispute` (V2-12): tag names who decided; Ask STAKA to look again (sheet, open, upheld, overturned)
+- [~] `feat/admin-brands-disputes` (V2-12): Admin tab hub (Brands, Disputes, Claims, Products); brand review (approve, turn down, pause, make active, document); disputes (approve the receipt / keep the decision with a note); claims read-only + Overrule; products read-only + Hide/Show. Product add/edit/import moved to the Brand tab
+- [~] `feat/product-variants` (V2-2): variant + category models; product page shows the scanned size/colour, barcode and a category chip; tag and wardrobe show the scanned size/colour; wardrobe filter chips by kind
+- [~] `feat/share-channels` (V2-4): channel row (WhatsApp, Instagram, Copy link, QR code, More) with `?ch=` on both share screens, Story 9:16 and Post 1:1 images, QR sheet savable as PNG, `SHARE_CLICKED` events
+- [~] `feat/wardrobe-share` (V2-3): Share your wardrobe card (with a verified piece), share screen (create, QR code, copy, share sheet, see what others see, stop with confirm), Show in my public wardrobe switch on verified tags
+- [~] `feat/catalog-variants` (V2-2): brand product form with type of piece, style code, sizes and colours (add/remove, at least one, no repeated codes), other shop codes sheet, 409 on the clashing row; import help lists the new columns
+- [ ] `feat/wardrobe-share`, `feat/share-channels`
+
+## V2 — M3 Engagement
+- [~] `feat/rewards-points` (V2-6): Rewards tab (balance, expiring, how to earn), points history; admin+brand gets Admin only with "Your brand" on the hub
+- [~] `feat/rewards-catalog` (V2-7): vouchers grid, reward detail, redeem with confirm and Idempotency-Key, code with Copy, My vouchers tab
+- [~] `feat/brand-rewards` (V2-7): Brand → Rewards list, new/edit form, code stats, voucher-code CSV upload
+- [~] `feat/claim-analysis` (V2-8): Automatic check card, score and Reused receipt pills, Best match order
+- [~] `feat/admin-reward-rules-users` (V2-6/V2-7): Admin Rewards (read-only, Switch off), Reward rules sheet, Users search, user points and Adjust points
+- [~] `test/v2-device-journeys`: shopper and admin journeys follow the V2 screens; new brand reviewer and phone journeys (written, not run: need the V2 API and the phone); 200% text sweep fixed 7 overflows
+- [~] `feat/push-notifications` (V2-9): FCM token registration, permission after the first receipt and in settings, tap routing, foreground banner (not tried on the phone yet: needs `google-services.json`)
+- [~] `feat/analytics` (V2-5): Analytics for Admin (brand filter) and Brand: period chips, funnel with drop-off, channels, top products
+- [~] `feat/notifications-inbox` (V2-9): bell with unread count on the wardrobe, inbox (paged, mark read, mark all, opens the target), Account → Notifications (push/email switches)
+- [~] `feat/impact-activity` (V2-5): wardrobe "Your impact" card, Activity screen (paged, opens tags), tag stats (views by channel, visits to the brand) while shared
+- [~] `feat/engagement-events` (V2-5): `SCAN` / `SCAN_UNKNOWN` from the Scan tab (fire-and-forget `POST /events`); `SHARE_CLICKED` came with V2-4
+
 ## Session log (newest first, one line each)
+- 2026-11-27 — `test/v2-device-journeys`: V2 device journeys (shopper/admin updated; brand, phone new; analyze clean, not run on a phone) and a 200% text sweep (7 overflows fixed, 5 regression tests). 667 tests pass; updated goldens admin_user, claims_list, points_history, rewards (light/dark: trailing text re-aligned, no visible change). No API branch has V2 endpoints yet.
+- 2026-11-25 — `feat/admin-reward-rules-users`: V2-6/V2-7 admin rewards, rules and users; last plan slice, M4 code complete. 662 tests pass; updated golden admin_hub (light/dark: Rewards, Reward rules, Users tiles); new goldens admin_rewards, reward_rules, admin_user. Fakes only.
+- 2026-11-25 — `feat/rewards-points`: V2-6 Rewards tab and points history. 600 tests pass; new goldens rewards, points_history; no existing golden changed. Fakes only.
+- 2026-11-25 — `feat/claim-analysis`: V2-8 receipt check on claims. 649 tests pass; updated golden claims_list (light/dark: order choice and a scored, reused claim); new golden automatic_check. Fakes only.
+- 2026-11-25 — `feat/brand-rewards`: V2-7 brand rewards. 638 tests pass; updated golden brand_home (light/dark: new Rewards tile); new goldens brand_rewards, brand_reward, brand_reward_form. Fakes only.
+- 2026-11-25 — `feat/rewards-catalog`: V2-7 vouchers grid, detail, redeem, My vouchers. 622 tests pass; updated golden rewards (light/dark: the grid); new goldens reward_detail, reward_redeemed, my_vouchers. Fakes only.
+- 2026-11-25 — `feat/push-notifications`: V2-9 push. 585 tests pass; `flutter build apk --debug` OK without `google-services.json`; new golden phone_push_off; no existing golden changed. Packages added: firebase_core 5.2.0, firebase_messaging 17.1.0. Fakes only.
+- 2026-11-25 — `feat/analytics`: V2-5 Analytics screen for Admin and Brand. 567 tests pass; new golden analytics; updated admin_hub and brand_home (Analytics tile); tag_stats unchanged after moving its bar to `ValueBar`. Fakes only.
+- 2026-11-25 — `feat/notifications-inbox`: V2-9 bell, inbox, notification settings. 558 tests pass; new goldens notifications, notification_settings; updated wardrobe_impact (bell), account and account_phone_only (Notifications row). Fakes only.
+- 2026-11-25 — `feat/impact-activity`: V2-5 impact card, Activity screen, tag stats. 536 tests pass; new goldens wardrobe_impact, activity, tag_stats; no existing golden changed. Fakes only.
+- 2026-11-25 — `feat/engagement-events`: V2-5 scan events (`SCAN`, `SCAN_UNKNOWN`) on the V2-4 tracker. 518 tests pass; no golden changed. Fakes only.
+- 2026-11-25 — `feat/share-channels`: V2-4 channel row, image formats, QR sheet, share-click events (`core/analytics/` started). 513 tests pass; updated goldens share (tag panel), wardrobe_share_shared; new qr_sheet. M2 code done. Fakes only.
+- 2026-11-25 — `feat/wardrobe-share`: V2-3 wardrobe link with QR code + per-tag switch; `qr_flutter` added; share_actions moved to `core/sharing`, `ShareLinkActions` to `shared/widgets/sharing`. 505 tests pass; new goldens wardrobe_share_not_shared/shared; updated wardrobe_tags and wardrobe_filter (the new card). Fakes only.
+- 2026-11-24 — `feat/catalog-variants`: V2-2 brand product form (sizes and colours, other shop codes) + import help. 487 tests pass; brand_product_new/edit goldens updated. Fakes only.
+- 2026-11-24 — `feat/product-variants`: V2-2 shopper side (size/colour, category chip, wardrobe filter). 475 tests pass; new goldens product_variant, wardrobe_filter; no existing golden changed. Fakes only.
+- 2026-11-24 — `feat/admin-brands-disputes`: Admin tab for V2-12 (brand review, disputes, overrule, hide products). 460 tests pass; goldens listed in the commit. Fixed: the dispute sheet's controller was disposed before submit (the panel now watches it). Fakes only.
+- 2026-11-24 — `feat/claim-dispute`: who decided + Ask STAKA to look again on the tag. 441 tests pass; new goldens tag_brand_rejected, tag_look_again_open; no existing golden changed. Fakes only.
+- 2026-11-24 — `feat/brand-claims`: brand claim review from the Brand tab. 426 tests pass; brand_home goldens updated for the Claims row. Fakes only.
+- 2026-11-23 — `feat/brand-portal`: Brand tab, hub, switcher, Team, Settings. 422 tests pass; no existing golden changed. Fakes only.
+- 2026-11-23 — `feat/brand-apply`: brand sign-up form + application status. 396 tests pass; Account goldens updated for the new "For brands" section. Fakes only.
+- 2026-11-23 — M2 started: `refactor/manage-scope` (admin code → `features/manage/` with `ManageScope`). 377 tests pass, no golden changed.
+- 2026-11-23 — M1 slices built: phone sign-in, Account sign-in methods, Your data (export + delete). 372 tests pass. Fixed a V1 bug: after a server error on a field (wrong current password, taken email) the form could not be sent again. Not yet run against a real API.
 - 2026-11-15 — Phase 6 (cut-down): icon, splash, name/id, README; 318 tests pass; release APK checked on the phone. Next: hosting talk.
 - 2026-11-15 — Phase 5 done on Android: device scripts + hand checks + edge cases; 2 bugs fixed; report `PHASE5_VERIFICATION.md`. Waiting for the go-ahead for Phase 6.
 - 2026-11-15 — Phase 4: auth attempt limits in api/ (55/55 e2e) + app 429 copy; 17/17 live tests pass 3× back to back. Phase 5 next.

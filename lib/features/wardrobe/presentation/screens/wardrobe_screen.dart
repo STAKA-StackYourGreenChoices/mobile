@@ -8,13 +8,18 @@ import 'package:staka/core/auth/session_state.dart';
 import 'package:staka/core/error/error_mapper.dart';
 import 'package:staka/core/l10n/l10n.dart';
 import 'package:staka/core/models/user.dart';
+import 'package:staka/core/notifications/notifications_repository.dart';
 import 'package:staka/core/state/request_state.dart';
 import 'package:staka/features/wardrobe/domain/models/resend_outcome.dart';
+import 'package:staka/features/wardrobe/presentation/state/impact_controllers.dart';
 import 'package:staka/features/wardrobe/presentation/state/verify_email_controller.dart';
 import 'package:staka/features/wardrobe/presentation/state/wardrobe_controller.dart';
+import 'package:staka/features/wardrobe/presentation/state/wardrobe_filter.dart';
 import 'package:staka/features/wardrobe/presentation/state/wardrobe_state.dart';
 import 'package:staka/features/wardrobe/presentation/widgets/verify_email_banner.dart';
+import 'package:staka/features/wardrobe/presentation/widgets/wardrobe_impact_card.dart';
 import 'package:staka/features/wardrobe/presentation/widgets/wardrobe_scroll_view.dart';
+import 'package:staka/shared/widgets/data_display/notification_bell.dart';
 import 'package:staka/shared/widgets/feedback/app_error_state.dart';
 import 'package:staka/shared/widgets/feedback/app_form_alert.dart';
 import 'package:staka/shared/widgets/feedback/app_loader.dart';
@@ -59,12 +64,38 @@ class WardrobeScreen extends ConsumerWidget {
           title: session.isNewAccount
               ? l10n.welcomeName(session.user.firstName)
               : l10n.wardrobeTitle,
-          onRefresh: controller.refresh,
+          onRefresh: () async {
+            ref
+              ..invalidate(wardrobeImpactProvider)
+              ..invalidate(unreadNotificationCountProvider);
+            await controller.refresh();
+          },
+          impact: switch (ref.watch(wardrobeImpactProvider)) {
+            AsyncData(value: final impact?) => WardrobeImpactCard(
+              impact: impact,
+              onActivityPressed: () =>
+                  context.pushNamed(AppRoute.activity.name),
+            ),
+            _ => null,
+          },
+          // No bell when the inbox can't load (e.g. an older API).
+          headerTrailing: switch (ref.watch(unreadNotificationCountProvider)) {
+            AsyncData(value: final unread?) => NotificationBell(
+              unread: unread,
+              onPressed: () => context.pushNamed(AppRoute.notifications.name),
+            ),
+            _ => null,
+          },
+          category: ref.watch(wardrobeCategoryFilterProvider),
+          onCategorySelected: ref
+              .read(wardrobeCategoryFilterProvider.notifier)
+              .select,
           onScanPressed: () => context.goNamed(AppRoute.scan.name),
           onTagPressed: (card) => context.pushNamed(
             AppRoute.tag.name,
             pathParameters: {'id': card.id},
           ),
+          onSharePressed: () => context.pushNamed(AppRoute.wardrobeShare.name),
           // A phone-only account has no email to confirm.
           banner: switch (session.user) {
             User(emailVerified: false, :final String email) =>

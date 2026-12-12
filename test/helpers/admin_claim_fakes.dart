@@ -6,8 +6,8 @@ import 'package:staka/core/error/failure.dart';
 import 'package:staka/core/error/result.dart';
 import 'package:staka/core/models/ownership.dart';
 import 'package:staka/core/models/product.dart';
-import 'package:staka/features/admin/claims/domain/models/claim.dart';
-import 'package:staka/features/admin/claims/domain/repositories/admin_claim_repository.dart';
+import 'package:staka/features/manage/claims/domain/models/claim.dart';
+import 'package:staka/features/manage/claims/domain/repositories/admin_claim_repository.dart';
 
 typedef ClaimPageRequest = ({ClaimStatus status, int page});
 
@@ -30,13 +30,24 @@ class FakeAdminClaimRepository implements AdminClaimRepository {
   final Map<String, Result<Product>> products;
   final List<Result<ClaimDetail>> _decisions;
   final List<ClaimPageRequest> requests = [];
+
+  /// The order asked for with each page (V2-8).
+  final List<ClaimSort> sorts = [];
   final List<String> approved = [];
   final List<(String, String)> rejected = [];
 
+  /// (claim id, decision, reason) for each overrule.
+  final List<(String, ClaimStatus, String)> overruled = [];
+
   @override
-  Future<Result<ClaimPage>> fetchClaims(ClaimStatus status, int page) async {
+  Future<Result<ClaimPage>> fetchClaims(
+    ClaimStatus status,
+    int page, {
+    ClaimSort sort = ClaimSort.newest,
+  }) async {
     final request = (status: status, page: page);
     requests.add(request);
+    sorts.add(sort);
     return await _pages(request);
   }
 
@@ -63,6 +74,16 @@ class FakeAdminClaimRepository implements AdminClaimRepository {
     rejected.add((id, reason));
     return _decisions.removeAt(0);
   }
+
+  @override
+  Future<Result<ClaimDetail>> overrule(
+    String id, {
+    required ClaimStatus decision,
+    required String reason,
+  }) async {
+    overruled.add((id, decision, reason));
+    return _decisions.removeAt(0);
+  }
 }
 
 final DateTime _sent = DateTime.utc(2026, 11, 12);
@@ -78,7 +99,11 @@ Claim claimFor(
   String? mimeType = 'image/png',
   String? rejectionReason,
   String productName = 'Organic Cotton Tee',
+  int? score,
+  bool isDuplicate = false,
 }) => Claim(
+  score: score,
+  isDuplicate: isDuplicate,
   id: claimId(n),
   method: method,
   status: status,
@@ -104,8 +129,25 @@ Claim claimFor(
   ),
 );
 
-Result<ClaimDetail> detailOf(Claim claim, {List<Claim>? history}) =>
-    Ok(ClaimDetail(claim: claim, history: history ?? [claim]));
+Result<ClaimDetail> detailOf(
+  Claim claim, {
+  List<Claim>? history,
+  ReceiptAnalysis? analysis,
+}) => Ok(
+  ClaimDetail(claim: claim, history: history ?? [claim], analysis: analysis),
+);
+
+/// A finished check that read everything and found a reused file.
+final ReceiptAnalysis sampleAnalysis = ReceiptAnalysis(
+  status: AnalysisStatus.done,
+  merchant: 'Terra Threads, Bandra West',
+  purchaseDate: DateTime.utc(2026, 11, 2),
+  total: 1299,
+  brandMatched: true,
+  productMatched: false,
+  duplicateOfClaimId: claimId(9),
+  score: 64,
+);
 
 /// A valid 1 × 1 PNG, as a receipt photo.
 final Uint8List onePixelPng = base64Decode(

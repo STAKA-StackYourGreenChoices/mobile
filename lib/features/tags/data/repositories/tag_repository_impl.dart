@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:staka/core/api_models/digital_card_mapper.dart';
@@ -11,6 +9,7 @@ import 'package:staka/core/network/dio_client.dart';
 import 'package:staka/core/network/guard_api.dart';
 import 'package:staka/features/tags/data/datasources/share_remote_data_source.dart';
 import 'package:staka/features/tags/data/datasources/tag_remote_data_source.dart';
+import 'package:staka/features/tags/domain/models/card_stats.dart';
 import 'package:staka/features/tags/domain/models/picked_receipt.dart';
 import 'package:staka/features/tags/domain/repositories/tag_repository.dart';
 
@@ -19,12 +18,9 @@ part 'tag_repository_impl.g.dart';
 @riverpod
 TagRepository tagRepository(Ref ref) {
   final api = ref.watch(dioProvider);
-  // Not built here: this provider is disposed as soon as a read finishes,
-  // and closing its own client then broke the story image download.
-  final web = ref.watch(webDioProvider);
   return TagRepositoryImpl(
     TagRemoteDataSource(api),
-    ShareRemoteDataSource(api, web),
+    ShareRemoteDataSource(api),
   );
 }
 
@@ -39,6 +35,19 @@ class TagRepositoryImpl implements TagRepository {
       guardApi(() async => (await _remote.fetchTag(cardId)).toDomain());
 
   @override
+  Future<Result<CardStats>> fetchStats(String cardId) =>
+      guardApi(() => _remote.fetchStats(cardId));
+
+  @override
+  Future<Result<DigitalCard>> setShowInWardrobe(
+    String cardId, {
+    required bool show,
+  }) => guardApi(
+    () async =>
+        (await _remote.setShowInWardrobe(cardId, show: show)).toDomain(),
+  );
+
+  @override
   Future<Result<Ownership>> matchOrder(String cardId) =>
       guardApi(() async => (await _remote.matchOrder(cardId)).toDomain());
 
@@ -51,14 +60,14 @@ class TagRepositoryImpl implements TagRepository {
   );
 
   @override
+  Future<Result<void>> askToLookAgain(String cardId, String message) =>
+      guardApi(() => _remote.askToLookAgain(cardId, message));
+
+  @override
   Future<Result<ShareLink>> share(String cardId) =>
       guardApi(() async => (await _sharing.share(cardId)).toDomain());
 
   @override
   Future<Result<void>> stopSharing(String cardId) =>
       guardApi(() => _sharing.stopSharing(cardId));
-
-  @override
-  Future<Result<Uint8List>> fetchStoryImage(String slug) =>
-      guardApi(() => _sharing.fetchStoryImage(slug));
 }

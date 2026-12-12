@@ -9,14 +9,21 @@ import 'package:staka/core/models/ownership_status.dart';
 import 'package:staka/core/models/share_link.dart';
 
 extension DigitalCardDtoMapper on DigitalCardDto {
-  DigitalCard toDomain({String webAppUrl = Env.webAppUrl}) => DigitalCard(
-    id: id,
-    createdAt: createdAt,
-    ownerName: user.name,
-    product: product.toDomain(webAppUrl: webAppUrl),
-    ownership: ownership.toDomain(),
-    share: share?.toDomain(),
-  );
+  DigitalCard toDomain({String webAppUrl = Env.webAppUrl}) {
+    final product = this.product.toDomain(webAppUrl: webAppUrl);
+    return DigitalCard(
+      id: id,
+      createdAt: createdAt,
+      ownerName: user.name,
+      product: product,
+      ownership: ownership.toDomain(),
+      share: share?.toDomain(),
+      variant:
+          variant?.toDomain() ??
+          product.variants.where((v) => v.id == variantId).firstOrNull,
+      showInWardrobe: showInWardrobe ?? true,
+    );
+  }
 }
 
 extension OwnershipDtoMapper on OwnershipDto {
@@ -28,6 +35,28 @@ extension OwnershipDtoMapper on OwnershipDto {
     verifiedAt: verifiedAt,
     pendingSince: pendingSince,
     lastRejectionReason: lastRejectionReason,
+    decidedBy: switch (decidedBy) {
+      'BRAND' => ClaimDecider.brand,
+      'ADMIN' => ClaimDecider.admin,
+      _ => null,
+    },
+    brandName: switch (brandName?.trim()) {
+      final name? when name.isNotEmpty => name,
+      _ => null,
+    },
+    dispute: switch (dispute) {
+      final dispute? => OwnershipDispute(
+        status: switch (dispute.status) {
+          'UPHELD' => DisputeStatus.upheld,
+          'OVERTURNED' => DisputeStatus.overturned,
+          // Unknown counts as still open: the app never offers a second
+          // request the API would refuse.
+          _ => DisputeStatus.open,
+        },
+        resolution: dispute.resolution,
+      ),
+      null => null,
+    },
   );
 }
 

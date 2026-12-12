@@ -1,29 +1,31 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:staka/app/routes.dart';
+import 'package:staka/core/design/app_typography.dart';
 import 'package:staka/core/error/error_mapper.dart';
 import 'package:staka/core/error/failure.dart';
 import 'package:staka/core/l10n/l10n.dart';
 import 'package:staka/core/models/digital_card.dart';
+import 'package:staka/core/push/push_controller.dart';
+import 'package:staka/core/sharing/share_target.dart';
 import 'package:staka/core/state/request_state.dart';
-import 'package:staka/core/utils/public_tag_url.dart';
+import 'package:staka/features/tags/presentation/state/card_stats_provider.dart';
 import 'package:staka/features/tags/presentation/state/order_match_controller.dart';
 import 'package:staka/features/tags/presentation/state/receipt_controller.dart';
-import 'package:staka/features/tags/presentation/state/share_actions.dart';
 import 'package:staka/features/tags/presentation/state/share_controller.dart';
+import 'package:staka/features/tags/presentation/state/show_in_wardrobe_controller.dart';
 import 'package:staka/features/tags/presentation/state/tag_controller.dart';
 import 'package:staka/features/tags/presentation/state/tag_state.dart';
+import 'package:staka/features/tags/presentation/widgets/look_again_sheet.dart';
 import 'package:staka/features/tags/presentation/widgets/order_match_option.dart';
 import 'package:staka/features/tags/presentation/widgets/ownership_panel.dart';
+import 'package:staka/features/tags/presentation/widgets/push_ask_dialog.dart';
 import 'package:staka/features/tags/presentation/widgets/receipt_option.dart';
 import 'package:staka/features/tags/presentation/widgets/receipt_source_sheet.dart';
-import 'package:staka/features/tags/presentation/widgets/share_link_actions.dart';
 import 'package:staka/features/tags/presentation/widgets/share_locked.dart';
 import 'package:staka/features/tags/presentation/widgets/share_panel.dart';
+import 'package:staka/features/tags/presentation/widgets/tag_stats_section.dart';
 import 'package:staka/features/tags/presentation/widgets/tag_view.dart';
 import 'package:staka/shared/widgets/feedback/app_empty_state.dart';
 import 'package:staka/shared/widgets/feedback/app_error_state.dart';
@@ -31,6 +33,7 @@ import 'package:staka/shared/widgets/feedback/app_form_alert.dart';
 import 'package:staka/shared/widgets/feedback/app_loader.dart';
 import 'package:staka/shared/widgets/feedback/app_snackbar.dart';
 import 'package:staka/shared/widgets/layout/app_scaffold.dart';
+import 'package:staka/shared/widgets/sharing/share_link_section.dart';
 
 /// One of the shopper's tags (the website's `/tags/[id]`): the tag, and
 /// proving ownership by order or receipt, and sharing it once proven.
@@ -51,9 +54,14 @@ class TagScreen extends ConsumerWidget {
           AppSnackbar.show(context, message: l10n.orderMatched);
         }
       })
-      ..listen(receiptControllerProvider(cardId), (_, next) {
-        if (next.request is RequestDone) {
-          AppSnackbar.show(context, message: l10n.receiptSent);
+      ..listen(receiptControllerProvider(cardId), (_, next) async {
+        if (next.request is! RequestDone) return;
+        AppSnackbar.show(context, message: l10n.receiptSent);
+        // V2-9: the moment a notification makes sense; asked only once.
+        final push = ref.read(pushControllerProvider.notifier);
+        if (ref.read(pushControllerProvider).canAsk &&
+            await showPushAskDialog(context)) {
+          await push.requestPermission();
         }
       });
 
@@ -84,6 +92,12 @@ class TagScreen extends ConsumerWidget {
               _OrderOption(cardId: cardId),
               _ReceiptOption(card: card),
             ],
+            onAskToLookAgainPressed: () async {
+              final sent = await showLookAgainSheet(context, card: card);
+              if (sent && context.mounted) {
+                AppSnackbar.show(context, message: l10n.lookAgainSent);
+              }
+            },
           ),
           sharePanel: card.ownership.isVerified
               ? _ShareSection(card: card)
@@ -140,6 +154,7 @@ class _ReceiptOption extends ConsumerWidget {
     };
     return ReceiptOption(
       uploadsLeft: card.ownership.receiptAttemptsLeft,
+      checkerName: card.ownership.brandName,
       file: receipt.file,
       isSending: receipt.request is RequestSending,
       // The API's reason for a rejected file belongs on the file.
@@ -158,8 +173,8 @@ class _ReceiptOption extends ConsumerWidget {
   }
 }
 
-/// Connects the share panel to its requests and to the phone's share sheet,
-/// clipboard and browser.
+/// Connects the share panel to its requests; the link's channels and
+/// images are [ShareLinkSection] (V2-4).
 class _ShareSection extends ConsumerWidget {
   const new({required this.card});
 
@@ -170,7 +185,6 @@ class _ShareSection extends ConsumerWidget {
     final l10n = context.l10n;
     final share = ref.watch(shareControllerProvider(card.id));
     final controller = ref.read(shareControllerProvider(card.id).notifier);
-    final actions = ref.read(shareActionsProvider);
     final product = card.product.name;
 
     ref.listen(shareControllerProvider(card.id), (previous, next) {
@@ -185,58 +199,80 @@ class _ShareSection extends ConsumerWidget {
       }
     });
 
-    final slug = card.share?.slug;
-    final url = slug == null ? null : publicTagUrl(slug);
     return SharePanel(
-      url: url,
       busy: share.busy,
       errorMessage: switch (share.failure) {
         final failure? => messageForFailure(failure, l10n),
         null => null,
       },
       onCreatePressed: controller.create,
-      linkActions: ShareLinkCallbacks(
-        onCopy: () async {
-          if (url == null) return;
-          await actions.copy(url);
-          if (context.mounted) {
-            AppSnackbar.show(context, message: l10n.linkCopied);
-          }
-        },
-        onShare: (origin) {
-          if (url == null) return;
-          unawaited(
-            actions.shareLink(
-              url: url,
-              text: l10n.shareText(product),
-              subject: l10n.shareSubject(product),
-              origin: origin,
-            ),
-          );
-        },
-        onStoryImage: (origin) {
-          if (slug == null) return;
-          unawaited(
-            controller.shareStoryImage(
-              slug: slug,
-              text: l10n.shareText(product),
-              origin: origin,
-            ),
-          );
-        },
-        onOpen: () async {
-          if (url == null) return;
-          final opened = await actions.open(url);
-          if (!opened && context.mounted) {
-            AppSnackbar.show(
-              context,
-              message: l10n.couldNotOpenLink,
-              tone: AlertTone.error,
-            );
-          }
-        },
-        onStop: controller.stop,
+      linkSection: switch (card.share?.slug) {
+        final slug? => ShareLinkSection(
+          target: ShareTarget(kind: ShareKind.tag, slug: slug, cardId: card.id),
+          shareText: l10n.shareText(product),
+          shareSubject: l10n.shareSubject(product),
+          stopTitle: l10n.stopSharingTitle,
+          stopBody: l10n.stopSharingBody,
+          isStopping: share.busy == ShareBusy.stopping,
+          onStop: controller.stop,
+        ),
+        null => null,
+      },
+      footer: Column(
+        children: [
+          // Views and clicks only exist while the tag is shared (V2-5).
+          if (card.share != null)
+            switch (ref.watch(cardStatsProvider(card.id))) {
+              AsyncData(value: final stats?) => TagStatsSection(stats: stats),
+              _ => const SizedBox.shrink(),
+            },
+          _ShowInWardrobeSwitch(card: card),
+        ],
       ),
+    );
+  }
+}
+
+/// "Show in my public wardrobe" (V2-3), under the tag's own link.
+class _ShowInWardrobeSwitch extends ConsumerWidget {
+  const new({required this.card});
+
+  final DigitalCard card;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final provider = showInWardrobeControllerProvider(card.id);
+    final request = ref.watch(provider);
+
+    ref.listen(provider, (_, next) {
+      if (next case RequestFailed(:final failure)) {
+        AppSnackbar.show(
+          context,
+          message: messageForFailure(failure, l10n),
+          tone: AlertTone.error,
+        );
+      }
+    });
+
+    return Column(
+      children: [
+        const Divider(),
+        SwitchListTile(
+          value: card.showInWardrobe,
+          onChanged: request is RequestSending
+              ? null
+              : (show) => ref.read(provider.notifier).set(show: show),
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.showInWardrobe, style: context.text.bodyLarge),
+          subtitle: Text(
+            l10n.showInWardrobeBody,
+            style: context.text.bodySmall.copyWith(
+              color: context.colors.inkMuted,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

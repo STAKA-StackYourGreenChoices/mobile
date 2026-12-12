@@ -996,14 +996,6 @@
   "@linkCopied": {
     "description": "Same as the website's share panel."
   },
-  "shareEllipsis": "Share…",
-  "@shareEllipsis": {
-    "description": "Opens the phone's share sheet. Same as the website's share panel."
-  },
-  "storyImage": "Image for Instagram stories",
-  "@storyImage": {
-    "description": "Same as the website's share panel. On the phone it opens the share sheet with the image."
-  },
   "preparingImage": "Preparing image…",
   "@preparingImage": {
     "description": "While the story image downloads."
@@ -2329,5 +2321,2364 @@
   "signInWithPhone": "Use your phone number",
   "@signInWithPhone": {
     "description": "Sign-in screen link to phone sign-in."
+  },
+  "accountSectionSignIn": "How you sign in",
+  "@accountSectionSignIn": {
+    "description": "Account screen: heading above phone, email and password."
+  },
+  "accountPhoneRow": "Phone number",
+  "@accountPhoneRow": {
+    "description": "Account row and screen title: the phone number."
+  },
+  "accountEmailRow": "Email",
+  "@accountEmailRow": {
+    "description": "Account row: the email address."
+  },
+  "accountNotAdded": "Not added",
+  "@accountNotAdded": {
+    "description": "Account row detail when there is no phone number or email yet."
+  },
+  "accountEmailUnconfirmed": "{email} · not confirmed yet",
+  "@accountEmailUnconfirmed": {
+    "description": "Account email row detail before the email is confirmed.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPhoneLede": "You sign in with {phone} and a 6-digit code we text you.",
+  "@accountPhoneLede": {
+    "description": "Account phone screen, when there is a number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPhoneAddLede": "Add a number to sign in with a 6-digit code we text you.",
+  "@accountPhoneAddLede": {
+    "description": "Account phone screen, when there is no number."
+  },
+  "accountPhoneChange": "Change number",
+  "@accountPhoneChange": {
+    "description": "Account phone screen button: replace the number."
+  },
+  "accountPhoneRemove": "Remove number",
+  "@accountPhoneRemove": {
+    "description": "Account phone screen button and dialog action."
+  },
+  "accountPhoneOnlyWay": "This number is how you sign in. To remove it, first add an email and set a password.",
+  "@accountPhoneOnlyWay": {
+    "description": "Account phone screen when removing the number would leave no way to sign in."
+  },
+  "accountPhoneRemoveTitle": "Remove {phone}?",
+  "@accountPhoneRemoveTitle": {
+    "description": "Remove phone number dialog title.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPhoneRemoveBody": "You won't be able to sign in with this number any more. You can add it again later.",
+  "@accountPhoneRemoveBody": {
+    "description": "Remove phone number dialog body."
+  },
+  "keepNumber": "Keep number",
+  "@keepNumber": {
+    "description": "Remove phone number dialog: cancel."
+  },
+  "removing": "Removing…",
+  "@removing": {
+    "description": "Button label while removing."
+  },
+  "accountPhoneSaved": "Phone number saved.",
+  "@accountPhoneSaved": {
+    "description": "Snackbar after adding or changing the phone number."
+  },
+  "accountPhoneRemoved": "Phone number removed.",
+  "@accountPhoneRemoved": {
+    "description": "Snackbar after removing the phone number."
+  },
+  "phoneTaken": "That number is on another STAKA account.",
+  "@phoneTaken": {
+    "description": "Adding a phone number that another account has."
+  },
+  "addEmailTitle": "Add an email",
+  "@addEmailTitle": {
+    "description": "Add email screen heading."
+  },
+  "addEmailLede": "We'll send a link to confirm it. Then you can also sign in with your email and a password.",
+  "@addEmailLede": {
+    "description": "Add email screen lede."
+  },
+  "addEmail": "Add email",
+  "@addEmail": {
+    "description": "Add email button."
+  },
+  "addingEmail": "Adding email…",
+  "@addingEmail": {
+    "description": "Add email button while sending."
+  },
+  "emailTaken": "An account already uses this email.",
+  "@emailTaken": {
+    "description": "Adding an email that another account has."
+  },
+  "emailAdded": "Check your inbox: we sent a confirmation link to {email}.",
+  "@emailAdded": {
+    "description": "Snackbar after adding an email.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "setPasswordTitle": "Set a password",
+  "@setPasswordTitle": {
+    "description": "Set password screen heading."
+  },
+  "setPasswordLede": "Sign in with your email and this password, as well as with your phone.",
+  "@setPasswordLede": {
+    "description": "Set password screen lede when the account has an email."
+  },
+  "setPasswordLedeNoEmail": "You'll need an email too, to sign in with a password. You can add one in Account.",
+  "@setPasswordLedeNoEmail": {
+    "description": "Set password screen lede when the account has no email."
+  },
+  "setPassword": "Set password",
+  "@setPassword": {
+    "description": "Set password button."
+  },
+  "settingPassword": "Setting password…",
+  "@settingPassword": {
+    "description": "Set password button while sending."
+  },
+  "passwordSet": "Password set.",
+  "@passwordSet": {
+    "description": "Snackbar after setting a first password."
+  },
+  "accountSectionData": "Your data",
+  "@accountSectionData": {
+    "description": "Account screen: heading above download and delete."
+  },
+  "downloadData": "Download my data",
+  "@downloadData": {
+    "description": "Account row: export the account's data."
+  },
+  "downloadDataDetail": "Your profile, tags and claims as a file",
+  "@downloadDataDetail": {
+    "description": "Account row detail under Download my data."
+  },
+  "deleteAccount": "Delete my account",
+  "@deleteAccount": {
+    "description": "Account row, and the delete screen's button."
+  },
+  "deleteAccountTitle": "Delete your account",
+  "@deleteAccountTitle": {
+    "description": "Delete account screen heading."
+  },
+  "deleteAccountLede": "This can't be undone. Download your data first if you want a copy.",
+  "@deleteAccountLede": {
+    "description": "Delete account screen lede."
+  },
+  "deleteAccountRemovesProfile": "Your name, email and phone number are removed from STAKA.",
+  "@deleteAccountRemovesProfile": {
+    "description": "Delete account: what happens (1)."
+  },
+  "deleteAccountStopsShares": "Your tags and share links stop working.",
+  "@deleteAccountStopsShares": {
+    "description": "Delete account: what happens (2)."
+  },
+  "deleteAccountDeletesReceipts": "Your receipts are deleted once we no longer have to keep them.",
+  "@deleteAccountDeletesReceipts": {
+    "description": "Delete account: what happens (3)."
+  },
+  "deleteAccountSignsOut": "You're signed out on every device.",
+  "@deleteAccountSignsOut": {
+    "description": "Delete account: what happens (4)."
+  },
+  "deleteAccountConfirmPassword": "Enter your password to confirm.",
+  "@deleteAccountConfirmPassword": {
+    "description": "Delete account: above the password field."
+  },
+  "deleteAccountConfirmCode": "We'll text a code to {phone} to confirm.",
+  "@deleteAccountConfirmCode": {
+    "description": "Delete account for an account without a password.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "deletingAccount": "Deleting account…",
+  "@deletingAccount": {
+    "description": "Delete button while deleting."
+  },
+  "deleteAccountWrongPassword": "That isn't your password. Check it and try again.",
+  "@deleteAccountWrongPassword": {
+    "description": "Delete account: wrong password."
+  },
+  "accountDeleted": "Your account has been deleted.",
+  "@accountDeleted": {
+    "description": "Shown on the welcome screen after deleting the account."
+  },
+  "accountSectionBrands": "For brands",
+  "@accountSectionBrands": {
+    "description": "Account: section heading for the brand sign-up row."
+  },
+  "bringYourBrand": "Bring your brand to STAKA",
+  "@bringYourBrand": {
+    "description": "Account row and screen title: apply to run a brand on STAKA (V2-12)."
+  },
+  "bringYourBrandDetail": "Apply, or see how your application is going",
+  "@bringYourBrandDetail": {
+    "description": "Account: under the brand sign-up row."
+  },
+  "brandApplyIntroBody": "Once STAKA has checked your details, your team runs your brand here: no waiting on us.",
+  "@brandApplyIntroBody": {
+    "description": "Brand sign-up intro: first paragraph."
+  },
+  "brandApplyBenefitCatalog": "Add your products and their sustainability figures.",
+  "@brandApplyBenefitCatalog": {
+    "description": "Brand sign-up intro: what a brand gets (1)."
+  },
+  "brandApplyBenefitClaims": "Check your shoppers' proofs of purchase yourself.",
+  "@brandApplyBenefitClaims": {
+    "description": "Brand sign-up intro: what a brand gets (2)."
+  },
+  "brandApplyBenefitRewards": "Reward the people who buy and keep your clothes.",
+  "@brandApplyBenefitRewards": {
+    "description": "Brand sign-up intro: what a brand gets (3)."
+  },
+  "brandApplyNeedsTitle": "What we need",
+  "@brandApplyNeedsTitle": {
+    "description": "Brand sign-up intro: heading above what to have ready."
+  },
+  "brandApplyNeedsBody": "Your brand's legal name and a contact email. A business document, such as your GST certificate, helps us check faster.",
+  "@brandApplyNeedsBody": {
+    "description": "Brand sign-up intro: what to have ready."
+  },
+  "brandApplyStart": "Start your application",
+  "@brandApplyStart": {
+    "description": "Brand sign-up intro: button that opens the form."
+  },
+  "brandApplyAnother": "Apply for another brand",
+  "@brandApplyAnother": {
+    "description": "Brand applications list: button under the list."
+  },
+  "brandStatusPending": "Being checked",
+  "@brandStatusPending": {
+    "description": "Brand application status chip: sent, not yet checked."
+  },
+  "brandStatusApproved": "Approved",
+  "@brandStatusApproved": {
+    "description": "Brand application status chip: approved."
+  },
+  "brandStatusRejected": "Not approved",
+  "@brandStatusRejected": {
+    "description": "Brand application status chip: rejected."
+  },
+  "brandStatusSuspended": "Paused",
+  "@brandStatusSuspended": {
+    "description": "Brand status chip: STAKA paused an approved brand."
+  },
+  "brandStatusPendingBody": "We're checking your details and will let you know.",
+  "@brandStatusPendingBody": {
+    "description": "Brand application card: pending."
+  },
+  "brandStatusApprovedBody": "{brand} is on STAKA. Your team can now run it.",
+  "@brandStatusApprovedBody": {
+    "description": "Brand application card: approved.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandStatusRejectedBody": "STAKA couldn't approve this application. Fix what's needed and send it again.",
+  "@brandStatusRejectedBody": {
+    "description": "Brand application card: rejected."
+  },
+  "brandStatusSuspendedBody": "STAKA has paused {brand}. Its products stay visible to shoppers.",
+  "@brandStatusSuspendedBody": {
+    "description": "Brand card: suspended.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandStatusReason": "Reason: {reason}",
+  "@brandStatusReason": {
+    "description": "Brand application card: why STAKA rejected or paused it.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "brandAppliedOn": "Applied {date}",
+  "@brandAppliedOn": {
+    "description": "Brand application card: when it was sent, e.g. \"Applied 14 Nov 2026\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "brandEditAndResubmit": "Edit and resubmit",
+  "@brandEditAndResubmit": {
+    "description": "Brand application card (rejected): opens the form to fix and resend."
+  },
+  "brandApplyTitle": "Apply for your brand",
+  "@brandApplyTitle": {
+    "description": "Brand application form: screen title."
+  },
+  "brandEditTitle": "Edit your application",
+  "@brandEditTitle": {
+    "description": "Brand application form when resubmitting: screen title."
+  },
+  "brandApplyStepOf": "Step {step} of {total}",
+  "@brandApplyStepOf": {
+    "description": "Brand application form: progress above the step heading.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "brandStepBrand": "Your brand",
+  "@brandStepBrand": {
+    "description": "Brand application form: step 1 heading."
+  },
+  "brandStepContact": "How we reach you",
+  "@brandStepContact": {
+    "description": "Brand application form: step 2 heading."
+  },
+  "brandStepContactBody": "STAKA uses these only about your brand.",
+  "@brandStepContactBody": {
+    "description": "Brand application form: step 2 text."
+  },
+  "brandStepFiles": "Logo and documents",
+  "@brandStepFiles": {
+    "description": "Brand application form: step 3 heading."
+  },
+  "brandAlreadyListed": "My brand is already on STAKA",
+  "@brandAlreadyListed": {
+    "description": "Brand application form: switch to claim a brand STAKA already lists."
+  },
+  "brandAlreadyListedHint": "Pick it to take it over with its products.",
+  "@brandAlreadyListedHint": {
+    "description": "Brand application form: under the claim switch."
+  },
+  "chooseYourBrand": "Choose your brand",
+  "@chooseYourBrand": {
+    "description": "Brand application form: brand list hint and its error."
+  },
+  "listedBrandsFailed": "Couldn't load the brands on STAKA.",
+  "@listedBrandsFailed": {
+    "description": "Brand application form: the brand list failed to load."
+  },
+  "fieldLegalName": "Legal name",
+  "@fieldLegalName": {
+    "description": "Brand application form: registered company name."
+  },
+  "legalNameHint": "As on your business registration.",
+  "@legalNameHint": {
+    "description": "Brand application form: under Legal name."
+  },
+  "validationLegalName": "Enter your brand's legal name",
+  "@validationLegalName": {
+    "description": "Brand application form: legal name empty."
+  },
+  "fieldWebsite": "Website",
+  "@fieldWebsite": {
+    "description": "Brand application form: brand website."
+  },
+  "websitePlaceholder": "https://yourbrand.com",
+  "@websitePlaceholder": {
+    "description": "Brand application form: website placeholder."
+  },
+  "fieldGstin": "GSTIN",
+  "@fieldGstin": {
+    "description": "Brand application form: Indian GST number."
+  },
+  "gstinHint": "Optional. 15 characters, e.g. 22AAAAA0000A1Z5.",
+  "@gstinHint": {
+    "description": "Brand application form: under GSTIN."
+  },
+  "validationGstin": "Enter a valid 15-character GSTIN",
+  "@validationGstin": {
+    "description": "Brand application form: GSTIN in the wrong format."
+  },
+  "fieldContactEmail": "Contact email",
+  "@fieldContactEmail": {
+    "description": "Brand application form: email STAKA writes to about the brand."
+  },
+  "fieldContactPhone": "Contact phone",
+  "@fieldContactPhone": {
+    "description": "Brand application form: phone STAKA calls about the brand."
+  },
+  "brandLogo": "Logo",
+  "@brandLogo": {
+    "description": "Brand application form: logo heading."
+  },
+  "brandLogoHint": "A square image, up to 2 MB. Optional.",
+  "@brandLogoHint": {
+    "description": "Brand application form: logo help."
+  },
+  "chooseLogo": "Choose logo",
+  "@chooseLogo": {
+    "description": "Brand application form: pick a logo from photos."
+  },
+  "logoTooLarge": "That image is larger than 2 MB. Choose a smaller one.",
+  "@logoTooLarge": {
+    "description": "Brand application form: logo over the limit."
+  },
+  "logoKept": "Leave this to keep the logo you sent.",
+  "@logoKept": {
+    "description": "Brand application form when resubmitting: a logo was sent before."
+  },
+  "businessDocument": "Business document",
+  "@businessDocument": {
+    "description": "Brand application form: business document heading."
+  },
+  "businessDocumentHint": "GST certificate or company registration, as a PDF or photo, up to 5 MB. Optional, but it helps us check faster.",
+  "@businessDocumentHint": {
+    "description": "Brand application form: business document help."
+  },
+  "addDocument": "Add document",
+  "@addDocument": {
+    "description": "Brand application form: pick a business document."
+  },
+  "documentTooLarge": "That file is larger than 5 MB. Choose a smaller one.",
+  "@documentTooLarge": {
+    "description": "Brand application form: document over the limit."
+  },
+  "documentKept": "Leave this to keep the document you sent, if any.",
+  "@documentKept": {
+    "description": "Brand application form when resubmitting."
+  },
+  "replaceFile": "Replace",
+  "@replaceFile": {
+    "description": "Brand application form: pick another file instead."
+  },
+  "removeFile": "Remove",
+  "@removeFile": {
+    "description": "Brand application form: drop the picked file."
+  },
+  "continueStep": "Continue",
+  "@continueStep": {
+    "description": "Brand application form: go to the next step."
+  },
+  "sendApplication": "Send application",
+  "@sendApplication": {
+    "description": "Brand application form: last step button."
+  },
+  "sendingApplication": "Sending application…",
+  "@sendingApplication": {
+    "description": "Brand application form: button while sending."
+  },
+  "applicationSent": "Application sent. We'll let you know when STAKA has checked it.",
+  "@applicationSent": {
+    "description": "Snackbar after sending a brand application."
+  },
+  "brandNameOnStaka": "A brand with this name already runs itself on STAKA.",
+  "@brandNameOnStaka": {
+    "description": "Brand application form: the API refused the name (409)."
+  },
+  "applicationNotFound": "We couldn't find that application.",
+  "@applicationNotFound": {
+    "description": "Brand application edit: the id is not in the list."
+  },
+  "applicationNotFoundBody": "It may have been withdrawn. Go back to see your applications.",
+  "@applicationNotFoundBody": {
+    "description": "Brand application edit: under \"We couldn't find that application.\""
+  },
+  "aboutYourBrandHint": "Optional. One sentence on what you make and how.",
+  "@aboutYourBrandHint": {
+    "description": "Brand application form: under About the brand (the applicant describes their own brand)."
+  },
+  "navBrand": "Brand",
+  "@navBrand": {
+    "description": "Bottom bar tab for members of an approved brand (V2-12)."
+  },
+  "brandRoleOwner": "Owner",
+  "@brandRoleOwner": {
+    "description": "Brand role: runs the team and settings too."
+  },
+  "brandRoleStaff": "Staff",
+  "@brandRoleStaff": {
+    "description": "Brand role: products, import and claims."
+  },
+  "switchBrand": "Switch brand",
+  "@switchBrand": {
+    "description": "Brand tab: opens the list of the person's brands."
+  },
+  "yourBrands": "Your brands",
+  "@yourBrands": {
+    "description": "Brand switcher sheet: heading."
+  },
+  "brandSuspendedBanner": "STAKA has paused {brand}. Its products stay visible to shoppers, but your team can't make changes until STAKA reinstates it.",
+  "@brandSuspendedBanner": {
+    "description": "Brand tab: the brand is suspended.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "seeWhy": "See why",
+  "@seeWhy": {
+    "description": "Brand tab, paused brand: opens the application with the reason."
+  },
+  "brandProductsDescription": "Your products and their sustainability figures. A product's tag shows exactly what's recorded here.",
+  "@brandProductsDescription": {
+    "description": "Brand hub: Products row."
+  },
+  "brandImportDescription": "Add or update many of your products at once from a spreadsheet saved as CSV.",
+  "@brandImportDescription": {
+    "description": "Brand hub: Import row."
+  },
+  "brandTeam": "Team",
+  "@brandTeam": {
+    "description": "Brand hub row and Team screen title."
+  },
+  "brandTeamDescription": "Who runs {brand} with you.",
+  "@brandTeamDescription": {
+    "description": "Brand hub: Team row.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandSettings": "Settings",
+  "@brandSettings": {
+    "description": "Brand hub row and Settings screen title (owners only)."
+  },
+  "brandSettingsDescription": "Name, logo, description, website and contacts.",
+  "@brandSettingsDescription": {
+    "description": "Brand hub: Settings row."
+  },
+  "inviteSomeone": "Invite someone",
+  "@inviteSomeone": {
+    "description": "Team screen: button for owners."
+  },
+  "inviteTitle": "Invite to {brand}",
+  "@inviteTitle": {
+    "description": "Invite sheet: heading.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteBody": "We'll send them a link to join. They sign in to STAKA, or make an account, to accept it.",
+  "@inviteBody": {
+    "description": "Invite sheet: text under the heading."
+  },
+  "fieldEmailOrPhone": "Email or phone number",
+  "@fieldEmailOrPhone": {
+    "description": "Invite sheet: who to invite."
+  },
+  "validationEmailOrPhone": "Enter an email address or a mobile number",
+  "@validationEmailOrPhone": {
+    "description": "Invite sheet: neither an email nor a number."
+  },
+  "inviteRole": "Role",
+  "@inviteRole": {
+    "description": "Invite sheet: role choice label."
+  },
+  "roleOwnerHint": "Also runs the team and settings.",
+  "@roleOwnerHint": {
+    "description": "Invite sheet: what an owner can do."
+  },
+  "roleStaffHint": "Works on products, import and claims.",
+  "@roleStaffHint": {
+    "description": "Invite sheet: what staff can do."
+  },
+  "sendInvite": "Send invite",
+  "@sendInvite": {
+    "description": "Invite sheet: button."
+  },
+  "sendingInvite": "Sending invite…",
+  "@sendingInvite": {
+    "description": "Invite sheet: button while sending."
+  },
+  "inviteSent": "Invite sent to {who}.",
+  "@inviteSent": {
+    "description": "Snackbar after an invite.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "memberYou": "{name} (you)",
+  "@memberYou": {
+    "description": "Team list: the signed-in person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFromTeam": "Remove {name} from the team",
+  "@removeFromTeam": {
+    "description": "Team list: remove button for screen readers.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeMemberTitle": "Remove {name}?",
+  "@removeMemberTitle": {
+    "description": "Remove member dialog: heading.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeMemberBody": "They can no longer work on {brand}. You can invite them again later.",
+  "@removeMemberBody": {
+    "description": "Remove member dialog: text.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "removeMember": "Remove",
+  "@removeMember": {
+    "description": "Remove member dialog: confirm button."
+  },
+  "removingMember": "Removing…",
+  "@removingMember": {
+    "description": "Remove member dialog: button while removing."
+  },
+  "memberRemoved": "{name} is no longer on the team.",
+  "@memberRemoved": {
+    "description": "Snackbar after removing a member.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamStaffNote": "Only owners can invite or remove people.",
+  "@teamStaffNote": {
+    "description": "Team screen for staff."
+  },
+  "openBrandTab": "Open the Brand tab",
+  "@openBrandTab": {
+    "description": "Approved application card: go to the brand portal."
+  },
+  "brandNotReadyYet": "Your brand isn't ready yet. Try again in a moment.",
+  "@brandNotReadyYet": {
+    "description": "Approved card: the session does not list the brand yet."
+  },
+  "brandClaimsDescription": "Shoppers who bought your products send a receipt. Approve it when it shows they bought this product: they become its verified owner. Order matches are approved automatically.",
+  "@brandClaimsDescription": {
+    "description": "Brand claims list: under the heading."
+  },
+  "brandClaimsHubDescription": "Check the proofs of purchase for your products.",
+  "@brandClaimsHubDescription": {
+    "description": "Brand hub: Claims row when the count is unknown."
+  },
+  "brandClaimsWaiting": "{count, plural, =0{Nothing waiting. Proofs of purchase for your products show up here.} =1{1 proof of purchase is waiting for you.} other{{count} proofs of purchase are waiting for you.}}",
+  "@brandClaimsWaiting": {
+    "description": "Brand hub: Claims row with how many wait.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "verifiedByDeciderOn": "{decider} approved your receipt on {date}. It counts toward your wardrobe.",
+  "@verifiedByDeciderOn": {
+    "description": "Tag: verified by a receipt, naming who approved it (a brand or STAKA).",
+    "placeholders": {
+      "decider": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedByDecider": "{decider} approved your receipt. It counts toward your wardrobe.",
+  "@verifiedByDecider": {
+    "description": "Tag: verified by a receipt, undated.",
+    "placeholders": {
+      "decider": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedAfterLookAgain": "STAKA looked again and approved your receipt. It counts toward your wardrobe.",
+  "@verifiedAfterLookAgain": {
+    "description": "Tag: verified after the shopper asked STAKA to look again."
+  },
+  "pendingForBrand": "Sent {date}. Waiting for {brand} to check it; the result shows up here. {uploadsLeft}",
+  "@pendingForBrand": {
+    "description": "Tag: receipt waiting for the brand.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "brand": {
+        "type": "String"
+      },
+      "uploadsLeft": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingForBrandUndated": "Waiting for {brand} to check it; the result shows up here. {uploadsLeft}",
+  "@pendingForBrandUndated": {
+    "description": "Tag: receipt waiting for the brand, undated.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "uploadsLeft": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptRejectedBy": "{decider} couldn't accept this receipt: {reason}. {uploadsLeft}",
+  "@receiptRejectedBy": {
+    "description": "Tag: the last receipt was turned down, naming who decided.",
+    "placeholders": {
+      "decider": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      },
+      "uploadsLeft": {
+        "type": "String"
+      }
+    }
+  },
+  "blockedBodyBy": "All 5 receipt uploads for it were used. {decider} couldn't accept the last one: {reason}. You can still keep its tag.",
+  "@blockedBodyBy": {
+    "description": "Tag: blocked, naming who turned the last receipt down.",
+    "placeholders": {
+      "decider": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "theBrand": "the brand",
+  "@theBrand": {
+    "description": "Stands in for a brand name the API did not send, mid-sentence."
+  },
+  "lookAgainLede": "Think {brand} got it wrong? STAKA can check the receipt again.",
+  "@lookAgainLede": {
+    "description": "Tag: above Ask STAKA to look again.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "askStakaToLookAgain": "Ask STAKA to look again",
+  "@askStakaToLookAgain": {
+    "description": "Tag: button and sheet title after a brand rejected the receipt."
+  },
+  "lookAgainOpenTitle": "STAKA is looking at this",
+  "@lookAgainOpenTitle": {
+    "description": "Tag: the shopper asked STAKA to look again."
+  },
+  "lookAgainOpenBody": "We'll check your receipt and the reason {brand} gave. The result shows up here.",
+  "@lookAgainOpenBody": {
+    "description": "Tag: under STAKA is looking at this.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "lookAgainUpheldTitle": "STAKA looked again",
+  "@lookAgainUpheldTitle": {
+    "description": "Tag: STAKA kept the brand decision."
+  },
+  "lookAgainUpheld": "STAKA agrees with {brand}: {note}",
+  "@lookAgainUpheld": {
+    "description": "Tag: STAKA kept the brand decision, with STAKA's note.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "lookAgainUpheldNoNote": "STAKA agrees with {brand}.",
+  "@lookAgainUpheldNoNote": {
+    "description": "Tag: STAKA kept the brand decision, no note.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "lookAgainSheetBody": "Tell us why this receipt shows you bought {product}. STAKA reads your message with the receipt and the reason {brand} gave, then decides. You can ask once.",
+  "@lookAgainSheetBody": {
+    "description": "Ask STAKA sheet: under the title.",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldLookAgainMessage": "Your message",
+  "@fieldLookAgainMessage": {
+    "description": "Ask STAKA sheet: message field."
+  },
+  "lookAgainHelper": "10 to 1,000 characters.",
+  "@lookAgainHelper": {
+    "description": "Ask STAKA sheet: under the message field."
+  },
+  "validationLookAgainShort": "Write at least 10 characters.",
+  "@validationLookAgainShort": {
+    "description": "Ask STAKA sheet: message too short."
+  },
+  "validationLookAgainLong": "Keep it to 1,000 characters.",
+  "@validationLookAgainLong": {
+    "description": "Ask STAKA sheet: message too long."
+  },
+  "sendToStaka": "Send to STAKA",
+  "@sendToStaka": {
+    "description": "Ask STAKA sheet: send button."
+  },
+  "sendingToStaka": "Sending…",
+  "@sendingToStaka": {
+    "description": "Ask STAKA sheet: send button while sending."
+  },
+  "lookAgainSent": "Sent. STAKA is looking at this.",
+  "@lookAgainSent": {
+    "description": "Snackbar after asking STAKA to look again."
+  },
+  "receiptBodyForBrand": "A clear photo or PDF showing the shop, the date and this piece. {brand} checks it. {uploadsLeft}",
+  "@receiptBodyForBrand": {
+    "description": "Tag: upload a receipt, when the API names the brand that checks it.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "uploadsLeft": {
+        "type": "String"
+      }
+    }
+  },
+  "adminProductsReadOnlyDescription": "Every brand's products. Brands add and edit their own; tap one to hide it from shoppers or show it again.",
+  "@adminProductsReadOnlyDescription": {
+    "description": "Admin products: under the heading (read-only, V2-12)."
+  },
+  "noProductsAdminBody": "Brands add their products from their Brand tab. They show up here.",
+  "@noProductsAdminBody": {
+    "description": "Admin products: empty catalog."
+  },
+  "hiddenFromShoppers": "Hidden",
+  "@hiddenFromShoppers": {
+    "description": "Admin products: pill on a product hidden from shoppers."
+  },
+  "hideProductTitle": "Hide {name}?",
+  "@hideProductTitle": {
+    "description": "Hide product dialog: title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hideProductBody": "Shoppers won't see it on STAKA until you show it again. {brand} still sees it in its Brand tab.",
+  "@hideProductBody": {
+    "description": "Hide product dialog: body.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "hideProduct": "Hide product",
+  "@hideProduct": {
+    "description": "Hide product dialog: confirm."
+  },
+  "showProductTitle": "Show {name} again?",
+  "@showProductTitle": {
+    "description": "Show product dialog: title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "showProductBody": "Shoppers can find it on STAKA again.",
+  "@showProductBody": {
+    "description": "Show product dialog: body."
+  },
+  "showProduct": "Show product",
+  "@showProduct": {
+    "description": "Show product dialog: confirm."
+  },
+  "productHidden": "{name} is hidden from shoppers.",
+  "@productHidden": {
+    "description": "Snackbar after hiding a product.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productShown": "Shoppers can see {name} again.",
+  "@productShown": {
+    "description": "Snackbar after showing a product again.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noteTooShort": "Write at least 3 characters.",
+  "@noteTooShort": {
+    "description": "Reason or note sheet: too short."
+  },
+  "noteTooLong": "Keep it to 500 characters.",
+  "@noteTooLong": {
+    "description": "Reason or note sheet: too long."
+  },
+  "adminBrandsReviewDescription": "Brands apply to run themselves on STAKA. Check each application and its business document, then approve it or turn it down. Pause a brand that breaks the rules.",
+  "@adminBrandsReviewDescription": {
+    "description": "Admin brands: under the heading (V2-12)."
+  },
+  "brandReviewPending": "To review",
+  "@brandReviewPending": {
+    "description": "Admin brands tab: applications waiting."
+  },
+  "brandReviewActive": "Active",
+  "@brandReviewActive": {
+    "description": "Admin brands tab and pill: approved brands."
+  },
+  "brandReviewSuspended": "Paused",
+  "@brandReviewSuspended": {
+    "description": "Admin brands tab and pill: suspended brands."
+  },
+  "brandReviewRejected": "Turned down",
+  "@brandReviewRejected": {
+    "description": "Admin brands tab and pill: rejected applications."
+  },
+  "brandStatusLabel": "Brand status",
+  "@brandStatusLabel": {
+    "description": "Admin brands: the status tabs, for screen readers."
+  },
+  "noBrandsInStatus": "{status, select, pending{No applications are waiting.} approved{No active brands yet.} suspended{No paused brands.} other{No turned-down applications.}}",
+  "@noBrandsInStatus": {
+    "description": "Admin brands: empty tab.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "appliedOn": "Applied {date}",
+  "@appliedOn": {
+    "description": "Admin brands: when a brand applied.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "brandMembers": "{count, plural, =0{No team yet} =1{1 person} other{{count} people}}",
+  "@brandMembers": {
+    "description": "Admin brands: how many people run a brand.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutTheBrand": "About",
+  "@aboutTheBrand": {
+    "description": "Admin brand: the brand description."
+  },
+  "appliedHeading": "Applied",
+  "@appliedHeading": {
+    "description": "Admin brand: application date heading."
+  },
+  "teamHeading": "Team",
+  "@teamHeading": {
+    "description": "Admin brand: members heading."
+  },
+  "listedBrandHeading": "Already on STAKA",
+  "@listedBrandHeading": {
+    "description": "Admin brand: the application claims a listed brand."
+  },
+  "claimsListedBrand": "Says it owns a brand STAKA already lists. Approving gives its team that brand and its products.",
+  "@claimsListedBrand": {
+    "description": "Admin brand: what claiming a listed brand means."
+  },
+  "viewBusinessDocument": "View business document",
+  "@viewBusinessDocument": {
+    "description": "Admin brand: opens the private document."
+  },
+  "noBusinessDocument": "No business document was sent.",
+  "@noBusinessDocument": {
+    "description": "Admin brand: none sent."
+  },
+  "businessDocumentTitle": "Business document",
+  "@businessDocumentTitle": {
+    "description": "Brand document viewer: title."
+  },
+  "documentUnavailable": "The document couldn't be loaded.",
+  "@documentUnavailable": {
+    "description": "Brand document viewer: failed."
+  },
+  "approveBrand": "Approve brand",
+  "@approveBrand": {
+    "description": "Admin brand: approve an application."
+  },
+  "rejectBrand": "Turn down",
+  "@rejectBrand": {
+    "description": "Admin brand: reject an application."
+  },
+  "rejectBrandTitle": "Turn down {brand}?",
+  "@rejectBrandTitle": {
+    "description": "Reject brand sheet: title.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectBrandBody": "Its owners see your reason and can fix the application and send it again.",
+  "@rejectBrandBody": {
+    "description": "Reject brand sheet: body."
+  },
+  "suspendBrand": "Pause brand",
+  "@suspendBrand": {
+    "description": "Admin brand: suspend an active brand."
+  },
+  "suspendBrandTitle": "Pause {brand}?",
+  "@suspendBrandTitle": {
+    "description": "Suspend brand sheet: title.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "suspendBrandBody": "Its team can't use the Brand tab until you make it active again, and sees your reason. Its products stay visible to shoppers.",
+  "@suspendBrandBody": {
+    "description": "Suspend brand sheet: body."
+  },
+  "reinstateBrand": "Make active again",
+  "@reinstateBrand": {
+    "description": "Admin brand: reinstate a paused brand."
+  },
+  "reasonForBrand": "Reason the brand will see",
+  "@reasonForBrand": {
+    "description": "Reject and suspend sheets: the field."
+  },
+  "rejectedBrandWaits": "Waiting for the brand to fix its application and send it again.",
+  "@rejectedBrandWaits": {
+    "description": "Admin brand: rejected, nothing to decide."
+  },
+  "brandApproved": "{brand} is approved. Its team can now run it.",
+  "@brandApproved": {
+    "description": "Snackbar after approving a brand.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandRejected": "{brand} was turned down. Its owners see your reason.",
+  "@brandRejected": {
+    "description": "Snackbar after rejecting a brand.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandSuspended": "{brand} is paused.",
+  "@brandSuspended": {
+    "description": "Snackbar after suspending a brand.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandReinstated": "{brand} is active again.",
+  "@brandReinstated": {
+    "description": "Snackbar after reinstating a brand.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDisputes": "Disputes",
+  "@adminDisputes": {
+    "description": "Admin hub and page: shoppers asking STAKA to look again."
+  },
+  "adminDisputesDescription": "Shoppers who think a brand wrongly turned their receipt down. Read their message and the receipt, then keep the decision or approve it.",
+  "@adminDisputesDescription": {
+    "description": "Admin disputes: under the heading."
+  },
+  "disputeOpen": "To decide",
+  "@disputeOpen": {
+    "description": "Disputes tab: open."
+  },
+  "disputeUpheld": "Kept",
+  "@disputeUpheld": {
+    "description": "Disputes tab: the brand decision was kept."
+  },
+  "disputeOverturned": "Approved",
+  "@disputeOverturned": {
+    "description": "Disputes tab: the receipt was approved after all."
+  },
+  "disputeStatusLabel": "Dispute status",
+  "@disputeStatusLabel": {
+    "description": "Disputes: the status tabs, for screen readers."
+  },
+  "noDisputesInStatus": "{status, select, open{No disputes are waiting.} upheld{No kept decisions yet.} other{No approved disputes yet.}}",
+  "@noDisputesInStatus": {
+    "description": "Disputes: empty tab.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeRowTitle": "{product} · {brand}",
+  "@disputeRowTitle": {
+    "description": "Disputes row: the piece and its brand.",
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeRowUntitled": "Receipt turned down by a brand",
+  "@disputeRowUntitled": {
+    "description": "Disputes row when the API sends no claim."
+  },
+  "aShopper": "A shopper",
+  "@aShopper": {
+    "description": "Stands in for a shopper name the API did not send."
+  },
+  "disputeAsked": "{name} asked {date}",
+  "@disputeAsked": {
+    "description": "Disputes: who asked and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopperWrote": "What the shopper wrote",
+  "@shopperWrote": {
+    "description": "Dispute: heading over the message."
+  },
+  "brandReasonHeading": "Why {brand} turned it down",
+  "@brandReasonHeading": {
+    "description": "Dispute: heading over the brand's reason.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "overturn": "Approve the receipt",
+  "@overturn": {
+    "description": "Dispute: overturn the brand decision."
+  },
+  "uphold": "Keep the decision",
+  "@uphold": {
+    "description": "Dispute: uphold the brand decision."
+  },
+  "overturnTitle": "Approve this receipt?",
+  "@overturnTitle": {
+    "description": "Overturn sheet: title."
+  },
+  "overturnBody": "The shopper becomes the verified owner and gets the points. {brand} and the shopper see your note.",
+  "@overturnBody": {
+    "description": "Overturn sheet: body.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "upholdTitle": "Keep {brand}'s decision?",
+  "@upholdTitle": {
+    "description": "Uphold sheet: title.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "upholdBody": "The receipt stays turned down and the shopper can't ask again. They see your note.",
+  "@upholdBody": {
+    "description": "Uphold sheet: body."
+  },
+  "noteForShopper": "Note the shopper will see",
+  "@noteForShopper": {
+    "description": "Dispute sheets: the field."
+  },
+  "disputeOverturnedDone": "Approved. The shopper is now the verified owner.",
+  "@disputeOverturnedDone": {
+    "description": "Snackbar after overturning."
+  },
+  "disputeUpheldDone": "Decision kept. The shopper sees your note.",
+  "@disputeUpheldDone": {
+    "description": "Snackbar after upholding."
+  },
+  "overturnedOn": "You approved the receipt on {date}.",
+  "@overturnedOn": {
+    "description": "Dispute settled: overturned.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overturnedUndated": "The receipt was approved.",
+  "@overturnedUndated": {
+    "description": "Dispute settled: overturned, no date."
+  },
+  "upheldOn": "The brand's decision was kept on {date}.",
+  "@upheldOn": {
+    "description": "Dispute settled: upheld.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "upheldUndated": "The brand's decision was kept.",
+  "@upheldUndated": {
+    "description": "Dispute settled: upheld, no date."
+  },
+  "noteSaid": "Note: {note}",
+  "@noteSaid": {
+    "description": "Dispute settled: the note.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "disputedByShopper": "Disputed by the shopper",
+  "@disputedByShopper": {
+    "description": "Claims: the shopper asked STAKA to look again."
+  },
+  "overruleHeading": "Overrule {brand}",
+  "@overruleHeading": {
+    "description": "Admin claim: the overrule panel heading.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "overrulePendingHint": "{brand} checks this claim. Decide here only when it is stuck, for example a paused brand or one with no team.",
+  "@overrulePendingHint": {
+    "description": "Admin claim: pending, why to overrule.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "overruleDecidedHint": "Change what {brand} decided only when it was clearly wrong. Your reason is recorded.",
+  "@overruleDecidedHint": {
+    "description": "Admin claim: decided, why to overrule.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "overruleApprove": "Approve instead",
+  "@overruleApprove": {
+    "description": "Admin claim: overrule to approve."
+  },
+  "overruleReject": "Reject instead",
+  "@overruleReject": {
+    "description": "Admin claim: overrule to reject."
+  },
+  "overruleApproveTitle": "Approve this claim?",
+  "@overruleApproveTitle": {
+    "description": "Overrule sheet: approve title."
+  },
+  "overruleRejectTitle": "Reject this claim?",
+  "@overruleRejectTitle": {
+    "description": "Overrule sheet: reject title."
+  },
+  "overruleBody": "{brand} and the shopper see your reason. It is recorded with your name.",
+  "@overruleBody": {
+    "description": "Overrule sheet: body.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "overruleReason": "Reason",
+  "@overruleReason": {
+    "description": "Overrule sheet: the field."
+  },
+  "adminClaimsReadOnlyDescription": "Every brand's claims. Brands approve or reject their own; overrule one only when it is stuck or clearly wrong.",
+  "@adminClaimsReadOnlyDescription": {
+    "description": "Admin claims list: under the heading (V2-12)."
+  },
+  "adminBrandsWaiting": "{count, plural, =0{No applications waiting.} =1{1 application is waiting.} other{{count} applications are waiting.}}",
+  "@adminBrandsWaiting": {
+    "description": "Admin hub: Brands row with how many wait.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminDisputesWaiting": "{count, plural, =0{No disputes waiting.} =1{1 dispute is waiting.} other{{count} disputes are waiting.}}",
+  "@adminDisputesWaiting": {
+    "description": "Admin hub: Disputes row with how many wait.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryTops": "Tops",
+  "categoryBottoms": "Bottoms",
+  "categoryDresses": "Dresses",
+  "categoryOuterwear": "Outerwear",
+  "categoryFootwear": "Footwear",
+  "categoryAccessories": "Accessories",
+  "categoryOther": "Other",
+  "variantSize": "Size {size}",
+  "@variantSize": {
+    "description": "A product variant's size, e.g. Size M.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "variantDetails": "{first} · {second}",
+  "@variantDetails": {
+    "description": "Size and colour together, e.g. Size M · Navy.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryLabel": "Type: {category}",
+  "@categoryLabel": {
+    "description": "Screen reader label for a product's category chip.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "wardrobeFilterAll": "All",
+  "wardrobeFilterLabel": "Show pieces by type",
+  "wardrobeFilterEmpty": "No {category} in your wardrobe yet.",
+  "@wardrobeFilterEmpty": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldCategory": "Type of piece",
+  "categoryHint": "Shoppers can sort their wardrobe by it.",
+  "fieldStyleCode": "Style code",
+  "styleCodeHint": "Optional. Your code for the style; each size and colour has its own SKU.",
+  "variantsSection": "Sizes and colours",
+  "variantsHint": "Each size or colour has its own barcode and SKU. Add at least one.",
+  "variantHeading": "Size or colour {number}",
+  "@variantHeading": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldSize": "Size",
+  "sizeHint": "Optional, e.g. M or 32/34.",
+  "fieldColour": "Colour",
+  "colourHint": "Optional, e.g. Navy.",
+  "addVariant": "Add a size or colour",
+  "removeVariant": "Remove",
+  "removeVariantLabel": "Remove size or colour {number}",
+  "@removeVariantLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "validationDuplicateBarcode": "Another size or colour already uses this barcode.",
+  "validationDuplicateSku": "Another size or colour already uses this SKU.",
+  "otherShopCodes": "{count, plural, =0{Other shop codes} other{Other shop codes ({count})}}",
+  "@otherShopCodes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "otherShopCodesSaveFirst": "Save the product first to add codes other shops use.",
+  "otherShopCodesTitle": "Other shop codes",
+  "otherShopCodesBody": "Codes other shops use for {variant}, so their orders and receipts match it.",
+  "@otherShopCodesBody": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      }
+    }
+  },
+  "thisVariant": "this size or colour",
+  "aliasSource": "Shop",
+  "aliasSourceHint": "e.g. Myntra",
+  "aliasCode": "Their code",
+  "addAlias": "Add code",
+  "addingAlias": "Adding…",
+  "removeAliasLabel": "Remove the {source} code {code}",
+  "@removeAliasLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "noAliases": "No other shop codes yet.",
+  "validationAliasSource": "Enter the shop name",
+  "validationAliasCode": "Enter the code",
+  "fileNeedsVariants": "Optional columns: style_code, size, colour, category. Rows with the same style_code become sizes or colours of one product.",
+  "fileNeedsCategories": "category is one of TOPS, BOTTOMS, DRESSES, OUTERWEAR, FOOTWEAR, ACCESSORIES or OTHER (the default).",
+  "wardrobeShareCardTitle": "Share your wardrobe",
+  "@wardrobeShareCardTitle": {
+    "description": "V2-3: wardrobe card that opens the wardrobe share screen."
+  },
+  "wardrobeShareCardBody": "One link to every verified piece you own.",
+  "@wardrobeShareCardBody": {
+    "description": "V2-3: wardrobe share card, under the title."
+  },
+  "wardrobeShareTitle": "Share your wardrobe",
+  "@wardrobeShareTitle": {
+    "description": "V2-3: wardrobe share screen title."
+  },
+  "wardrobeShareBody": "Anyone with the link sees your verified pieces and your first name. Never your email. Pieces still waiting for proof stay private.",
+  "@wardrobeShareBody": {
+    "description": "V2-3: what the public wardrobe page shows."
+  },
+  "wardrobeShareHideHint": "To leave a piece out, open its tag and turn off Show in my public wardrobe.",
+  "@wardrobeShareHideHint": {
+    "description": "V2-3: how to hide one piece; quotes the switch label showInWardrobe."
+  },
+  "createWardrobeLink": "Create wardrobe link",
+  "@createWardrobeLink": {
+    "description": "V2-3: button that shares the wardrobe."
+  },
+  "sharedSince": "Shared since {date}",
+  "@sharedSince": {
+    "description": "V2-3: when the wardrobe link was created.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "14 Nov 2026"
+      }
+    }
+  },
+  "wardrobeShareText": "My verified wardrobe on STAKA.",
+  "@wardrobeShareText": {
+    "description": "V2-3: text sent with the wardrobe link in the share sheet."
+  },
+  "wardrobeShareSubject": "My wardrobe on STAKA",
+  "@wardrobeShareSubject": {
+    "description": "V2-3: subject sent with the wardrobe link (email apps)."
+  },
+  "stopSharingWardrobeTitle": "Stop sharing your wardrobe?",
+  "@stopSharingWardrobeTitle": {
+    "description": "V2-3: confirmation before the wardrobe link is turned off."
+  },
+  "stopSharingWardrobeBody": "The link stops working for everyone, including posts that already use it. Your tag links keep working. You can share again later with a new link.",
+  "@stopSharingWardrobeBody": {
+    "description": "V2-3: what stopping the wardrobe link does."
+  },
+  "wardrobeLinkReady": "Wardrobe link ready",
+  "@wardrobeLinkReady": {
+    "description": "V2-3: snackbar after the wardrobe link is created."
+  },
+  "showInWardrobe": "Show in my public wardrobe",
+  "@showInWardrobe": {
+    "description": "V2-3: switch on a verified tag."
+  },
+  "showInWardrobeBody": "When you share your wardrobe, this piece is on it.",
+  "@showInWardrobeBody": {
+    "description": "V2-3: under the Show in my public wardrobe switch."
+  },
+  "channelWhatsApp": "WhatsApp",
+  "@channelWhatsApp": {
+    "description": "V2-4: channel row button; the app name, not translated."
+  },
+  "channelInstagram": "Instagram",
+  "@channelInstagram": {
+    "description": "V2-4: channel row button that shares the 9:16 story image; short so it fits under the round button."
+  },
+  "channelQr": "QR code",
+  "@channelQr": {
+    "description": "V2-4: channel row button and the QR sheet title."
+  },
+  "channelMore": "More",
+  "@channelMore": {
+    "description": "V2-4: channel row button that opens the phone share sheet."
+  },
+  "shareImagesTitle": "Images to post",
+  "@shareImagesTitle": {
+    "description": "V2-4: heading above the image format buttons."
+  },
+  "storyImageFormat": "Story (9:16)",
+  "@storyImageFormat": {
+    "description": "V2-4: tall image for stories."
+  },
+  "postImageFormat": "Post (1:1)",
+  "@postImageFormat": {
+    "description": "V2-4: square image for feed posts."
+  },
+  "qrCodeLabel": "QR code for this link",
+  "@qrCodeLabel": {
+    "description": "V2-4: screen-reader label for the QR code."
+  },
+  "qrCodeHint": "Let someone scan this with their phone camera to open the link.",
+  "@qrCodeHint": {
+    "description": "V2-4: under the QR code in the sheet."
+  },
+  "saveQrImage": "Save or send image",
+  "@saveQrImage": {
+    "description": "V2-4: opens the share sheet with the QR code as a PNG (Save to Photos, Files, chats)."
+  },
+  "channelInstagramStory": "Instagram story",
+  "@channelInstagramStory": {
+    "description": "V2-4: screen-reader name of the Instagram button."
+  },
+  "impactTitle": "Your impact",
+  "@impactTitle": {
+    "description": "V2-5: wardrobe impact card title."
+  },
+  "impactPieces": "Pieces",
+  "@impactPieces": {
+    "description": "V2-5: impact figure label."
+  },
+  "impactVerified": "Verified",
+  "@impactVerified": {
+    "description": "V2-5: impact figure label."
+  },
+  "impactShared": "Shared",
+  "@impactShared": {
+    "description": "V2-5: impact figure label."
+  },
+  "impactViews": "Views",
+  "@impactViews": {
+    "description": "V2-5: impact figure label: views of public tags and the wardrobe."
+  },
+  "impactFootprint": "Footprint owned",
+  "@impactFootprint": {
+    "description": "V2-5: impact figure label: carbon footprint of the owned pieces."
+  },
+  "impactPoints": "Points",
+  "@impactPoints": {
+    "description": "V2-5: impact figure label."
+  },
+  "seeYourActivity": "See your activity",
+  "@seeYourActivity": {
+    "description": "V2-5: impact card link to the Activity screen."
+  },
+  "activityTitle": "Activity",
+  "@activityTitle": {
+    "description": "V2-5: Activity screen title."
+  },
+  "activityBody": "What happened with your pieces, newest first.",
+  "@activityBody": {
+    "description": "V2-5: Activity screen intro."
+  },
+  "activityEmptyTitle": "Nothing here yet",
+  "@activityEmptyTitle": {
+    "description": "V2-5: Activity empty state title."
+  },
+  "activityEmptyBody": "Scan, add and share pieces, and it all shows up here.",
+  "@activityEmptyBody": {
+    "description": "V2-5: Activity empty state body."
+  },
+  "aPiece": "a piece",
+  "@aPiece": {
+    "description": "V2-5: stands in for a product name the activity entry does not give."
+  },
+  "activityScan": "Scanned {product}",
+  "@activityScan": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityScanUnknown": "Scanned a product STAKA doesn't know yet",
+  "@activityScanUnknown": {
+    "description": "V2-5: activity entry."
+  },
+  "activityCardAdded": "Added {product} to your wardrobe",
+  "@activityCardAdded": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityVerified": "{product} was verified as yours",
+  "@activityVerified": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityRejected": "Proof for {product} wasn't accepted",
+  "@activityRejected": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityShared": "Shared {product}",
+  "@activityShared": {
+    "description": "V2-5: activity entry: a tag link was created.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityWardrobeShared": "Shared your wardrobe",
+  "@activityWardrobeShared": {
+    "description": "V2-5: activity entry."
+  },
+  "activityShareStopped": "Stopped sharing {product}",
+  "@activityShareStopped": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityWardrobeShareStopped": "Stopped sharing your wardrobe",
+  "@activityWardrobeShareStopped": {
+    "description": "V2-5: activity entry."
+  },
+  "activityLinkSent": "Sent the link to {product}",
+  "@activityLinkSent": {
+    "description": "V2-5: activity entry: a share button was used.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityWardrobeLinkSent": "Sent your wardrobe link",
+  "@activityWardrobeLinkSent": {
+    "description": "V2-5: activity entry."
+  },
+  "activityTagViewed": "Someone viewed {product}",
+  "@activityTagViewed": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityWardrobeViewed": "Someone viewed your wardrobe",
+  "@activityWardrobeViewed": {
+    "description": "V2-5: activity entry."
+  },
+  "activityEmbedViewed": "{product} was viewed on another website",
+  "@activityEmbedViewed": {
+    "description": "V2-5: activity entry: an embed was viewed.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityBrandLinkClicked": "Someone visited the brand from {product}",
+  "@activityBrandLinkClicked": {
+    "description": "V2-5: activity entry.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Organic Cotton Tee"
+      }
+    }
+  },
+  "activityPointsEarned": "Earned points",
+  "@activityPointsEarned": {
+    "description": "V2-5: activity entry."
+  },
+  "activityVoucherRedeemed": "Redeemed a voucher",
+  "@activityVoucherRedeemed": {
+    "description": "V2-5: activity entry."
+  },
+  "activityOther": "Account activity",
+  "@activityOther": {
+    "description": "V2-5: activity entry of a type the app does not know."
+  },
+  "activityVia": "via {channel}",
+  "@activityVia": {
+    "description": "V2-5: how a link was shared or opened.",
+    "placeholders": {
+      "channel": {
+        "type": "String",
+        "example": "WhatsApp"
+      }
+    }
+  },
+  "pointsCount": "{count, plural, =1{1 point} other{{count} points}}",
+  "@pointsCount": {
+    "description": "V2-5: a number of points.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "channelFacebook": "Facebook",
+  "@channelFacebook": {
+    "description": "V2-5: share channel name."
+  },
+  "channelX": "X",
+  "@channelX": {
+    "description": "V2-5: share channel name (the former Twitter)."
+  },
+  "channelLinkedIn": "LinkedIn",
+  "@channelLinkedIn": {
+    "description": "V2-5: share channel name."
+  },
+  "channelCopiedLink": "Copied link",
+  "@channelCopiedLink": {
+    "description": "V2-5: share channel name: the link was copied and pasted somewhere."
+  },
+  "channelEmbed": "Website embed",
+  "@channelEmbed": {
+    "description": "V2-5: share channel name."
+  },
+  "channelOther": "Other",
+  "@channelOther": {
+    "description": "V2-5: share channel name: the share sheet or an unknown place."
+  },
+  "tagStatsTitle": "How your link is doing",
+  "@tagStatsTitle": {
+    "description": "V2-5: tag stats heading in the share card."
+  },
+  "tagStatsViews": "Views",
+  "@tagStatsViews": {
+    "description": "V2-5: tag stats figure."
+  },
+  "tagStatsClicks": "Visits to the brand",
+  "@tagStatsClicks": {
+    "description": "V2-5: tag stats figure: taps from the public page to the brand."
+  },
+  "tagStatsByChannel": "Views by where you shared it",
+  "@tagStatsByChannel": {
+    "description": "V2-5: above the per-channel bars."
+  },
+  "tagStatsNoViews": "No views yet. They show here once people open your link.",
+  "@tagStatsNoViews": {
+    "description": "V2-5: tag stats with no views."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Inbox heading and the bell's label with nothing unread (V2-9)."
+  },
+  "notificationsUnread": "{count, plural, =1{1 unread notification} other{{count} unread notifications}}",
+  "@notificationsUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsBody": "Decisions about your pieces, shares and rewards.",
+  "notificationsEmptyTitle": "Nothing yet",
+  "notificationsEmptyBody": "We'll let you know here when a receipt is checked or something happens with your tags.",
+  "markAllRead": "Mark all as read",
+  "notificationUnreadLabel": "Unread",
+  "@notificationUnreadLabel": {
+    "description": "Screen reader value on an unread notification."
+  },
+  "notificationSettingsTitle": "Notifications",
+  "notificationSettingsDetail": "Push and email",
+  "notificationSettingsBody": "Choose how STAKA tells you about decisions, shares and rewards.",
+  "pushNotifications": "Push notifications",
+  "pushNotificationsBody": "On this phone, when something needs you.",
+  "emailNotifications": "Emails",
+  "emailNotificationsBody": "Decisions and reward news to your inbox.",
+  "accountSectionNotifications": "Notifications",
+  "notificationSettingsTooltip": "Notification settings",
+  "accountNotificationsDetail": "Choose what STAKA sends you",
+  "analyticsTitle": "Analytics",
+  "adminAnalyticsDescription": "From scan to share, across every brand.",
+  "brandAnalyticsDescription": "How shoppers scan, verify and share your products.",
+  "analyticsAdminBody": "How shoppers move from a scan to a shared tag, across every brand.",
+  "analyticsBrandBody": "How shoppers move from a scan to a shared tag, for your products.",
+  "analyticsPeriodLabel": "Period",
+  "analyticsDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@analyticsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsEmptyTitle": "Nothing in this period",
+  "analyticsEmptyBody": "No scans or shares yet. Try a longer period.",
+  "analyticsFunnelTitle": "From scan to share",
+  "analyticsFunnelBody": "Each step, and how many of the step before made it.",
+  "funnelScanned": "Scanned",
+  "funnelAdded": "Added to a wardrobe",
+  "funnelVerified": "Verified",
+  "funnelShared": "Shared",
+  "funnelViewed": "Viewed by others",
+  "analyticsFromStepBefore": "{percent}% of the step before",
+  "@analyticsFromStepBefore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsChannelsTitle": "By channel",
+  "analyticsShares": "Shares",
+  "analyticsViews": "Views",
+  "analyticsNoneInPeriod": "None in this period.",
+  "analyticsTopProductsTitle": "Top products",
+  "analyticsProductFigures": "{scans} scans · {verified} verified · {shared} shared",
+  "@analyticsProductFigures": {
+    "placeholders": {
+      "scans": {
+        "type": "String"
+      },
+      "verified": {
+        "type": "String"
+      },
+      "shared": {
+        "type": "String"
+      }
+    }
+  },
+  "openNotification": "Open",
+  "pushAskTitle": "Get a notification?",
+  "pushAskBody": "We'll tell you when your receipt has been checked, and when your tags get views or points.",
+  "pushAskYes": "Yes, notify me",
+  "notNow": "Not now",
+  "phonePushOffTitle": "Notifications are off on this phone",
+  "phonePushOffAskBody": "Allow them to hear when a receipt is checked or your tags get views.",
+  "phonePushOffDeniedBody": "To get them, turn on notifications for STAKA in your phone's settings.",
+  "allowNotifications": "Allow notifications",
+  "navRewards": "Rewards",
+  "rewardsTitle": "Rewards",
+  "rewardsBody": "Points for proving and sharing what you own, to swap for vouchers from brands on STAKA.",
+  "pointsBalanceLabel": "Your points",
+  "pointsUnit": "{count, plural, =1{point} other{points}}",
+  "@pointsUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsExpireOn": "{count, plural, =1{1 point expires on {date}} other{{count} points expire on {date}}}",
+  "@pointsExpireOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsSeeHistory": "See your points history",
+  "howToEarn": "How to earn",
+  "earnDailyCap": "Up to {cap} points a day",
+  "@earnDailyCap": {
+    "placeholders": {
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsSmallPrint": "Points expire 12 months after you earn them. They can't be cashed out, bought or passed on.",
+  "earnPieceVerified": "Prove a piece is yours",
+  "earnFirstShare": "Share a verified piece for the first time",
+  "earnWardrobeShared": "Share your wardrobe",
+  "earnViews": "Every 10 views of a shared tag",
+  "earnPhoneVerified": "Add and verify your phone number",
+  "pointsOther": "Points",
+  "pointsForVerified": "{product} was verified",
+  "@pointsForVerified": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsForShare": "You shared {product}",
+  "@pointsForShare": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsForWardrobeShare": "You shared your wardrobe",
+  "pointsForViews": "10 more views of {product}",
+  "@pointsForViews": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsForPhone": "You verified your phone number",
+  "pointsUsedFor": "Used for {reward}",
+  "@pointsUsedFor": {
+    "placeholders": {
+      "reward": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsUsedForReward": "Used for a reward",
+  "pointsTakenBack": "Taken back: {product} is no longer verified",
+  "@pointsTakenBack": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsExpired": "Points expired",
+  "pointsAdjusted": "Adjusted by STAKA",
+  "pointsExpiresOn": "expires {date}",
+  "@pointsExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsHistoryTitle": "Points history",
+  "pointsHistoryEmptyTitle": "No points yet",
+  "pointsHistoryEmptyBody": "Prove a piece is yours or share it to earn your first points.",
+  "adminBrandPortal": "Your brand",
+  "adminBrandPortalDescription": "Claims, products, rewards and team of the brands you belong to.",
+  "rewardsCatalogTitle": "Swap your points",
+  "@rewardsCatalogTitle": {
+    "description": "V2-7: heading above the vouchers on the Rewards tab."
+  },
+  "rewardsCatalogEmptyTitle": "No vouchers right now",
+  "rewardsCatalogEmptyBody": "Brands add new ones often. Your points keep until they expire.",
+  "rewardOutOfStock": "Out of stock",
+  "rewardNeedMore": "{count, plural, =1{1 more point} other{{count} more points}}",
+  "@rewardNeedMore": {
+    "description": "V2-7: how far the shopper is from a voucher.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rewardEndsOn": "Ends {date}",
+  "@rewardEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardAt": "At {brand}",
+  "@rewardAt": {
+    "description": "V2-7: the brand a voucher is for.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardTerms": "Terms",
+  "rewardRedeem": "Redeem",
+  "rewardRedeeming": "Redeeming…",
+  "rewardConfirmTitle": "Use your points?",
+  "rewardConfirmBody": "Use {points} for {value} at {brand}? You can't undo this.",
+  "@rewardConfirmBody": {
+    "description": "V2-7: points is pointsCount, value the brand's own text.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardConfirmYes": "Use points",
+  "rewardDoneTitle": "Your voucher is ready",
+  "rewardDoneBody": "Use this code at checkout with {brand}. It's also kept in My vouchers.",
+  "@rewardDoneBody": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherCopy": "Copy code",
+  "voucherCopied": "Code copied",
+  "voucherUseBy": "Use by {date}",
+  "@voucherUseBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherGotOn": "Got on {date}",
+  "@voucherGotOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherCodeLabel": "Code {code}",
+  "@voucherCodeLabel": {
+    "description": "V2-7: for screen readers, before the voucher code.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "redeemNotEnough": "You don't have enough points for this one yet.",
+  "redeemOutOfStock": "This one just ran out. Pick another voucher.",
+  "redeemEnded": "This voucher has ended.",
+  "rewardEndedTitle": "Voucher ended",
+  "rewardEndedBody": "The brand has ended this voucher. Have a look at the others on the Rewards tab.",
+  "historyTabPoints": "Points",
+  "historyTabVouchers": "My vouchers",
+  "historyTitle": "History",
+  "vouchersEmptyTitle": "No vouchers yet",
+  "vouchersEmptyBody": "Vouchers you swap points for show up here with their codes.",
+  "brandRewardsTitle": "Rewards",
+  "@brandRewardsTitle": {
+    "description": "V2-7: the Brand tab area for the brand's own rewards."
+  },
+  "brandRewardsDescription": "Vouchers shoppers swap their STAKA points for, and the codes behind them.",
+  "brandRewardsTabs": "Reward status",
+  "brandRewardsActive": "Active",
+  "brandRewardsEnded": "Ended or off",
+  "newReward": "New reward",
+  "editReward": "Edit reward",
+  "noActiveRewardsTitle": "No active rewards",
+  "noActiveRewardsBody": "Add a voucher for shoppers to swap their points for, then upload its codes.",
+  "noEndedRewardsTitle": "Nothing ended yet",
+  "noEndedRewardsBody": "Rewards that end or are switched off show here.",
+  "rewardStatusOff": "Off",
+  "rewardStatusEnded": "Ended",
+  "rewardStatusScheduled": "Starts {date}",
+  "@rewardStatusScheduled": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardStatusLive": "Live",
+  "rewardRunsFrom": "From {date}",
+  "@rewardRunsFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardRunsFromTo": "{start} to {end}",
+  "@rewardRunsFromTo": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldRewardTitle": "Title",
+  "rewardTitleHint": "What shoppers see in the list, e.g. ₹200 off your next order.",
+  "fieldRewardValue": "Value",
+  "rewardValueHint": "Short, e.g. ₹200 off or Free shipping.",
+  "fieldPointsCost": "Points it costs",
+  "fieldRewardDescription": "Description",
+  "fieldRewardTerms": "Terms",
+  "rewardTermsHint": "Minimum order, where it works, what it can't be used with.",
+  "fieldStartsOn": "Starts on",
+  "fieldEndsOn": "Ends on",
+  "noEndDate": "No end date",
+  "clearEndDate": "Remove end date",
+  "rewardActiveLabel": "Show to shoppers",
+  "rewardActiveDescription": "Off hides it from the Rewards tab. Codes already handed out still work.",
+  "rewardTitleRequired": "Enter a title.",
+  "rewardValueRequired": "Enter what it's worth.",
+  "pointsCostInvalid": "Enter a whole number from 1 to 100,000.",
+  "endBeforeStart": "The end date must be after the start date.",
+  "rewardCreated": "Reward added. Upload its codes next.",
+  "rewardStatsTitle": "Voucher codes",
+  "rewardCodesLeft": "Left",
+  "rewardCodesTotal": "Uploaded",
+  "rewardRedeemedCount": "Redeemed",
+  "noCodesLeft": "No codes left: shoppers see this reward as out of stock until you upload more.",
+  "uploadCodesTitle": "Upload codes",
+  "uploadCodesBody": "A CSV with one code per row: code, then an optional expires_at date (YYYY-MM-DD). Codes already uploaded are skipped.",
+  "uploadingCodes": "Uploading {name}…",
+  "@uploadingCodes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codesAdded": "{count, plural, =1{1 code added.} other{{count} codes added.}}",
+  "@codesAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "codesDuplicates": "{count, plural, =0{No duplicates.} =1{1 duplicate skipped.} other{{count} duplicates skipped.}}",
+  "@codesDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "csvEmptyFile": "{name} is empty.",
+  "@csvEmptyFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "automaticCheckTitle": "Automatic check",
+  "@automaticCheckTitle": {
+    "description": "V2-8: the card above the decision on a claim."
+  },
+  "automaticCheckBody": "STAKA read the receipt and compared it with this claim. It only helps: you decide.",
+  "automaticCheckPending": "Still checking this receipt. Refresh in a minute, or decide without it.",
+  "automaticCheckFailed": "Couldn't read this receipt. Check the shop, date and piece yourself.",
+  "analysisShop": "Shop",
+  "analysisBoughtOn": "Bought on",
+  "analysisTotal": "Total",
+  "analysisNotFound": "Not found",
+  "analysisBrand": "Brand on the receipt",
+  "analysisProduct": "This piece on the receipt",
+  "analysisDateFits": "Bought before the claim",
+  "analysisYes": "Yes",
+  "analysisNo": "No",
+  "analysisUnsure": "Not sure",
+  "analysisScore": "Match score {score} of 100",
+  "@analysisScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "claimScoreShort": "Score {score}",
+  "@claimScoreShort": {
+    "description": "V2-8: on a claim in the list.",
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reusedReceipt": "Reused receipt",
+  "@reusedReceipt": {
+    "description": "V2-8: pill on a claim whose receipt file came with an earlier claim."
+  },
+  "receiptUsedBefore": "This receipt was used before, for another claim.",
+  "openEarlierClaim": "Open the earlier claim",
+  "claimSortLabel": "Order",
+  "claimSortNewest": "Newest",
+  "claimSortScore": "Best match",
+  "adminRewardsDescription": "Every brand's rewards. Brands run their own; switch one off only when it shouldn't be offered.",
+  "@adminRewardsDescription": {
+    "description": "V2-7: Admin → Rewards."
+  },
+  "adminRewardsHubDescription": "See every brand's rewards and switch one off.",
+  "noRewardsYetTitle": "No rewards yet",
+  "noRewardsYetBody": "Brands add rewards from their Brand tab.",
+  "switchOff": "Switch off",
+  "switchOffRewardTitle": "Switch this reward off?",
+  "switchOffRewardBody": "{title} from {brand} leaves the Rewards tab. Codes already handed out still work, and the brand can see it's off.",
+  "@switchOffRewardBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardSwitchedOff": "Reward switched off",
+  "rewardRulesTitle": "Reward rules",
+  "@rewardRulesTitle": {
+    "description": "V2-6: Admin → Reward rules."
+  },
+  "rewardRulesDescription": "How many points each action earns. Changes apply to points earned from now on.",
+  "rewardRulesHubDescription": "Points for each action and daily limits.",
+  "rulePointsLabel": "Points",
+  "rulePointsInvalid": "Enter a whole number from 0 to 1,000.",
+  "ruleDailyCapLabel": "Daily limit",
+  "ruleDailyCapHint": "Most points a shopper can earn this way in a day. Empty for no limit.",
+  "ruleCapInvalid": "Enter a whole number of 1 or more, or leave it empty.",
+  "ruleActiveLabel": "Earn points for this",
+  "adminUsersTitle": "Users",
+  "@adminUsersTitle": {
+    "description": "V2-6: Admin → Users."
+  },
+  "adminUsersHubDescription": "Find a shopper to see and adjust their points.",
+  "adminUsersSearchHint": "Name, email or phone",
+  "adminUsersSearch": "Search",
+  "adminUsersIdleTitle": "Find a shopper",
+  "adminUsersIdleBody": "Search by name, email or phone number.",
+  "adminUsersNoneTitle": "No one found",
+  "adminUsersNoneBody": "Nobody matches \"{query}\". Check the spelling or try their email.",
+  "@adminUsersNoneBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersMore": "Showing {shown} of {total}. Search more exactly to find someone else.",
+  "@adminUsersMore": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "adjustPoints": "Adjust points",
+  "pointsAdjustedDone": "Points adjusted",
+  "latestPoints": "Latest points",
+  "adjustPointsConfirmTitle": "Adjust points?",
+  "adjustPointsConfirmAdd": "Give {points} to {name}? They see your note in their history.",
+  "@adjustPointsConfirmAdd": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adjustPointsConfirmRemove": "Take {points} from {name}? They see your note in their history.",
+  "@adjustPointsConfirmRemove": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adjustAdd": "Give",
+  "adjustRemove": "Take away",
+  "adjustAmountLabel": "How many points",
+  "adjustNoteLabel": "Note",
+  "adjustNoteHint": "Why, in words the shopper understands. 3 to 200 characters.",
+  "adjustNoteInvalid": "Write a note of 3 to 200 characters.",
+  "shopperBalanceLabel": "Points balance",
+  "@shopperBalanceLabel": {
+    "description": "Admin → user page: label above the shopper's balance."
   }
 }

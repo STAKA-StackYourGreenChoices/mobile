@@ -8,6 +8,7 @@ import 'package:staka/core/auth/session_state.dart';
 import 'package:staka/core/models/user.dart';
 
 import '../../helpers/auth_fakes.dart';
+import '../../helpers/brand_portal_fakes.dart';
 import '../../helpers/fake_http_adapter.dart';
 
 void main() {
@@ -92,6 +93,28 @@ void main() {
 
     expect(store.tokens, tokens);
     expect((container.read(sessionControllerProvider) as SignedIn).user, user);
+  });
+
+  test('signIn reads /auth/me for the brands the answer leaves out', () async {
+    api = FakeHttpAdapter([
+      json(200, memberUserJson([membershipJson()])),
+    ]);
+    final container = await start();
+    const user = User(
+      id: 'u1',
+      email: 'ada@example.com',
+      name: 'Ada Lovelace',
+      role: Role.user,
+      emailVerified: true,
+    );
+
+    await container
+        .read(sessionControllerProvider.notifier)
+        .signIn(tokens: tokens, user: user);
+
+    expect(api.requests.single.path, '/auth/me');
+    final signedIn = container.read(sessionControllerProvider) as SignedIn;
+    expect(signedIn.user.hasBrandPortal, isTrue);
   });
 
   test(

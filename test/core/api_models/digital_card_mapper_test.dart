@@ -3,6 +3,7 @@ import 'package:staka/core/api_models/digital_card_dto.dart';
 import 'package:staka/core/api_models/digital_card_mapper.dart';
 import 'package:staka/core/models/ownership.dart';
 import 'package:staka/core/models/ownership_status.dart';
+import 'package:staka/core/models/product_variant.dart';
 import 'package:staka/core/utils/image_url.dart';
 
 /// The shape `DigitalCardsService.present` sends: absent, not null, fields.
@@ -78,6 +79,52 @@ void main() {
     expect(card.ownership.isVerified, isFalse);
   });
 
+  test('who decided, the brand and the dispute (V2-12)', () {
+    Ownership read(Map<String, Object?> extra) => DigitalCardDto.fromJson(
+      _cardJson(
+        ownership: {
+          'status': 'REJECTED',
+          'receiptAttemptsUsed': 1,
+          'receiptAttemptsLeft': 4,
+          'lastRejectionReason': 'Blurry',
+          ...extra,
+        },
+      ),
+    ).toDomain(webAppUrl: 'http://web.test').ownership;
+
+    final brand = read({'decidedBy': 'BRAND', 'brandName': 'Terra Threads'});
+    expect(brand.decidedBy, ClaimDecider.brand);
+    expect(brand.brandName, 'Terra Threads');
+    expect(brand.dispute, isNull);
+    expect(brand.canAskToLookAgain, isTrue);
+
+    final upheld = read({
+      'decidedBy': 'BRAND',
+      'dispute': {'status': 'UPHELD', 'resolution': 'Wrong shop'},
+    });
+    expect(
+      upheld.dispute,
+      const OwnershipDispute(
+        status: DisputeStatus.upheld,
+        resolution: 'Wrong shop',
+      ),
+    );
+    expect(upheld.canAskToLookAgain, isFalse);
+
+    expect(
+      read({
+        'decidedBy': 'BRAND',
+        'dispute': {'status': 'SOMETHING_NEW'},
+      }).dispute?.status,
+      DisputeStatus.open,
+    );
+    expect(read({'decidedBy': 'ADMIN'}).canAskToLookAgain, isFalse);
+    final older = read({'decidedBy': 'ROBOT', 'brandName': '  '});
+    expect(older.decidedBy, isNull);
+    expect(older.brandName, isNull);
+    expect(older.canAskToLookAgain, isFalse);
+  });
+
   test('every API ownership status maps; unknown never claims more', () {
     expect(ownershipStatusFromApi('PENDING'), OwnershipStatus.pending);
     expect(ownershipStatusFromApi('REJECTED'), OwnershipStatus.rejected);
@@ -110,5 +157,76 @@ void main() {
       expect(resolveImageUrl(null, webAppUrl: web), isNull);
       expect(resolveImageUrl('', webAppUrl: web), isNull);
     });
+  });
+
+  group('variants (V2-2)', () {
+    const variant = {
+      'id': 'v2',
+      'gtin': '08901234500057',
+      'sku': 'TT-TEE-NAVY-M',
+      'size': 'M',
+      'colour': 'Navy',
+    };
+    Map<String, Object?> withVariants(Map<String, Object?> extra) {
+      final json = _cardJson();
+      return {
+        ...json,
+        'product': {
+          ...json['product']! as Map<String, Object?>,
+          'category': 'TOPS',
+          'styleCode': '  ',
+          'variants': [
+            {'id': 'v1', 'gtin': '08901234500019', 'sku': 'TT-TEE-01'},
+            variant,
+          ],
+          'matchedVariant': variant,
+        },
+        ...extra,
+      };
+    }
+
+    test('product variants, category and the scanned variant', () {
+      final card = DigitalCardDto.fromJson(withVariants({'variant': variant}))
+          .toDomain();
+
+      expect(card.product.category, ProductCategory.tops);
+      expect(card.product.styleCode, isNull); // blank counts as absent
+      expect([for (final v in card.product.variants) v.id], ['v1', 'v2']);
+      expect(card.product.variants.first.size, isNull);
+      expect(card.product.matchedVariant?.colour, 'Navy');
+      expect(card.product.shownGtin, '08901234500057');
+      expect(card.variant?.size, 'M');
+    });
+
+    test('only a variantId: found in the product variants', () {
+      final card = DigitalCardDto.fromJson(withVariants({'variantId': 'v2'}))
+          .toDomain();
+      expect(card.variant?.sku, 'TT-TEE-NAVY-M');
+    });
+
+    test('an older API: no variants, category Other, primary barcode', () {
+      final card = DigitalCardDto.fromJson(_cardJson()).toDomain();
+      expect(card.product.variants, isEmpty);
+      expect(card.product.category, ProductCategory.other);
+      expect(card.product.shownGtin, '08901234500019');
+      expect(card.variant, isNull);
+    });
+
+    test('an unknown category counts as Other', () {
+      expect(ProductCategory.fromApi('HATS'), ProductCategory.other);
+      expect(ProductCategory.fromApi(null), ProductCategory.other);
+    });
+  });
+
+  test('a card is on the public wardrobe unless the API says not', () {
+    final shown = DigitalCardDto.fromJson(_cardJson())
+        .toDomain(webAppUrl: 'http://web.test');
+    final hidden = DigitalCardDto.fromJson({
+      ..._cardJson(),
+      'showInWardrobe': false,
+    }).toDomain(webAppUrl: 'http://web.test');
+
+    expect(shown.showInWardrobe, isTrue);
+    expect(hidden.showInWardrobe, isFalse);
   });
 }

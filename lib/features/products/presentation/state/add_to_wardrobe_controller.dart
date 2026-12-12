@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:staka/core/analytics/event_tracker.dart';
 import 'package:staka/core/cards/cards_revision.dart';
 import 'package:staka/core/error/result.dart';
 import 'package:staka/core/models/digital_card.dart';
@@ -18,11 +19,15 @@ class AddToWardrobeController extends _$AddToWardrobeController {
   Future<void> add() async {
     if (state is RequestSending) return;
     final revision = ref.read(cardsRevisionProvider.notifier);
+    final tracker = ref.read(eventTrackerProvider);
     state = const RequestSending();
     final result = await ref
         .read(productRepositoryProvider)
         .addToWardrobe(gtin);
-    if (result is Ok<DigitalCard>) revision.bump();
+    if (result case Ok(:final value)) {
+      revision.bump();
+      tracker.addedFromScan(value.id);
+    }
     if (!ref.mounted) return;
     state = switch (result) {
       Ok(:final value) => RequestDone(value),

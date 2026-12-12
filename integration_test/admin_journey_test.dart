@@ -1,161 +1,124 @@
-import 'dart:convert';
-
-import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:staka/core/config/env.dart';
-import 'package:staka/features/admin/brands/presentation/widgets/brand_tile.dart';
 
 import 'helpers/device.dart';
 
 /// The admin side on a real phone against the real API, ending with a
 /// shopper sharing the tag the admin just verified:
-/// products (search, open), brands (add, edit, delete), import page,
-/// claims (review the receipt, approve), then share and stop sharing.
+/// products (search, open the hide dialog, cancel), the brands and
+/// disputes pages, claims (review the receipt, overrule: approve instead),
+/// rewards, reward rules and users (find this run's shopper and their
+/// points), then share and stop sharing. Needs the V2 API
+/// (`/admin/brand-applications`, `/admin/disputes`,
+/// `/admin/claims/:id/override`, `/admin/rewards`, `/admin/reward-rules`,
+/// `/admin/users`).
 ///
-/// Only touches what it creates: a throwaway shopper, their claim and a
-/// throwaway brand. Needs `LIVE_ADMIN_EMAIL` / `LIVE_ADMIN_PASSWORD`.
+/// Only touches what it creates: a throwaway shopper and their claim.
+/// Nothing is switched off, edited or adjusted. Needs `LIVE_ADMIN_EMAIL` /
+/// `LIVE_ADMIN_PASSWORD`.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets(
-    'admin: catalog, brands, import, approve a receipt; shopper shares',
-    (tester) async {
-      final stamp = DateTime.now().microsecondsSinceEpoch;
-      final shopperName = 'Device Shopper $stamp';
-      final shopper = await _shopperWithPendingReceipt(shopperName);
-      final brandName = 'Device Brand $stamp';
+  testWidgets('admin: catalog, brands, disputes, overrule, rewards, users; '
+      'shopper shares', (tester) async {
+    final stamp = DateTime.now().microsecondsSinceEpoch;
+    final shopperName = 'Device Shopper $stamp';
+    final shopper = await shopperWithPendingReceipt(shopperName);
 
-      // Sign in as the admin.
-      await launchSignedOut(tester);
-      await tapText(tester, 'Sign in');
-      await waitFor(tester, field('Email'));
-      await fill(tester, 'Email', adminEmail);
-      await fill(tester, 'Password', adminPassword);
-      await tapButton(tester, 'Sign in');
-      await waitFor(tester, find.text('Admin'));
+    // Sign in as the admin.
+    await launchSignedOut(tester);
+    await signInWithEmail(tester, adminEmail, adminPassword);
+    await waitFor(tester, navTab('Admin'));
 
-      // Products: search, open one, back.
-      await tapText(tester, 'Admin');
-      await waitFor(tester, find.text('Products'));
-      await tapText(tester, 'Products');
-      await waitFor(tester, find.textContaining('Showing 1–'));
-      await tester.enterText(find.byType(TextField), 'Organic Cotton');
-      await tester.testTextInput.receiveAction(TextInputAction.search);
-      await waitFor(tester, find.text('Terra Threads, $seededGtin'));
-      await tapText(tester, 'Organic Cotton Tee');
-      await waitFor(tester, find.text('Delete product'));
-      await tester.pageBack();
-      await waitFor(tester, find.text('Terra Threads, $seededGtin'));
-      await tester.pageBack();
+    // Products: search, open one, back.
+    await tapOn(tester, navTab('Admin'));
+    await waitFor(tester, find.text('Products'));
+    await tapText(tester, 'Products');
+    await waitFor(tester, find.textContaining('Showing 1–'));
+    // The catalog has many organic cotton pieces: search the seeded code.
+    await tester.enterText(find.byType(TextField), seededGtin);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await waitFor(tester, find.text('Terra Threads, $seededGtin'));
+    // Admins don't edit products; a tap offers to hide it. Cancel.
+    await tapText(tester, 'Organic Cotton Tee');
+    await waitFor(tester, find.text('Hide Organic Cotton Tee?'));
+    await tapText(tester, 'Cancel');
+    await waitFor(tester, find.text('Terra Threads, $seededGtin'));
+    await tester.pageBack();
 
-      // Brands: add, edit, delete a throwaway brand.
-      await waitFor(tester, find.text('Brands'));
-      await tapText(tester, 'Brands');
-      await waitFor(tester, find.text('Terra Threads'));
-      await tapOn(tester, find.text('Add brand').first);
-      await waitFor(tester, field('Brand name'));
-      await fill(tester, 'Brand name', brandName);
-      await tapOn(tester, find.widgetWithText(FilledButton, 'Add brand').last);
-      await waitFor(tester, find.text('Brand added'));
-      await scrollTo(tester, find.text(brandName));
+    // Brands and disputes: the pages load (deciding is left to fakes).
+    await waitFor(tester, find.text('Brands'));
+    await tapText(tester, 'Brands');
+    await waitFor(tester, find.text('To review'));
+    await tester.pageBack();
+    await waitFor(tester, find.text('Disputes'));
+    await tapText(tester, 'Disputes');
+    await waitFor(tester, find.text('To decide'));
+    await tester.pageBack();
 
-      Finder inTile(String text) => find.descendant(
-        of: find.ancestor(
-          of: find.text(brandName),
-          matching: find.byType(BrandTile),
-        ),
-        matching: find.text(text),
-      );
-      await tapOn(tester, inTile('Edit'));
-      await waitFor(tester, field('About the brand'));
-      await fill(tester, 'About the brand', 'Made on a phone, for a test.');
-      await tapButton(tester, 'Save changes');
-      await waitFor(tester, find.text('Brand updated'));
-      await scrollTo(tester, find.text('Made on a phone, for a test.'));
-      await tapOn(tester, inTile('Delete'));
-      await waitFor(tester, find.text('Delete brand'));
-      await tapText(tester, 'Delete brand');
-      await waitFor(tester, find.text('$brandName deleted'));
-      await tester.pageBack();
+    // Claims: find this run's receipt, look at it, approve it.
+    await waitFor(tester, find.text('Claims'));
+    await tapText(tester, 'Claims');
+    await waitFor(tester, find.text('Ownership claims'));
+    final row = find.text('$shopperName (${shopper.email})');
+    await scrollTo(tester, row);
+    await tapOn(tester, row);
+    await waitFor(tester, find.text('$shopperName: Organic Cotton Tee'));
+    await waitFor(tester, find.text('Tap the image to open it full size.'));
+    await tapText(tester, 'Approve instead');
+    await waitFor(tester, find.text('Approve this claim?'));
+    await tester.enterText(
+      find.byType(EditableText).last,
+      'Checked on a phone, for a test.',
+    );
+    await tapOn(tester, find.widgetWithText(FilledButton, 'Approve').last);
+    await waitFor(
+      tester,
+      find.text('Approved. The shopper is now the verified owner.'),
+    );
+    await waitFor(tester, find.text('Ownership claims'));
+    await tester.pageBack();
 
-      // Import: the page and what the file needs (picking a file is the
-      // phone's own picker, checked by hand).
-      await waitFor(tester, find.text('Import'));
-      await tapText(tester, 'Import');
-      await waitFor(tester, find.text('Up to 2 MB and 5,000 rows.'));
-      await tester.pageBack();
+    // Rewards and reward rules: the pages load (nothing is changed). The
+    // tiles are found by their line, as "Rewards" is also a tab.
+    const rewardsTile = "See every brand's rewards and switch one off.";
+    await waitFor(tester, find.text(rewardsTile));
+    await tapText(tester, rewardsTile);
+    await waitFor(tester, find.textContaining("Every brand's rewards."));
+    await tester.pageBack();
+    const rulesTile = 'Points for each action and daily limits.';
+    await waitFor(tester, find.text(rulesTile));
+    await tapText(tester, rulesTile);
+    await waitFor(tester, find.textContaining('How many points each'));
+    await tester.pageBack();
 
-      // Claims: find this run's receipt, look at it, approve it.
-      await waitFor(tester, find.text('Claims'));
-      await tapText(tester, 'Claims');
-      await waitFor(tester, find.text('Ownership claims'));
-      final row = find.text('$shopperName (${shopper.email})');
-      await scrollTo(tester, row);
-      await tapOn(tester, row);
-      await waitFor(tester, find.text('$shopperName: Organic Cotton Tee'));
-      await waitFor(tester, find.text('Tap the image to open it full size.'));
-      await tapButton(tester, 'Approve');
-      await waitFor(
-        tester,
-        find.text('Approved. The shopper is now the verified owner.'),
-      );
+    // Users: find this run's shopper and open their page.
+    const usersTile = 'Find a shopper to see and adjust their points.';
+    await waitFor(tester, find.text(usersTile));
+    await tapText(tester, usersTile);
+    await waitFor(tester, find.text('Find a shopper'));
+    await tester.enterText(find.byType(TextField), shopper.email);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await waitFor(tester, find.text(shopperName));
+    await tapText(tester, shopperName);
+    // The API tells admins no balance yet: the page offers Adjust points.
+    await waitFor(tester, find.text('Adjust points'));
+    expect(find.text('Points balance'), findsNothing);
+    await tester.pageBack();
+    await tester.pageBack();
 
-      // Sign out; the shopper signs in and shares their verified tag.
-      await tapText(tester, 'Account');
-      await waitFor(tester, find.text('Sign out'));
-      await tapText(tester, 'Sign out');
-      await waitFor(tester, find.text('Create an account'));
-      await tapText(tester, 'Sign in');
-      await waitFor(tester, field('Email'));
-      await fill(tester, 'Email', shopper.email);
-      await fill(tester, 'Password', shopper.password);
-      await tapButton(tester, 'Sign in');
-      await waitFor(tester, find.text('Verified (1)'));
-      await tapText(tester, 'Organic Cotton Tee');
-      await waitFor(tester, find.text("You're the verified owner"));
-      await tapText(tester, 'Create share link');
-      await waitFor(tester, find.text('Copy link'));
-      await tapText(tester, 'Stop sharing');
-      await waitFor(tester, find.text('Stop sharing this tag?'));
-      await tapOn(tester, find.widgetWithText(FilledButton, 'Stop sharing'));
-      await waitFor(tester, find.text('Create share link'));
-    },
-    skip: adminPassword.isEmpty,
-  );
-}
-
-typedef _Shopper = ({String email, String password});
-
-/// Registers a shopper, adds the seeded product and sends a receipt photo,
-/// straight through the API (the app part is the admin's).
-Future<_Shopper> _shopperWithPendingReceipt(String name) async {
-  final dio = Dio(BaseOptions(baseUrl: Env.apiBaseUrl));
-  final email = throwawayEmail();
-  final password = randomPassword();
-  final tokens = await dio.post<Map<String, dynamic>>(
-    '/auth/register',
-    data: {'name': name, 'email': email, 'password': password},
-  );
-  dio.options.headers['authorization'] =
-      'Bearer ${tokens.data!['accessToken']}';
-  final card = await dio.post<Map<String, dynamic>>(
-    '/digital-cards',
-    data: {'gtin': seededGtin},
-  );
-  await dio.post<Object?>(
-    '/digital-cards/${card.data!['id']}/ownership/receipt',
-    data: FormData.fromMap({
-      'file': MultipartFile.fromBytes(
-        base64Decode(
-          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'
-          'YPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
-        ),
-        filename: 'receipt.png',
-        contentType: DioMediaType('image', 'png'),
-      ),
-    }),
-  );
-  return (email: email, password: password);
+    // Sign out; the shopper signs in and shares their verified tag.
+    await signOut(tester);
+    await signInWithEmail(tester, shopper.email, shopper.password);
+    await waitFor(tester, find.text('Verified (1)'));
+    await tapText(tester, 'Organic Cotton Tee');
+    await waitFor(tester, find.text("You're the verified owner"));
+    await tapText(tester, 'Create share link');
+    await waitFor(tester, find.text('Copy link'));
+    await tapText(tester, 'Stop sharing');
+    await waitFor(tester, find.text('Stop sharing this tag?'));
+    await tapOn(tester, find.widgetWithText(FilledButton, 'Stop sharing'));
+    await waitFor(tester, find.text('Create share link'));
+  }, skip: adminPassword.isEmpty);
 }

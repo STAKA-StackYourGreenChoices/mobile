@@ -41,6 +41,9 @@ class SessionController extends _$SessionController {
   }) async {
     await _repository.saveTokens(tokens);
     state = SignedIn(user, isNewAccount: isNewAccount);
+    // The sign-in answer leaves out the brands someone runs (only
+    // `/auth/me` has them), so read the full user once; offline, keep it.
+    if (user.brands.isEmpty) await refreshUser();
   }
 
   /// Re-reads the user, e.g. on app resume after confirming the email on
@@ -52,6 +55,14 @@ class SessionController extends _$SessionController {
       whenUnreachable: current,
       isNewAccount: current.isNewAccount,
     );
+  }
+
+  /// A screen changed the user and the API sent back (or confirmed) the
+  /// new one, e.g. a phone number added in Account.
+  void updateUser(User user) {
+    final current = state;
+    if (current is! SignedIn) return;
+    state = SignedIn(user, isNewAccount: current.isNewAccount);
   }
 
   Future<void> signOut() async {
@@ -69,6 +80,13 @@ class SessionController extends _$SessionController {
   Future<void> signOutAfterPasswordChange() async {
     await _repository.clearTokens();
     state = const SignedOut(reason: SignedOutReason.passwordChanged);
+  }
+
+  /// The API deleted the account and revoked every session: forget the
+  /// tokens and go back to the welcome screen.
+  Future<void> signOutAfterAccountDeleted() async {
+    await _repository.clearTokens();
+    state = const SignedOut(reason: SignedOutReason.accountDeleted);
   }
 
   Future<void> _loadUser({

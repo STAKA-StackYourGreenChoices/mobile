@@ -47,7 +47,7 @@ final class SessionControllerProvider
   }
 }
 
-String _$sessionControllerHash() => r'246bd10b691cdea92587480b966f442ed393adaa';
+String _$sessionControllerHash() => r'407f6636f3833f39ad2d24b9ff331fb9e2b75f54';
 
 /// Owns the signed-in state for the whole app. Restores the session on
 /// launch; sign-in screens hand it new tokens; any screen can sign out.
