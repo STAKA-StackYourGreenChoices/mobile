@@ -20,14 +20,14 @@ class ProductEditorRemoteDataSource {
   Future<ProductDto> create(ProductDraft draft) => _product(
     _dio.post<Map<String, dynamic>>(
       _scope.path('/products'),
-      data: _body(draft, isEdit: false),
+      data: _body(draft, isEdit: false, scope: _scope),
     ),
   );
 
   Future<ProductDto> update(String id, ProductDraft draft) => _product(
     _dio.patch<Map<String, dynamic>>(
       _scope.path('/products/$id'),
-      data: _body(draft, isEdit: true),
+      data: _body(draft, isEdit: true, scope: _scope),
     ),
   );
 
@@ -72,15 +72,17 @@ class ProductEditorRemoteDataSource {
   /// On edit an empty description, photo, style code, size or colour is
   /// sent as null, which clears it; on create it is left out. Figures,
   /// once added, are always sent. The variants list is the whole set: one
-  /// left out is removed. `gtin`/`sku` repeat the first (primary) variant.
+  /// left out is removed. The API takes either `variants` or top-level
+  /// `gtin`/`sku`, never both, so only the list is sent.
+  /// A brand's own product takes its brand from the URL; the API refuses a
+  /// `brandId` in the body there.
   static Map<String, Object?> _body(
     ProductDraft draft, {
     required bool isEdit,
+    required ManageScope scope,
   }) => {
     'name': draft.name,
-    'brandId': draft.brandId,
-    'gtin': draft.gtin,
-    'sku': draft.sku,
+    if (scope is! BrandScope) 'brandId': draft.brandId,
     'category': draft.category.apiName,
     if (draft.styleCode != null || isEdit) 'styleCode': draft.styleCode,
     'variants': [

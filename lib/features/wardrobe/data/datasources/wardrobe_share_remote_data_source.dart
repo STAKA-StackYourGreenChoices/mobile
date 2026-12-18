@@ -10,11 +10,16 @@ class WardrobeShareRemoteDataSource {
 
   static const _path = '/me/wardrobe-share';
 
-  /// Null when not shared: the API answers `null` (or nothing).
+  /// Null when not shared. The API answers
+  /// `{share?: {slug, createdAt}, canShare, verifiedPieces, visiblePieces}`.
   Future<ShareLinkDto?> fetch() async {
     final response = await _dio.get<Object?>(_path);
     return switch (response.data) {
-      final Map<String, dynamic> json => ShareLinkDto.fromJson(json),
+      {'share': final Map<String, dynamic> share} => ShareLinkDto.fromJson(
+        share,
+      ),
+      {'slug': String()} && final Map<String, dynamic> json =>
+        ShareLinkDto.fromJson(json),
       _ => null,
     };
   }
