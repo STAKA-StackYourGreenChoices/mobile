@@ -33,16 +33,17 @@ Map<String, Object?> _product() => {
 };
 
 (AdminProductRepositoryImpl, FakeHttpAdapter) _repository(
-  List<FakeReply> replies,
-) {
+  List<FakeReply> replies, {
+  ManageScope scope = const AdminScope(),
+}) {
   final adapter = FakeHttpAdapter(replies);
   final dio = Dio(BaseOptions(baseUrl: 'http://api.test'))
     ..httpClientAdapter = adapter;
   return (
     AdminProductRepositoryImpl(
-      AdminProductRemoteDataSource(dio, const AdminScope()),
+      AdminProductRemoteDataSource(dio, scope),
       BrandsApi(dio),
-      ProductEditorRemoteDataSource(dio, const AdminScope()),
+      ProductEditorRemoteDataSource(dio, scope),
     ),
     adapter,
   );
@@ -146,8 +147,6 @@ void main() {
       expect(request.data, {
         'name': 'Hemp Cap',
         'brandId': 'b1',
-        'gtin': '8901234500057',
-        'sku': 'TT-CAP-01',
         'category': 'OTHER',
         'variants': [
           {'gtin': '8901234500057', 'sku': 'TT-CAP-01'},
@@ -159,6 +158,19 @@ void main() {
         },
       });
       expect((result as Ok<EditableProduct>).value.product.id, 'p1');
+    });
+
+    test("a brand's own product: under /brand/<id>, no brandId", () async {
+      final (repository, adapter) = _repository([
+        json(201, _product()),
+      ], scope: const BrandScope('b1'));
+
+      await repository.createProduct(draft);
+
+      final request = adapter.requests.single;
+      expect((request.method, request.path), ('POST', '/brand/b1/products'));
+      // The API's brand body has no brandId (it comes from the URL).
+      expect((request.data as Map).containsKey('brandId'), isFalse);
     });
 
     test('edit: PATCH, empty optional fields sent as null to clear', () async {
@@ -206,8 +218,9 @@ void main() {
       );
 
       final body = adapter.requests.single.data as Map<String, Object?>;
-      expect(body['gtin'], '8901234500057');
-      expect(body['sku'], 'CAP-S');
+      // Either variants or top-level gtin/sku, never both (the API's rule).
+      expect(body.containsKey('gtin'), isFalse);
+      expect(body.containsKey('sku'), isFalse);
       expect(body['category'], 'ACCESSORIES');
       expect(body['styleCode'], 'CAP');
       expect(body['variants'], [

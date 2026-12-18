@@ -30,6 +30,29 @@ ProviderContainer _container(FakeHttpAdapter adapter) {
 }
 
 void main() {
+  test("the API's status answer: the link inside `share`, or none", () async {
+    final adapter = FakeHttpAdapter([
+      json(200, {
+        'share': _link,
+        'canShare': true,
+        'verifiedPieces': 2,
+        'visiblePieces': 2,
+      }),
+      json(200, {'canShare': false, 'verifiedPieces': 0, 'visiblePieces': 0}),
+    ]);
+    final repository = _container(adapter)
+        .read(wardrobeShareRepositoryProvider);
+
+    final shared = await repository.fetchShare();
+    final notShared = await repository.fetchShare();
+
+    expect(
+      (shared as Ok<ShareLink?>).value,
+      ShareLink(slug: 'w4rdr0be', createdAt: DateTime.utc(2026, 11, 15, 10)),
+    );
+    expect((notShared as Ok<ShareLink?>).value, isNull);
+  });
+
   test('reads the wardrobe link; null or nothing means not shared', () async {
     final adapter = FakeHttpAdapter([
       json(200, _link),
